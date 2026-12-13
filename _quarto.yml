@@ -18,6 +18,8 @@ project:
     - 04-qft/02-jalur-operator-tangga/01-jalur1-okupasi-jordan-wigner.qmd
     - 04-qft/02-jalur-operator-tangga/02-jalur2-kanonik-dirac-qft.qmd
     - 04-qft/02-jalur-operator-tangga/03-distribusi-fermi-dirac.qmd
+    - 04-qft/03-medan-klein-gordon/01-solusi-dan-komutasi-klein-gordon.qmd
+    - 04-qft/03-medan-klein-gordon/02-kesetaraan-konvensi-mandl-griffiths-greiner.qmd
     - 04-qft/slide/solusi-medan-dirac.qmd
 
 website:
@@ -94,6 +96,12 @@ website:
                 href: 04-qft/02-jalur-operator-tangga/02-jalur2-kanonik-dirac-qft.qmd
               - text: "Aplikasi: Distribusi Fermi-Dirac"
                 href: 04-qft/02-jalur-operator-tangga/03-distribusi-fermi-dirac.qmd
+          - section: "Medan Klein-Gordon (Boson)"
+            contents:
+              - text: "Solusi & Komutasi Operator Tangga"
+                href: 04-qft/03-medan-klein-gordon/01-solusi-dan-komutasi-klein-gordon.qmd
+              - text: "Kesetaraan Konvensi (Mandl, Griffiths, Greiner)"
+                href: 04-qft/03-medan-klein-gordon/02-kesetaraan-konvensi-mandl-griffiths-greiner.qmd
           - section: "Slide Presentasi"
             contents:
               - text: "Solusi Medan Dirac"

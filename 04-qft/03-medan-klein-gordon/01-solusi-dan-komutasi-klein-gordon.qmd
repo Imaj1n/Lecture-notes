@@ -1,0 +1,195 @@
+---
+title: "Solusi Persamaan Klein-Gordon & Relasi Komutasi Operator Tangga Bosonik"
+subtitle: "Penurunan Lengkap dari Transformasi Fourier hingga Kuantisasi Kanonik Medan Skalar Kompleks"
+---
+
+## Pendahuluan
+
+Dalam Teori Medan Kuantum (QFT), partikel bermassa $m$ tanpa spin (boson skalar, seperti pion $\pi^\pm$ atau partikel Higgs) dideskripsikan oleh **medan Klein-Gordon**. Berbeda dengan persamaan Dirac yang berorde satu terhadap turunan ruang-waktu, persamaan Klein-Gordon berorde dua terhadap waktu ($\partial_t^2$) dan ruang ($\nabla^2$).
+
+::: {.column-margin}
+Di seluruh catatan ini kita menggunakan satuan natural $\hbar = c = 1$ dan metrik Minkowski $g^{\mu\nu} = \operatorname{diag}(+1, -1, -1, -1)$, sehingga $p\cdot x = p^0 t - \mathbf{p}\cdot\mathbf{x}$.
+:::
+
+Pada catatan ini, kita akan menurunkan secara runtut:
+
+1. Solusi umum persamaan Klein-Gordon kompleks melalui **Transformasi Fourier 4-dimensi**.
+2. Inversi Fourier untuk mengekstrak koefisien operator $\hat{a}_{\mathbf{p}}$ dan $\hat{b}_{\mathbf{p}}^\dagger$ dari medan $\phi(t,\mathbf{x})$ dan momentum konjugatnya $\pi(t,\mathbf{x})$.
+3. Pembuktian eksplisit bahwa postulat **komutator kanonik** waktu-sama menghasilkan aljabar operator tangga bosonik $[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})$.
+
+---
+
+## Lagrangian, Persamaan Gerak, dan Momentum Konjugat
+
+Medan skalar kompleks bebas $\phi(x)$ (yang menggambarkan partikel dan antipartikel bermuatan berlawanan) memiliki rapat Lagrangian:
+
+$$
+\mathcal{L}_{\text{KG}} = (\partial_\mu \phi^\dagger)(\partial^\mu \phi) - m^2 \phi^\dagger \phi = \dot{\phi}^\dagger \dot{\phi} - (\nabla\phi^\dagger)\cdot(\nabla\phi) - m^2 \phi^\dagger \phi
+$$
+
+Persamaan Euler-Lagrange terhadap $\phi^\dagger$ menghasilkan **Persamaan Klein-Gordon**:
+
+::: {.math-box}
+$$
+(\Box + m^2)\phi(x) = (\partial_t^2 - \nabla^2 + m^2)\phi(x) = 0
+$$
+:::
+
+Momentum konjugat kanonik bagi $\phi$ dan $\phi^\dagger$ adalah:
+
+$$
+\pi(x) = \frac{\partial \mathcal{L}_{\text{KG}}}{\partial \dot{\phi}} = \dot{\phi}^\dagger(x), \qquad
+\pi^\dagger(x) = \frac{\partial \mathcal{L}_{\text{KG}}}{\partial \dot{\phi}^\dagger} = \dot{\phi}(x)
+$$
+
+---
+
+## Solusi Persamaan Klein-Gordon via Transformasi Fourier
+
+Ekspansikan medan $\phi(x)$ ke dalam superposisi gelombang bidang 4-dimensi:
+
+$$
+\phi(x) = \int \frac{d^4p}{(2\pi)^4} \, e^{-ip\cdot x} \, \tilde{\phi}(p)
+$$
+
+Substitusikan ke $(\Box + m^2)\phi(x) = 0$. Karena $\partial_\mu \partial^\mu e^{-ip\cdot x} = (-ip_\mu)(-ip^\mu) e^{-ip\cdot x} = -p^2 e^{-ip\cdot x}$, kita peroleh persamaan aljabar di ruang momentum:
+
+$$
+(-p^2 + m^2)\tilde{\phi}(p) = 0 \implies (p^2 - m^2)\tilde{\phi}(p) = 0
+$$
+
+Agar $\tilde{\phi}(p) \neq 0$, momentum empat harus berada pada **kulit massa** (*mass-shell*):
+
+$$
+p^2 - m^2 = (p^0)^2 - \mathbf{p}^2 - m^2 = 0 \implies p^0 = \pm E_{\mathbf{p}}, \qquad E_{\mathbf{p}} \equiv \sqrt{\mathbf{p}^2 + m^2} > 0
+$$
+
+Oleh karena itu, $\tilde{\phi}(p)$ berupa distribusi fungsi delta pada dua cabang hiperboloid massa:
+
+$$
+\tilde{\phi}(p) = 2\pi\,\delta(p^2 - m^2)\,\tilde{\phi}_{\text{on-shell}}(p) = \frac{2\pi}{2E_{\mathbf{p}}} \left[ \delta(p^0 - E_{\mathbf{p}}) + \delta(p^0 + E_{\mathbf{p}}) \right] \tilde{\phi}_{\text{on-shell}}(p^0, \mathbf{p})
+$$
+
+::: {.column-margin}
+Identitas $\delta((p^0)^2 - E_{\mathbf{p}}^2) = \frac{1}{2E_{\mathbf{p}}}[\delta(p^0 - E_{\mathbf{p}}) + \delta(p^0 + E_{\mathbf{p}})]$ berasal dari rumus $\delta(f(z)) = \sum_k \frac{\delta(z - z_k)}{|f'(z_k)|}$ dengan $f'(p^0) = 2p^0$.
+:::
+
+Integralkan atas $dp^0$ (faktor $2\pi$ mencoret penyebut pada $\frac{dp^0}{2\pi}$):
+
+- **Cabang $p^0 = +E_{\mathbf{p}}$:** memberi faktor $e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})}$ dengan koefisien $\frac{1}{\sqrt{2E_{\mathbf{p}}}} \hat{a}_{\mathbf{p}}$.
+- **Cabang $p^0 = -E_{\mathbf{p}}$:** memberi $e^{+i(E_{\mathbf{p}}t + \mathbf{p}\cdot\mathbf{x})}$. Dengan substitusi variabel integrasi $\mathbf{p} \to -\mathbf{p}$ (karena $E_{-\mathbf{p}} = E_{\mathbf{p}}$), eksponensialnya menjadi $e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})}$ dengan koefisien $\frac{1}{\sqrt{2E_{\mathbf{p}}}} \hat{b}_{\mathbf{p}}^\dagger$.
+
+Dengan menggabungkan keduanya, kita memperoleh ekspansi mode kontinu standar medan Klein-Gordon kompleks:
+
+::: {.math-box}
+$$
+\phi(t, \mathbf{x}) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}} \left( \hat{a}_{\mathbf{p}} e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} + \hat{b}_{\mathbf{p}}^\dagger e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+:::
+
+Turunan waktunya ($\pi^\dagger = \dot{\phi}$ dan $\pi = \dot{\phi}^\dagger$) adalah:
+
+$$
+\pi^\dagger(t,\mathbf{x}) = \dot{\phi}(t,\mathbf{x}) = -i \int \frac{d^3p}{(2\pi)^3} \sqrt{\frac{E_{\mathbf{p}}}{2}} \left( \hat{a}_{\mathbf{p}} e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} - \hat{b}_{\mathbf{p}}^\dagger e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+$$
+\pi(t,\mathbf{x}) = \dot{\phi}^\dagger(t,\mathbf{x}) = +i \int \frac{d^3p}{(2\pi)^3} \sqrt{\frac{E_{\mathbf{p}}}{2}} \left( \hat{a}_{\mathbf{p}}^\dagger e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} - \hat{b}_{\mathbf{p}} e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+
+---
+
+## Inversi Fourier: Mengekstrak $\hat{a}_{\mathbf{p}}$ dan $\hat{b}_{\mathbf{p}}^\dagger$
+
+Karena persamaan Klein-Gordon berorde dua terhadap waktu, kedua mode ($\hat{a}_{\mathbf{p}}$ dan $\hat{b}_{\mathbf{p}}^\dagger$) hanya dapat dipisahkan dengan mengombinasikan $\phi(t,\mathbf{x})$ **dan** turunan waktunya $\pi^\dagger(t,\mathbf{x}) = \dot{\phi}(t,\mathbf{x})$.
+
+Perhatikan kombinasi linear $E_{\mathbf{p}}\phi + i\dot{\phi}$ di bawah integral Fourier (pakai variabel dummy $\mathbf{q}$):
+
+$$
+\begin{aligned}
+\int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \left[ E_{\mathbf{p}}\phi(t,\mathbf{x}) + i\pi^\dagger(t,\mathbf{x}) \right]
+&= \int \frac{d^3q}{(2\pi)^3\sqrt{2E_{\mathbf{q}}}} \Bigg[
+\hat{a}_{\mathbf{q}}(E_{\mathbf{p}} + E_{\mathbf{q}}) e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} \underbrace{\int d^3x \, e^{i(\mathbf{q}-\mathbf{p})\cdot\mathbf{x}}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{p})} \\
+&\qquad + \hat{b}_{\mathbf{q}}^\dagger (E_{\mathbf{p}} - E_{\mathbf{q}}) e^{i(E_{\mathbf{p}}+E_{\mathbf{q}})t} \underbrace{\int d^3x \, e^{-i(\mathbf{q}+\mathbf{p})\cdot\mathbf{x}}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}+\mathbf{p})}
+\Bigg]
+\end{aligned}
+$$
+
+Evaluasi integral $d^3q$:
+
+- Pada **suku kedua**, $\delta^{(3)}(\mathbf{q}+\mathbf{p})$ memaksa $\mathbf{q} = -\mathbf{p}$, sehingga $E_{\mathbf{q}} = E_{-\mathbf{p}} = E_{\mathbf{p}}$. Akibatnya faktor $(E_{\mathbf{p}} - E_{\mathbf{q}}) = (E_{\mathbf{p}} - E_{\mathbf{p}}) = 0$, sehingga **suku $\hat{b}^\dagger$ lenyap total!**
+- Pada **suku pertama**, $\delta^{(3)}(\mathbf{q}-\mathbf{p})$ memaksa $\mathbf{q} = \mathbf{p}$, sehingga $E_{\mathbf{p}} + E_{\mathbf{q}} = 2E_{\mathbf{p}}$ dan tersisa $\frac{2E_{\mathbf{p}}}{\sqrt{2E_{\mathbf{p}}}}\hat{a}_{\mathbf{p}} = \sqrt{2E_{\mathbf{p}}}\,\hat{a}_{\mathbf{p}}$.
+
+Dengan cara yang sama untuk $E_{\mathbf{p}}\phi - i\pi^\dagger$ dengan faktor $e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})}$, suku $\hat{a}$ lenyap karena $(E_{\mathbf{p}} - E_{\mathbf{p}}) = 0$ dan tersisa $\hat{b}_{\mathbf{p}}^\dagger$. Kita peroleh rumus inversi lengkapnya:
+
+$$
+\hat{a}_{\mathbf{p}} = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \left[ E_{\mathbf{p}}\phi(t,\mathbf{x}) + i\pi^\dagger(t,\mathbf{x}) \right]
+$$
+$$
+\hat{a}_{\mathbf{p}}^\dagger = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \left[ E_{\mathbf{p}}\phi^\dagger(t,\mathbf{x}) - i\pi(t,\mathbf{x}) \right]
+$$
+$$
+\hat{b}_{\mathbf{p}}^\dagger = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \left[ E_{\mathbf{p}}\phi(t,\mathbf{x}) - i\pi^\dagger(t,\mathbf{x}) \right]
+$$
+$$
+\hat{b}_{\mathbf{p}} = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \left[ E_{\mathbf{p}}\phi^\dagger(t,\mathbf{x}) + i\pi(t,\mathbf{x}) \right]
+$$
+
+---
+
+## Kuantisasi Kanonik & Penurunan Relasi Komutasi
+
+Untuk medan skalar bosonik, kita terapkan **postulat komutator kanonik waktu-sama**:
+
+$$
+[\phi(t,\mathbf{x}), \pi(t,\mathbf{y})] = i\delta^{(3)}(\mathbf{x}-\mathbf{y}), \qquad
+[\phi^\dagger(t,\mathbf{x}), \pi^\dagger(t,\mathbf{y})] = i\delta^{(3)}(\mathbf{x}-\mathbf{y})
+$$
+sedangkan semua komutator lainnya pada waktu yang sama ($[\phi, \phi]$, $[\phi, \phi^\dagger]$, $[\pi, \pi]$, $[\phi, \pi^\dagger]$, dst.) bernilai **nol**.
+
+### Penurunan Eksplisit $[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}^\dagger]$
+
+Substitusikan rumus inversi $\hat{a}_{\mathbf{p}}$ dan $\hat{a}_{\mathbf{q}}^\dagger$ pada waktu $t$ yang sama:
+
+$$
+\begin{aligned}
+[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}^\dagger]
+&= \frac{1}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \int d^3x \int d^3y \, e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} e^{-i(\mathbf{p}\cdot\mathbf{x} - \mathbf{q}\cdot\mathbf{y})} \\
+&\qquad \times \Big[ E_{\mathbf{p}}E_{\mathbf{q}}\underbrace{[\phi(\mathbf{x}), \phi^\dagger(\mathbf{y})]}_{0} - iE_{\mathbf{p}}\underbrace{[\phi(\mathbf{x}), \pi(\mathbf{y})]}_{i\delta^{(3)}(\mathbf{x}-\mathbf{y})} + iE_{\mathbf{q}}\underbrace{[\pi^\dagger(\mathbf{x}), \phi^\dagger(\mathbf{y})]}_{-i\delta^{(3)}(\mathbf{x}-\mathbf{y})} + \underbrace{[\pi^\dagger(\mathbf{x}), \pi(\mathbf{y})]}_{0} \Big]
+\end{aligned}
+$$
+
+Perhatikan bahwa $-i(i) = +1$ dan $+i(-i) = +1$, sehingga kedua suku tak-nol saling menjumlahkan:
+
+$$
+\begin{aligned}
+[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}^\dagger]
+&= \frac{E_{\mathbf{p}} + E_{\mathbf{q}}}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} \int d^3x \int d^3y \, e^{-i(\mathbf{p}\cdot\mathbf{x} - \mathbf{q}\cdot\mathbf{y})} \delta^{(3)}(\mathbf{x}-\mathbf{y}) \\
+&= \frac{E_{\mathbf{p}} + E_{\mathbf{q}}}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} \int d^3x \, e^{-i(\mathbf{p}-\mathbf{q})\cdot\mathbf{x}} \\
+&= \frac{2E_{\mathbf{p}}}{2E_{\mathbf{p}}} (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q}) \\
+&= (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})
+\end{aligned}
+$$
+
+Dengan perhitungan yang persis paralel untuk pasangan $\hat{b}_{\mathbf{p}}, \hat{b}_{\mathbf{q}}^\dagger$ serta pasangan silang ($\hat{a}$ dengan $\hat{b}$), diperoleh aljabar lengkap operator tangga bosonik:
+
+::: {.math-box}
+$$
+[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q}), \qquad
+[\hat{b}_{\mathbf{p}}, \hat{b}_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})
+$$
+$$
+[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}] = [\hat{b}_{\mathbf{p}}, \hat{b}_{\mathbf{q}}] = [\hat{a}_{\mathbf{p}}, \hat{b}_{\mathbf{q}}] = [\hat{a}_{\mathbf{p}}, \hat{b}_{\mathbf{q}}^\dagger] = 0
+$$
+:::
+
+### Verifikasi pada Hamiltonian Klein-Gordon
+
+Jika ekspansi $\phi$ dan $\pi$ disubstitusikan ke dalam $H_{\text{KG}} = \int d^3x \left( \pi^\dagger\pi + |\nabla\phi|^2 + m^2\phi^\dagger\phi \right)$, suku silang $\hat{a}\hat{b}$ dan $\hat{a}^\dagger\hat{b}^\dagger$ saling meniadakan karena $E_{\mathbf{p}}^2 - (\mathbf{p}^2 + m^2) = 0$, sehingga tersisa:
+
+$$
+H_{\text{KG}} = \int \frac{d^3p}{(2\pi)^3} E_{\mathbf{p}} \left( \hat{a}_{\mathbf{p}}^\dagger \hat{a}_{\mathbf{p}} + \hat{b}_{\mathbf{p}} \hat{b}_{\mathbf{p}}^\dagger \right) = \int \frac{d^3p}{(2\pi)^3} E_{\mathbf{p}} \left( \hat{a}_{\mathbf{p}}^\dagger \hat{a}_{\mathbf{p}} + \hat{b}_{\mathbf{p}}^\dagger \hat{b}_{\mathbf{p}} \right) + E_0
+$$
+
+::: {.takeaway-box}
+**Intisari:** Karena tanda di depan $\hat{b}_{\mathbf{p}}\hat{b}_{\mathbf{p}}^\dagger$ adalah **positif** (akibat persamaan Klein-Gordon berorde dua terhadap waktu), penggunaan **komutator** mempertahankan energi positif definit untuk partikel maupun antipartikel, dan menghasilkan $[H_{\text{KG}}, \hat{a}_{\mathbf{p}}^\dagger] = +E_{\mathbf{p}}\hat{a}_{\mathbf{p}}^\dagger$ serta $[H_{\text{KG}}, \hat{b}_{\mathbf{p}}^\dagger] = +E_{\mathbf{p}}\hat{b}_{\mathbf{p}}^\dagger$.
+:::

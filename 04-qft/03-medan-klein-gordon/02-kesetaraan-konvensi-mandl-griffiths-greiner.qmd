@@ -1,0 +1,208 @@
+---
+title: "Kesetaraan Konvensi Ekspansi Medan (Mandl & Shaw, Griffiths, dan Greiner)"
+subtitle: "Transformasi Limit Kontinu, Penyerapan Faktor Normalisasi, dan Dampaknya pada Relasi Komutasi serta Rapat Arus"
+---
+
+## Pendahuluan
+
+Saat mempelajari medan Klein-Gordon maupun medan Dirac di berbagai buku teks standar QFT, kita sering menjumpai tiga bentuk ekspansi gelombang bidang yang tampak berbeda faktor pengalinya: **Mandl & Shaw**, **Griffiths**, dan **Greiner**.
+
+Ketiga bentuk solusi tersebut pada dasarnya merepresentasikan **ekspansi Fourier dari medan yang sama**. Perbedaannya semata-mata terletak pada konvensi diskritisasi volume ($V \to \infty$) dan di mana faktor normalisasi diletakkan (apakah di luar integral atau diserap ke dalam koefisien amplitudo/operatornya).
+
+::: {.column-margin}
+Kecuali disebutkan lain (seperti saat mengembalikan konstanta $\hbar$ dan $c$ pada konvensi Greiner), seluruh penurunan menggunakan satuan natural $\hbar = c = 1$, sehingga $\omega_{\mathbf{k}} = E_{\mathbf{p}}$ dan $\mathbf{k} = \mathbf{p}$.
+:::
+
+---
+
+## Dari Mandl & Shaw ke Bentuk Kontinu Umum
+
+Bentuk awal pada buku **Mandl & Shaw** untuk medan skalar kompleks dalam kotak kubus bervolume $V = L^3$ dengan syarat batas periodik adalah:
+
+$$
+\phi(x) = \sum_{\mathbf{k}} \frac{1}{\sqrt{2V\omega_{\mathbf{k}}}} \left( a_{\mathbf{k}} e^{-ik\cdot x} + b_{\mathbf{k}}^\dagger e^{ik\cdot x} \right)
+$$
+
+### Langkah 1: Mengubah Penjumlahan Diskrit ($\sum_{\mathbf{k}}$) menjadi Integral ($\int d^3k$)
+
+Dalam syarat batas periodik pada kotak bersisi $L$ ($\phi(x + L\hat{e}_i) = \phi(x)$), komponen vektor gelombang $\mathbf{k}$ terkuantisasi sebagai:
+
+$$
+k_i = \frac{2\pi n_i}{L} \qquad (n_i \in \mathbb{Z}, \quad i = x, y, z)
+$$
+
+Selisih antar keadaan yang berdekatan pada tiap sumbu adalah $\Delta k_i = \frac{2\pi}{L}$, sehingga elemen volume satu sel keadaan di ruang momentum adalah:
+
+$$
+\Delta^3 \mathbf{k} = \Delta k_x \Delta k_y \Delta k_z = \frac{(2\pi)^3}{L^3} = \frac{(2\pi)^3}{V}
+\implies
+\frac{V}{(2\pi)^3} \Delta^3 \mathbf{k} = 1
+$$
+
+Dengan menyisipkan faktor identitas $1 = \frac{V}{(2\pi)^3}\Delta^3\mathbf{k}$ ke dalam penjumlahan dan mengambil limit kontinu ($V \to \infty$, sehingga $\Delta^3\mathbf{k} \to d^3\mathbf{k}$):
+
+$$
+\sum_{\mathbf{k}} = \sum_{\mathbf{k}} \frac{V}{(2\pi)^3}\Delta^3 \mathbf{k} \quad \xrightarrow{V \to \infty} \quad V \int \frac{d^3\mathbf{k}}{(2\pi)^3}
+$$
+
+### Langkah 2: Substitusi Limit ke dalam Persamaan Medan
+
+Masukkan hasil limit tersebut ke dalam ekspansi Mandl & Shaw:
+
+$$
+\phi(x) = V \int \frac{d^3\mathbf{k}}{(2\pi)^3} \frac{1}{\sqrt{2V\omega_{\mathbf{k}}}} \left( a_{\mathbf{k}} e^{-ik\cdot x} + b_{\mathbf{k}}^\dagger e^{ik\cdot x} \right)
+$$
+
+Sederhanakan faktor volume $V$ di pembilang dan $\sqrt{V}$ di penyebut ($V / \sqrt{V} = \sqrt{V}$):
+
+$$
+\phi(x) = \int \frac{d^3\mathbf{k}}{(2\pi)^3} \frac{1}{\sqrt{2\omega_{\mathbf{k}}}} \left( \sqrt{V}a_{\mathbf{k}} e^{-ik\cdot x} + \sqrt{V}b_{\mathbf{k}}^\dagger e^{ik\cdot x} \right)
+$$
+
+### Langkah 3: Mendefinisikan Ulang Operator / Amplitudo Kontinu
+
+Agar suku $\sqrt{V}$ hilang secara eksplisit saat $V \to \infty$, kita definisikan operator (atau amplitudo) baru dalam ruang kontinu:
+
+$$
+a(\mathbf{k}) \equiv \sqrt{V} a_{\mathbf{k}}, \qquad b^\dagger(\mathbf{k}) \equiv \sqrt{V} b_{\mathbf{k}}^\dagger
+$$
+
+Dengan mengganti notasi $\mathbf{k} \to \mathbf{p}$ dan $\omega_{\mathbf{k}} \to E_{\mathbf{p}}$, kita memperoleh **bentuk standar QFT kontinu**:
+
+::: {.math-box}
+$$
+\phi(x) = \int \frac{d^3\mathbf{p}}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}} \left( a(\mathbf{p}) e^{-ip\cdot x} + b^\dagger(\mathbf{p}) e^{ip\cdot x} \right)
+$$
+:::
+
+---
+
+## Penyesuaian ke Bentuk Griffiths
+
+Pada buku **Griffiths** (saat membahas solusi gelombang datar klasik/fungsi gelombang sebelum formalisme QFT penuh), operator kreasi/anihilasi diganti menjadi koefisien skalar kompleks biasa ($b^\dagger \to b^*$). Selain itu, Griffiths menyerap faktor normalisasi $\frac{1}{\sqrt{2E_{\mathbf{p}}}}$ langsung ke dalam koefisien gelombangnya:
+
+$$
+a_{\text{Griffiths}}(\mathbf{p}) \equiv \frac{a(\mathbf{p})}{\sqrt{2E_{\mathbf{p}}}}, \qquad
+b_{\text{Griffiths}}^*(\mathbf{p}) \equiv \frac{b^*(\mathbf{p})}{\sqrt{2E_{\mathbf{p}}}}
+$$
+
+Dengan menuliskan produk titik empat-vektor secara eksplisit ($p\cdot x = Et - \mathbf{p}\cdot\mathbf{r}$), persamaan kontinu standar langsung berubah menjadi **bentuk Griffiths**:
+
+::: {.math-box}
+$$
+\phi(\mathbf{r}, t) = \int \frac{d^3\mathbf{p}}{(2\pi)^3} \left[ a_{\text{Griffiths}}(\mathbf{p}) e^{-i(Et - \mathbf{p}\cdot\mathbf{r})} + b_{\text{Griffiths}}^*(\mathbf{p}) e^{i(Et - \mathbf{p}\cdot\mathbf{r})} \right]
+$$
+:::
+
+---
+
+## Penyesuaian ke Bentuk Greiner
+
+**Greiner** mempertahankan faktor simetris $(2\pi)^{-3/2}$ di luar integral dan memasukkan massa diam $m_0$ secara eksplisit ke dalam akar agar dimensi amplitudonya konsisten dengan normalisasi kovarian partikel masif.
+
+Dari persamaan kontinu standar pada Langkah 3, pecah faktor $(2\pi)^{-3} = (2\pi)^{-3/2}(2\pi)^{-3/2}$ lalu kalikan pembilang dan penyebut dengan $\sqrt{m_0}$ (dalam satuan $c = 1$):
+
+$$
+\phi(x) = \int \frac{d^3\mathbf{p}}{(2\pi)^{3/2}} \sqrt{\frac{m_0}{E_{\mathbf{p}}}} \left[ \frac{a(\mathbf{p})}{\sqrt{2m_0(2\pi)^3}} e^{-ip\cdot x} + \frac{b^*(\mathbf{p})}{\sqrt{2m_0(2\pi)^3}} e^{ip\cdot x} \right]
+$$
+
+Definisikan ulang koefisien amplitudo Greiner sebagai:
+
+$$
+a_{\text{Greiner}}(\mathbf{p}) \equiv \frac{a(\mathbf{p})}{\sqrt{2m_0(2\pi)^3}}, \qquad
+b_{\text{Greiner}}^*(\mathbf{p}) \equiv \frac{b^*(\mathbf{p})}{\sqrt{2m_0(2\pi)^3}}
+$$
+
+Setelah mengembalikan konstanta $\hbar$ dan $c$ ($E_{\mathbf{p}} \to E_p$, $m_0 \to m_0 c^2$, dan $p\cdot x \to p_\mu x^\mu / \hbar$), kita memperoleh **bentuk Greiner**:
+
+::: {.math-box}
+$$
+\psi(\mathbf{x}, t) = \int \frac{d^3p}{(2\pi)^{3/2}} \sqrt{\frac{m_0 c^2}{E_p}} \left( a_{\text{Greiner}}(\mathbf{p}) e^{-ip_\mu x^\mu / \hbar} + b_{\text{Greiner}}^*(\mathbf{p}) e^{ip_\mu x^\mu / \hbar} \right)
+$$
+:::
+
+---
+
+## Ringkasan Skala Koefisien
+
+Secara fisis semua solusi di atas identik; perbedaannya hanya pada penempatan konstanta normalisasi:
+
+$$
+a_{\text{Mandl}} \xrightarrow{\times \sqrt{V}} a_{\text{Kontinu}} \xrightarrow{\div \sqrt{2E_{\mathbf{p}}}} a_{\text{Griffiths}}
+$$
+$$
+a_{\text{Kontinu}} \xrightarrow{\div \sqrt{2m_0(2\pi)^3}} a_{\text{Greiner}}
+$$
+
+| Konvensi Buku | Faktor di Depan Integral | Relasi Koefisien terhadap $a_{\text{Kontinu}}(\mathbf{p})$ |
+| :--- | :--- | :--- |
+| **Mandl & Shaw** (Kotak $V$) | $\sum_{\mathbf{k}} \frac{1}{\sqrt{2V\omega_{\mathbf{k}}}}$ | $a_{\mathbf{k}} = \frac{1}{\sqrt{V}} a_{\text{Kontinu}}(\mathbf{k})$ |
+| **QFT Kontinu Standar** | $\int \frac{d^3\mathbf{p}}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}}$ | $a_{\text{Kontinu}}(\mathbf{p})$ |
+| **Griffiths** | $\int \frac{d^3\mathbf{p}}{(2\pi)^3}$ | $a_{\text{Griffiths}}(\mathbf{p}) = \frac{1}{\sqrt{2E_{\mathbf{p}}}} a_{\text{Kontinu}}(\mathbf{p})$ |
+| **Greiner** | $\int \frac{d^3p}{(2\pi)^{3/2}} \sqrt{\frac{m_0 c^2}{E_p}}$ | $a_{\text{Greiner}}(\mathbf{p}) = \frac{1}{\sqrt{2m_0(2\pi)^3}} a_{\text{Kontinu}}(\mathbf{p})$ |
+
+---
+
+## Dampak Redefinisi pada Relasi Komutasi dan Rapat Muatan/Arus
+
+### 1. Perubahan Delta Kronecker ke Fungsi Delta Dirac pada Komutator
+
+Pada kuantisasi kotak **Mandl & Shaw**, operator tangga memenuhi relasi komutasi diskrit dengan **delta Kronecker**:
+
+$$
+[a_{\mathbf{k}}, a_{\mathbf{k}'}^\dagger] = \delta_{\mathbf{k}, \mathbf{k}'}
+$$
+
+Untuk melihat bagaimana relasi ini berubah di limit $V \to \infty$, perhatikan sifat fungsi uji $f(\mathbf{k})$ dalam penjumlahan diskrit yang diubah ke integral kontinu:
+
+$$
+f(\mathbf{k}') = \sum_{\mathbf{k}} f(\mathbf{k}) \delta_{\mathbf{k}, \mathbf{k}'} = \sum_{\mathbf{k}} \frac{V}{(2\pi)^3} \Delta^3\mathbf{k} \, f(\mathbf{k}) \delta_{\mathbf{k}, \mathbf{k}'}
+\xrightarrow{V \to \infty}
+\int \frac{d^3\mathbf{k}}{(2\pi)^3} f(\mathbf{k}) \left[ V \delta_{\mathbf{k}, \mathbf{k}'} \right]
+$$
+
+Karena $\int d^3\mathbf{k}\, f(\mathbf{k}) \delta^{(3)}(\mathbf{k}-\mathbf{k}') = f(\mathbf{k}')$, kita memperoleh korespondensi limit:
+
+$$
+V \delta_{\mathbf{k}, \mathbf{k}'} \xrightarrow{V \to \infty} (2\pi)^3 \delta^{(3)}(\mathbf{k} - \mathbf{k}')
+$$
+
+Dengan mensubstitusikan $a(\mathbf{k}) = \sqrt{V} a_{\mathbf{k}}$, komutator kontinu otomatis menjadi:
+
+$$
+[a(\mathbf{k}), a^\dagger(\mathbf{k}')] = V [a_{\mathbf{k}}, a_{\mathbf{k}'}^\dagger] = V \delta_{\mathbf{k}, \mathbf{k}'} \xrightarrow{V \to \infty} (2\pi)^3 \delta^{(3)}(\mathbf{k} - \mathbf{k}')
+$$
+
+Begitu pula untuk konvensi **Griffiths** dan **Greiner** jika koefisiennya dipromosikan menjadi operator:
+
+- **Griffiths:** $[a_{\text{Griffiths}}(\mathbf{p}), a_{\text{Griffiths}}^\dagger(\mathbf{p}')] = \frac{1}{2E_{\mathbf{p}}} (2\pi)^3 \delta^{(3)}(\mathbf{p} - \mathbf{p}')$.
+- **Greiner:** $[a_{\text{Greiner}}(\mathbf{p}), a_{\text{Greiner}}^\dagger(\mathbf{p}')] = \frac{1}{2m_0} \delta^{(3)}(\mathbf{p} - \mathbf{p}')$ (faktor $(2\pi)^3$ di pembilang dan penyebut saling mencoret).
+
+### 2. Dampak pada Rapat Muatan ($\rho$) dan Rapat Arus ($\mathbf{j}$)
+
+Untuk medan Klein-Gordon kompleks, rapat arus-4 yang lestari ($\partial_\mu j^\mu = 0$) adalah:
+
+$$
+j^\mu = i\left( \phi^\dagger \partial^\mu \phi - (\partial^\mu \phi^\dagger) \phi \right), \qquad \text{dengan } \rho = j^0 = i\left(\phi^\dagger \dot{\phi} - \dot{\phi}^\dagger \phi\right)
+$$
+
+Karena medan total $\phi(x)$ itu sendiri **tidak berubah** oleh redefinisi koefisien, maka total muatan $Q = \int d^3x \, \rho$ juga invarian, hanya faktor bobotnya di ruang momentum yang bergeser:
+
+- **Dalam konvensi Mandl & Shaw / QFT Kontinu Standar** (di mana faktor $\frac{1}{\sqrt{2E_{\mathbf{p}}}}$ berada di luar operator):
+  $$
+  Q = \sum_{\mathbf{k}} \left( a_{\mathbf{k}}^\dagger a_{\mathbf{k}} - b_{\mathbf{k}}^\dagger b_{\mathbf{k}} \right) = \int \frac{d^3\mathbf{p}}{(2\pi)^3} \left( a^\dagger(\mathbf{p})a(\mathbf{p}) - b^\dagger(\mathbf{p})b(\mathbf{p}) \right)
+  $$
+  (setelah *normal ordering*). Setiap partikel memberi muatan $+1$ dan antipartikel $-1$ tanpa faktor $2E_{\mathbf{p}}$ tersisa.
+
+- **Dalam konvensi Griffiths** (di mana $\frac{1}{\sqrt{2E_{\mathbf{p}}}}$ diserap ke dalam $a_{\text{Griffiths}}$):
+  Faktor $2E_{\mathbf{p}}$ muncul di depan rapat muatan ruang momentum:
+  $$
+  Q = \int \frac{d^3\mathbf{p}}{(2\pi)^3} \, 2E_{\mathbf{p}} \left( |a_{\text{Griffiths}}(\mathbf{p})|^2 - |b_{\text{Griffiths}}(\mathbf{p})|^2 \right)
+  $$
+
+- **Dalam konvensi Greiner** (di mana $\frac{1}{\sqrt{2m_0(2\pi)^3}}$ diserap ke dalam $a_{\text{Greiner}}$):
+  Rapat muatan terintegrasi menjadi $Q = \int d^3p \, 2m_0 \left( |a_{\text{Greiner}}(\mathbf{p})|^2 - |b_{\text{Greiner}}(\mathbf{p})|^2 \right)$ dalam satuan natural, sehingga untuk satu paket gelombang ternormalisasi $\int d^3p\,|a_{\text{Greiner}}(\mathbf{p})|^2 = \frac{1}{2m_0}$ (atau faktor $\frac{E_p}{m_0 c^2}$ bila memakai normalisasi non-relativistik).
+
+::: {.takeaway-box}
+**Intisari:** Semua konvensi di atas sepenuhnya setara secara fisis. Menyerap $\frac{1}{\sqrt{2E_{\mathbf{p}}}}$ ke dalam amplitudo membuat ekspansi $\phi(x)$ terlihat lebih sederhana (seperti di Griffiths), sedangkan menaruhnya di luar integral membuat operator bilangan $a^\dagger(\mathbf{p})a(\mathbf{p})$ langsung menghitung jumlah partikel per elemen ruang fase $\frac{d^3\mathbf{p}}{(2\pi)^3}$ (seperti di Mandl & Shaw dan QFT standar).
+:::
