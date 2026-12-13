@@ -1,0 +1,273 @@
+---
+title: "Solusi Persamaan Dirac dengan Transformasi Fourier"
+subtitle: "Menurunkan Gelombang Bidang Spinor $u_s(\\mathbf{p})$ dan $v_s(\\mathbf{p})$ serta Relasi Ortogonalitasnya"
+lang: id
+---
+
+## Titik Awal: Persamaan Dirac dalam Ruang Posisi-Waktu
+
+Medan spinor bebas bermassa $m$ memenuhi **Persamaan Dirac**:
+
+$$
+(i\gamma^\mu \partial_\mu - m)\psi(x) = 0
+$$
+
+dengan konvensi metrik Minkowski $g^{\mu\nu} = \operatorname{diag}(+1, -1, -1, -1)$ dan matriks gamma $\gamma^\mu$ yang memenuhi aljabar Clifford $\{\gamma^\mu, \gamma^\nu\} = 2g^{\mu\nu}I_4$. Dalam **representasi Dirac-Pauli** standar, matriks $\gamma^\mu$ berbentuk blok $2 \times 2$:
+
+$$
+\gamma^0 = \begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix}, \qquad
+\gamma^i = \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0 \end{pmatrix} \quad (i = 1, 2, 3)
+$$
+
+di mana $\sigma^i$ adalah matriks Pauli. Persamaan ini adalah sistem persamaan diferensial parsial orde satu untuk 4 komponen $\psi(x)$. Untuk mengubah turunan ruang-waktu $\partial_\mu$ menjadi persamaan aljabar, kita terapkan **Transformasi Fourier**.
+
+---
+
+## Langkah 1: Transformasi Fourier 4-Dimensi & Kondisi Kulit Massa
+
+Tuliskan $\psi(x)$ sebagai superposisi gelombang bidang 4-dimensi:
+
+$$
+\psi(x) = \int \frac{d^4p}{(2\pi)^4} \, e^{-ip\cdot x} \, \tilde{\psi}(p), \qquad \text{dengan } p\cdot x = p^0 t - \mathbf{p}\cdot\mathbf{x}
+$$
+
+Substitusikan ke persamaan Dirac. Karena $\partial_\mu e^{-ip\cdot x} = -ip_\mu e^{-ip\cdot x}$, operator turunan berubah menjadi $i\partial_\mu \to p_\mu$:
+
+$$
+\int \frac{d^4p}{(2\pi)^4} \, e^{-ip\cdot x} \left( \gamma^\mu p_\mu - m \right) \tilde{\psi}(p) = 0
+$$
+
+Agar integral ini nol untuk semua $x$, koefisien di ruang momentum harus nol:
+
+$$
+(\not{p} - m)\tilde{\psi}(p) = 0, \qquad (\not{p} \equiv \gamma^\mu p_\mu)
+$$
+
+### Mengapa Harus Dikalikan $(\not{p} + m)$? (Tinjauan Matriks $4 \times 4$)
+
+Selama masih berbentuk $\gamma^\mu$ (atau $\not{p}$), faktor $(\gamma^\mu p_\mu - m)$ adalah sebuah **matriks berukuran $4 \times 4$**, bukan bilangan skalar biasa. Artinya, $(\gamma^\mu p_\mu - m)\tilde{\psi}(p) = 0$ sebenarnya adalah **sistem 4 persamaan linear yang saling terkopel**, di mana keempat komponen spinor $(\tilde{\psi}_1, \tilde{\psi}_2, \tilde{\psi}_3, \tilde{\psi}_4)$ saling bercampur.
+
+Bandingkan bentuk matriksnya sebelum dan sesudah dikalikan $(\not{p} + m)$ dari sebelah kiri:
+
+1. **Sebelum dikali $(\not{p} + m)$ (masih dalam $\gamma^\mu$):**
+   Elemen di luar diagonalnya tidak nol sehingga momentum $p^\mu$ dan komponen $\tilde{\psi}_a$ saling terkopel:
+   $$
+   \begin{pmatrix}
+   p^0 - m & 0 & -p^3 & -p^1 + ip^2 \\
+   0 & p^0 - m & -p^1 - ip^2 & p^3 \\
+   p^3 & p^1 - ip^2 & -p^0 - m & 0 \\
+   p^1 + ip^2 & -p^3 & 0 & -p^0 - m
+   \end{pmatrix}
+   \begin{pmatrix} \tilde{\psi}_1 \\ \tilde{\psi}_2 \\ \tilde{\psi}_3 \\ \tilde{\psi}_4 \end{pmatrix}
+   =
+   \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+   $$
+   Dari bentuk terkopel ini, sulit melihat secara langsung syarat apa yang harus dipenuhi oleh momentum $p^\mu$.
+
+2. **Sesudah dikali $(\not{p} + m)$:**
+   Dengan memanfaatkan aljabar Clifford $\{\gamma^\mu, \gamma^\nu\} = 2g^{\mu\nu}I_4$, suku silang saling meniadakan dan $\not{p}^2$ tereduksi menjadi skalar $p^2$ dikali matriks identitas:
+   $$
+   (\not{p} + m)(\not{p} - m) = \not{p}^2 - m\not{p} + m\not{p} - m^2 I_4 = \left(\frac{1}{2}\sum_{\mu,\nu} p_\mu p_\nu \{\gamma^\mu,\gamma^\nu\}\right) - m^2 I_4 = (p^2 - m^2)I_4
+   $$
+   Semua elemen di luar diagonal utama hilang (menjadi nol), dan elemen diagonalnya seragam:
+   $$
+   \begin{pmatrix}
+   p^2 - m^2 & 0 & 0 & 0 \\
+   0 & p^2 - m^2 & 0 & 0 \\
+   0 & 0 & p^2 - m^2 & 0 \\
+   0 & 0 & 0 & p^2 - m^2
+   \end{pmatrix}
+   \begin{pmatrix} \tilde{\psi}_1 \\ \tilde{\psi}_2 \\ \tilde{\psi}_3 \\ \tilde{\psi}_4 \end{pmatrix}
+   =
+   \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+   $$
+   Karena sudah diagonal sempurna, setiap baris langsung terbaca sebagai persamaan skalar mandiri:
+   $$
+   (p^2 - m^2)\tilde{\psi}_a = 0 \qquad (\text{untuk } a = 1, 2, 3, 4)
+   $$
+   Agar ada solusi tak-trivial ($\tilde{\psi} \neq 0$), skalar pengalinya wajib nol:
+   $$
+   p^2 - m^2 = 0 \implies (p^0)^2 = \mathbf{p}^2 + m^2 \implies p^0 = \pm E_{\mathbf{p}}, \qquad E_{\mathbf{p}} \equiv \sqrt{\mathbf{p}^2 + m^2} > 0
+   $$
+
+::: {.callout-warning}
+### Satu Catatan Penting: Menyaring Kembali Solusi ke Persamaan Asli!
+Ketika kita mengalikan persamaan awal dengan $(\not{p} + m)$, himpunan solusinya menjadi lebih luas (seperti mengkuadratkan persamaan biasa: $x = 2 \implies x^2 = 4$, di mana $x = -2$ ikut masuk).
+
+- Matriks $(p^2 - m^2)I_4 = 0$ **hanya** memberi syarat energi-momentum ($p^2 = m^2$) dan masih mengizinkan keempat komponen $\tilde{\psi}_a$ bernilai bebas.
+- Oleh karena itu, setelah mendapatkan syarat $p^2 = m^2$, kita **wajib kembali ke persamaan matriks asli** $(\not{p} - m)u = 0$ (dan $(\not{p} + m)v = 0$) pada Langkah 3 untuk menyaring solusi mana yang valid. Penyaringan inilah yang mereduksi ruang solusi dari **4 derajat kebebasan menjadi hanya 2 basis spinor** ($u_1, u_2$ untuk energi positif dan $v_1, v_2$ untuk energi negatif).
+:::
+
+### Penjelasan Detail Identitas Fungsi Delta Dirac $\delta(p^2 - m^2)$ (Dua Cabang Hiperboloid)
+
+Dalam teori distribusi, persamaan aljabar $(p^2 - m^2)\tilde{\psi}(p) = 0$ memiliki solusi umum berupa distribusi fungsi delta Dirac $\tilde{\psi}(p) = 2\pi\,\delta(p^2 - m^2)\,\tilde{\psi}_{\text{on-shell}}(p)$, sebab $x\,\delta(x) = 0$ untuk setiap $x$. (Faktor $2\pi$ disertakan sebagai konvensi agar nanti tepat mencoret penyebut $\frac{dp^0}{2\pi}$.)
+
+Mengapa $\delta(p^2 - m^2)$ terpecah menjadi dua cabang? Gunakan **identitas umum fungsi delta komposisi** untuk fungsi satu variabel $f(z)$ yang memiliki akar-akar sederhana $z_k$ (yakni $f(z_k) = 0$ dan $f'(z_k) \neq 0$):
+
+$$
+\delta(f(z)) = \sum_{k} \frac{\delta(z - z_k)}{|f'(z_k)|}
+$$
+
+Terapkan rumus ini pada variabel $z = p^0$ (dengan $\mathbf{p}$ dianggap tetap) dan fungsi:
+$$
+f(p^0) = p^2 - m^2 = (p^0)^2 - \mathbf{p}^2 - m^2 = (p^0)^2 - E_{\mathbf{p}}^2
+$$
+
+1. **Cari akar-akar $f(p^0) = 0$:**
+   $$
+   (p^0)^2 - E_{\mathbf{p}}^2 = 0 \implies p^0_1 = +E_{\mathbf{p}}, \qquad p^0_2 = -E_{\mathbf{p}}
+   $$
+   Secara geometris di ruang momentum 4D $(p^0, \mathbf{p})$, persamaan $p^2 = m^2$ membentuk **hiperboloid dua lembaran (*two-sheeted hyperboloid*)**: cabang atas $p^0 = +\sqrt{\mathbf{p}^2 + m^2}$ dan cabang bawah $p^0 = -\sqrt{\mathbf{p}^2 + m^2}$.
+
+2. **Hitung turunan pertama $f'(p^0) = \frac{d}{dp^0}\left((p^0)^2 - E_{\mathbf{p}}^2\right) = 2p^0$:**
+   - Pada cabang atas ($p^0 = +E_{\mathbf{p}}$): $|f'(+E_{\mathbf{p}})| = |2E_{\mathbf{p}}| = 2E_{\mathbf{p}}$.
+   - Pada cabang bawah ($p^0 = -E_{\mathbf{p}}$): $|f'(-E_{\mathbf{p}})| = |-2E_{\mathbf{p}}| = 2E_{\mathbf{p}}$.
+
+3. **Substitusikan ke identitas fungsi delta:**
+   $$
+   \delta(p^2 - m^2) = \frac{\delta(p^0 - E_{\mathbf{p}})}{|2E_{\mathbf{p}}|} + \frac{\delta(p^0 + E_{\mathbf{p}})}{|-2E_{\mathbf{p}}|} = \frac{1}{2E_{\mathbf{p}}} \left[ \delta(p^0 - E_{\mathbf{p}}) + \delta(p^0 + E_{\mathbf{p}}) \right]
+   $$
+
+Sehingga:
+$$
+\tilde{\psi}(p) = \frac{2\pi}{2E_{\mathbf{p}}} \left[ \delta(p^0 - E_{\mathbf{p}}) + \delta(p^0 + E_{\mathbf{p}}) \right] \tilde{\psi}_{\text{on-shell}}(p^0, \mathbf{p})
+$$
+
+Ketika dimasukkan ke integral Fourier $\int \frac{d^4p}{(2\pi)^4} = \int \frac{d^3p}{(2\pi)^3} \int \frac{dp^0}{2\pi}$, faktor $2\pi$ saling mencoret dan menyisakan ukuran integrasi invarian Lorentz $\frac{d^3p}{(2\pi)^3 2E_{\mathbf{p}}}$.
+
+---
+
+## Langkah 2: Memisahkan Cabang Energi Positif dan Negatif
+
+Integralkan $\psi(x)$ atas $dp^0$ menggunakan kedua fungsi delta di atas:
+
+1. **Cabang $p^0 = +E_{\mathbf{p}}$ (frekuensi positif):**
+   Menghasilkan faktor $e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})}$ dengan spinor amplitudo yang kita namai $u(\mathbf{p})$, yang memenuhi:
+   $$
+   (\not{p} - m)u(\mathbf{p}) = 0 \qquad (\text{dengan } p^0 = +E_{\mathbf{p}})
+   $$
+
+2. **Cabang $p^0 = -E_{\mathbf{p}}$ (frekuensi negatif):**
+   Menghasilkan faktor $e^{-i(-E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} = e^{+i(E_{\mathbf{p}}t + \mathbf{p}\cdot\mathbf{x})}$. Agar koordinat ruangnya sejajar dengan gelombang bidang standar $\mathbf{p}\cdot\mathbf{x}$, kita lakukan substitusi variabel integrasi $\mathbf{p} \to -\mathbf{p}$ (karena $E_{-\mathbf{p}} = E_{\mathbf{p}}$ dan $\int d^3p$ invarian). Eksponensialnya menjadi $e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})}$, dan spinor amplitudonya kita namai $v(\mathbf{p})$ yang memenuhi persamaan dengan tanda momentum 4 terbalik ($p^\mu \to -p^\mu$):
+   $$
+   (-\not{p} - m)v(\mathbf{p}) = 0 \;\implies\; (\not{p} + m)v(\mathbf{p}) = 0 \qquad (\text{dengan } p^0 = +E_{\mathbf{p}})
+   $$
+
+Dengan memisahkan koefisien operator untuk kedua cabang (diberi faktor normalisasi standar $\frac{1}{\sqrt{2E_{\mathbf{p}}}}$), kita memperoleh ekspansi umum medan Dirac:
+
+$$
+\psi(t, \mathbf{x}) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}} \sum_{s=1}^{2} \left( \hat{b}_{\mathbf{p},s} u_s(\mathbf{p}) e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} + \hat{d}_{\mathbf{p},s}^\dagger v_s(\mathbf{p}) e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+
+---
+
+## Langkah 3: Solusi Eksplisit Spinor $u_s(\mathbf{p})$ dan $v_s(\mathbf{p})$
+
+### Spinor Energi Positif $u_s(\mathbf{p})$
+Tulis $\not{p} = \gamma^0 E_{\mathbf{p}} - \boldsymbol{\gamma}\cdot\mathbf{p}$ dalam bentuk matriks blok $2\times 2$ dan bagi spinor 4-komponen menjadi dua spinor 2-komponen $u = \begin{pmatrix} \phi \\ \chi \end{pmatrix}$:
+
+$$
+(\not{p} - m)u =
+\begin{pmatrix}
+(E_{\mathbf{p}} - m)I_2 & -\boldsymbol{\sigma}\cdot\mathbf{p} \\
+\boldsymbol{\sigma}\cdot\mathbf{p} & -(E_{\mathbf{p}} + m)I_2
+\end{pmatrix}
+\begin{pmatrix} \phi \\ \chi \end{pmatrix} = 0
+$$
+
+Dari baris bawah kita peroleh hubungan langsung antara komponen bawah $\chi$ dan komponen atas $\phi$:
+
+$$
+(\boldsymbol{\sigma}\cdot\mathbf{p})\phi - (E_{\mathbf{p}} + m)\chi = 0 \implies \chi = \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\phi
+$$
+
+*(Baris atas otomatis terpenuhi karena $(\boldsymbol{\sigma}\cdot\mathbf{p})^2 = \mathbf{p}^2 I_2 = (E_{\mathbf{p}}^2 - m^2)I_2$, sehingga $(E_{\mathbf{p}}-m)\phi - \frac{E_{\mathbf{p}}^2-m^2}{E_{\mathbf{p}}+m}\phi = 0$.)*
+
+Untuk dua keadaan spin bebas ($s = 1, 2$), pilih basis ortonormal 2-komponen $\xi_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ dan $\xi_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ ($\xi_s^\dagger \xi_r = \delta_{sr}$) serta faktor normalisasi $\sqrt{E_{\mathbf{p}} + m}$:
+
+$$
+u_s(\mathbf{p}) = \sqrt{E_{\mathbf{p}} + m}
+\begin{pmatrix}
+\xi_s \\
+\dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\xi_s
+\end{pmatrix}
+$$
+
+### Spinor Energi Negatif $v_s(\mathbf{p})$
+Untuk $(\not{p} + m)v = 0$ dengan $v = \begin{pmatrix} \phi \\ \chi \end{pmatrix}$:
+
+$$
+(\not{p} + m)v =
+\begin{pmatrix}
+(E_{\mathbf{p}} + m)I_2 & -\boldsymbol{\sigma}\cdot\mathbf{p} \\
+\boldsymbol{\sigma}\cdot\mathbf{p} & -(E_{\mathbf{p}} - m)I_2
+\end{pmatrix}
+\begin{pmatrix} \phi \\ \chi \end{pmatrix} = 0
+$$
+
+Dari baris atas kita peroleh $\phi$ dalam suku $\chi$:
+
+$$
+(E_{\mathbf{p}} + m)\phi - (\boldsymbol{\sigma}\cdot\mathbf{p})\chi = 0 \implies \phi = \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\chi
+$$
+
+Dengan memilih basis spin 2-komponen $\eta_s$ ($\eta_s^\dagger \eta_r = \delta_{sr}$) dan normalisasi $\sqrt{E_{\mathbf{p}} + m}$:
+
+$$
+v_s(\mathbf{p}) = \sqrt{E_{\mathbf{p}} + m}
+\begin{pmatrix}
+\dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\eta_s \\
+\eta_s
+\end{pmatrix}
+$$
+
+::: {.callout-note}
+### Apa Itu Vektor Basis $\xi_s$ dan $\eta_s$ ($s = 1, 2$)?
+Saat menyaring solusi kembali ke persamaan matriks asli, hubungan $\chi = \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}}+m}\phi$ (untuk $u$) dan $\phi = \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}}+m}\chi$ (untuk $v$) meninggalkan **2 komponen bebas**—yakni spin-1/2 (spin atas dan spin bawah):
+
+- **$\xi_s$ ($s = 1, 2$)** adalah dua vektor basis ortonormal di ruang spin-1/2 ($\mathbb{C}^2$) untuk partikel:
+  $$
+  \xi_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \;\text{(spin atas)}, \qquad \xi_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \;\text{(spin bawah)}, \qquad \xi_s^\dagger \xi_r = \delta_{sr}
+  $$
+- **$\eta_s$ ($s = 1, 2$)** adalah dua vektor basis ortonormal di ruang $\mathbb{C}^2$ untuk spinor energi negatif / antipartikel ($\eta_s^\dagger \eta_r = \delta_{sr}$). Ada dua konvensi yang umum dipakai di buku teks:
+  1. **Konvensi basis standar** (paling langsung): $\eta_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \;\eta_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+  2. **Konvensi konjugasi muatan** (mis. Peskin & Schroeder / Bjorken & Drell, agar label spin $s=1,2$ pada antipartikel selaras dengan spin fisis positron yang membalik arah spin): $\eta_1 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \;\eta_2 = -\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ (atau $\eta_s = -i\sigma_y \xi_s^*$).
+
+  Kedua konvensi tersebut sama-sama memenuhi $\eta_s^\dagger \eta_r = \delta_{sr}$, sehingga semua relasi ortogonalitas $v_s^\dagger v_r = 2E_{\mathbf{p}}\delta_{sr}$ dan $u_s^\dagger(\mathbf{p})v_r(-\mathbf{p}) = 0$ tetap berlaku persis sama!
+:::
+
+---
+
+## Langkah 4: Pembuktian Relasi Ortogonalitas Spinor
+
+Ketiga relasi ortogonalitas berikut adalah kunci untuk membalikkan transformasi Fourier dan mendiagonalisasi Hamiltonian pada **Jalur 2**:
+
+1. **Ortogonalitas $u_s^\dagger(\mathbf{p}) u_r(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{sr}$:**
+   $$
+   \begin{aligned}
+   u_s^\dagger(\mathbf{p}) u_r(\mathbf{p})
+   &= (E_{\mathbf{p}} + m) \left[ \xi_s^\dagger \xi_r + \xi_s^\dagger \frac{(\boldsymbol{\sigma}\cdot\mathbf{p})^2}{(E_{\mathbf{p}} + m)^2} \xi_r \right] \\
+   &= (E_{\mathbf{p}} + m) \left[ 1 + \frac{E_{\mathbf{p}}^2 - m^2}{(E_{\mathbf{p}} + m)^2} \right] \delta_{sr} \\
+   &= (E_{\mathbf{p}} + m) \left[ \frac{(E_{\mathbf{p}} + m) + (E_{\mathbf{p}} - m)}{E_{\mathbf{p}} + m} \right] \delta_{sr} = 2E_{\mathbf{p}}\delta_{sr}
+   \end{aligned}
+   $$
+
+2. **Ortogonalitas $v_s^\dagger(\mathbf{p}) v_r(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{sr}$:**
+   Dengan aljabar yang persis sama pada $\eta_s^\dagger \eta_r = \delta_{sr}$:
+   $$
+   v_s^\dagger(\mathbf{p}) v_r(\mathbf{p}) = (E_{\mathbf{p}} + m) \left[ \frac{\mathbf{p}^2}{(E_{\mathbf{p}} + m)^2} + 1 \right] \eta_s^\dagger \eta_r = 2E_{\mathbf{p}}\delta_{sr}
+   $$
+
+3. **Ortogonalitas Silang $u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p}) = 0$:**
+   Perhatikan bahwa mengganti $\mathbf{p} \to -\mathbf{p}$ pada $v_r(-\mathbf{p})$ membalik tanda $\boldsymbol{\sigma}\cdot(-\mathbf{p}) = -\boldsymbol{\sigma}\cdot\mathbf{p}$:
+   $$
+   \begin{aligned}
+   u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p})
+   &= (E_{\mathbf{p}} + m)
+   \begin{pmatrix} \xi_s^\dagger & \xi_s^\dagger \dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m} \end{pmatrix}
+   \begin{pmatrix} -\dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\eta_r \\ \eta_r \end{pmatrix} \\
+   &= (E_{\mathbf{p}} + m) \left[ -\xi_s^\dagger \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\eta_r + \xi_s^\dagger \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\eta_r \right] = 0
+   \end{aligned}
+   $$
+
+Dengan cara yang sama, $v_s^\dagger(\mathbf{p}) u_r(-\mathbf{p}) = 0$. Semua hasil inilah yang menjadi fondasi langsung untuk **Jalur 2 (Kuantisasi Kanonik Medan Dirac)**.

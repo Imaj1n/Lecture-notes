@@ -1,0 +1,263 @@
+---
+title: "Jalur 1: Basis Okupasi, Determinan Slater & Transformasi Jordan-Wigner"
+subtitle: "Pendekatan Aljabar Mekanika Kuantum Banyak-Partikel dan Komputasi Kuantum"
+lang: id
+---
+
+## Titik Awal: Batas Osilator Harmonik Kuantum (QHO)
+
+Dalam mekanika kuantum satu-partikel, **Osilator Harmonik Kuantum (QHO)** adalah tempat pertama kali kita mengenal operator tangga. Dengan memfaktorkan Hamiltonian:
+
+$$
+\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2 \hat{x}^2 = \hbar\omega \left( \hat{a}^\dagger \hat{a} + \frac{1}{2} \right)
+$$
+
+diperoleh operator tangga $\hat{a}, \hat{a}^\dagger$ yang memenuhi relasi **komutasi**:
+
+$$
+[\hat{a}, \hat{a}^\dagger] = 1
+$$
+
+Relasi komutasi ini menghasilkan menara tingkat energi tak terbatas: $n = 0, 1, 2, 3, \dots, \infty$, yang persis menggambarkan satu mode **boson**.
+
+Namun, untuk **fermion**, Prinsip Larangan Pauli melarang lebih dari satu partikel menempati mode kuantum yang sama ($n \in \{0, 1\}$). Oleh karena itu, dalam Jalur 1 ini kita tidak menurunkan operator tangga fermion dari $\hat{x}$ dan $\hat{p}$ QHO, melainkan langsung dari **penerjemahan Determinan Slater ke ruang bilangan okupasi** dan **struktur ruang keadaan 2-level** (Transformasi Jordan-Wigner).
+
+---
+
+## Menerjemahkan Determinan Slater ke Ruang Bilangan Okupasi
+
+### Mengapa Determinan Slater Merepotkan?
+
+Dalam **kuantisasi pertama**, fungsi gelombang untuk $N$ fermion identik yang menempati orbital partikel-tunggal $\phi_{\alpha_1}, \phi_{\alpha_2}, \dots, \phi_{\alpha_N}$ harus antisimetris terhadap pertukaran koordinat dua partikel mana pun ($x_a \leftrightarrow x_b$). Bentuk bakunya adalah **Determinan Slater**:
+
+$$
+\Psi_{\alpha_1, \alpha_2, \dots, \alpha_N}(x_1, x_2, \dots, x_N) = \frac{1}{\sqrt{N!}}
+\begin{vmatrix}
+\phi_{\alpha_1}(x_1) & \phi_{\alpha_2}(x_1) & \cdots & \phi_{\alpha_N}(x_1) \\
+\phi_{\alpha_1}(x_2) & \phi_{\alpha_2}(x_2) & \cdots & \phi_{\alpha_N}(x_2) \\
+\vdots & \vdots & \ddots & \vdots \\
+\phi_{\alpha_1}(x_N) & \phi_{\alpha_2}(x_N) & \cdots & \phi_{\alpha_N}(x_N)
+\end{vmatrix}
+$$
+
+Untuk $N=2$ di keadaan $\alpha$ dan $\beta$, bentuknya adalah:
+
+$$
+\Psi_{\alpha,\beta}(x_1, x_2) = \frac{1}{\sqrt{2}} \left[ \phi_\alpha(x_1)\phi_\beta(x_2) - \phi_\beta(x_1)\phi_\alpha(x_2) \right]
+$$
+
+Meskipun eksak, penulisan determinan Slater memiliki tiga kelemahan praktis:
+
+- **Label partikel semu ($x_1, \dots, x_N$):** Partikel identik tidak dapat dibedakan, namun kita dipaksa memberi nomor $1, 2, \dots, N$ lalu mengantisimetrisasi kembali.
+- **Ledakan kombinatorial:** Jumlah suku dalam determinan tumbuh sebesar $N!$.
+- **Jumlah partikel tetap:** Determinan berukuran $N \times N$ tidak dapat langsung menggambarkan proses penciptaan atau pemusnahan partikel.
+
+### Langkah-Langkah Penerjemahan Langsung ke Basis Okupasi
+
+Dalam **kuantisasi kedua (ruang Fock)**, kita berhenti menanyakan *"partikel ke-$k$ ada di orbital mana?"* dan mulai menanyakan *"berapa banyak partikel yang mengisi setiap mode/orbital?"*.
+
+Untuk menerjemahkan determinan Slater ke vektor bilangan okupasi $|n_1, n_2, \dots, n_M\rangle$ tanpa kehilangan informasi tanda ($\pm$), ikuti **3 langkah baku** berikut:
+
+1. **Tetapkan Urutan Kanonik (*Canonical Ordering*) Mode:**
+   Misalkan sistem memiliki $M$ mode partikel-tunggal (orbital) yang terurut secara tetap: $\text{Mode } 1, \text{Mode } 2, \dots, \text{Mode } M$. Urutan ini adalah konvensi wajib agar tanda fase konsisten sepanjang perhitungan.
+
+2. **Identifikasi Bilangan Okupasi $n_k \in \{0, 1\}$:**
+   Untuk setiap mode $k \in \{1, \dots, M\}$, $n_k = 1$ jika orbital $\phi_k$ muncul di dalam determinan Slater, dan $n_k = 0$ jika tidak muncul.
+
+3. **Terjemahkan ke Produk Operator Penciptaan dengan Urutan Menaik:**
+   Misalkan orbital yang terisi pada determinan Slater adalah $\alpha_1 < \alpha_2 < \dots < \alpha_N$. Pemetaan langsungnya adalah:
+   $$
+   \Psi_{\alpha_1, \alpha_2, \dots, \alpha_N}(x_1, \dots, x_N)
+   \;\longleftrightarrow\;
+   |0, \dots, 1_{\alpha_1}, \dots, 1_{\alpha_2}, \dots, 1_{\alpha_N}, \dots, 0\rangle
+   \equiv
+   \hat{c}_{\alpha_1}^\dagger \hat{c}_{\alpha_2}^\dagger \cdots \hat{c}_{\alpha_N}^\dagger |0\rangle
+   $$
+
+::: {.callout-important}
+### Aturan Tanda saat Urutan Kolom Determinan Tidak Menaik
+Jika determinan Slater ditulis dengan urutan kolom yang berbeda dari urutan kanonik, misal $(\beta, \alpha)$ dengan $\alpha < \beta$, maka:
+$$
+\Psi_{\beta, \alpha}(x_1, x_2) = -\Psi_{\alpha, \beta}(x_1, x_2)
+\;\longleftrightarrow\;
+\hat{c}_\beta^\dagger \hat{c}_\alpha^\dagger |0\rangle = -\hat{c}_\alpha^\dagger \hat{c}_\beta^\dagger |0\rangle = -|1_\alpha, 1_\beta\rangle
+$$
+Secara umum, jika daftar indeks $(\gamma_1, \gamma_2, \dots, \gamma_N)$ adalah suatu permutasi $P$ dari urutan menaik $(\alpha_1, \dots, \alpha_N)$, maka:
+$$
+\Psi_{\gamma_1, \dots, \gamma_N} \;\longleftrightarrow\; \hat{c}_{\gamma_1}^\dagger \cdots \hat{c}_{\gamma_N}^\dagger |0\rangle = (-1)^{\text{sgn}(P)} \, |n_1, n_2, \dots, n_M\rangle
+$$
+:::
+
+#### Contoh Penerjemahan Langsung ($M = 4$ mode)
+Misalkan kita memiliki 4 orbital berurutan: $\phi_1, \phi_2, \phi_3, \phi_4$.
+
+| Keadaan di Kuantisasi Pertama (Determinan Slater) | Mode Terisi | Permutasi ke Urutan Menaik | Vektor Ruang Okupasi |
+| :--- | :---: | :---: | :--- |
+| Keadaan vakum (0 partikel) | — | — | $\|0, 0, 0, 0\rangle = \|0\rangle$ |
+| $\phi_2(x_1)$ | $\{2\}$ | $(2)$ (genap) | $\|0, 1, 0, 0\rangle = \hat{c}_2^\dagger \|0\rangle$ |
+| $\frac{1}{\sqrt{2}}\det[\phi_1, \phi_3]$ | $\{1, 3\}$ | $(1, 3)$ (genap) | $\|1, 0, 1, 0\rangle = \hat{c}_1^\dagger \hat{c}_3^\dagger \|0\rangle$ |
+| $\frac{1}{\sqrt{2}}\det[\phi_3, \phi_1]$ | $\{1, 3\}$ | $(3, 1) \to 1$ tukar (ganjil) | $-\|1, 0, 1, 0\rangle = \hat{c}_3^\dagger \hat{c}_1^\dagger \|0\rangle$ |
+| $\frac{1}{\sqrt{6}}\det[\phi_4, \phi_1, \phi_2]$ | $\{1, 2, 4\}$ | $(4,1,2) \to (1,2,4)$ (2 tukar, genap) | $+\|1, 1, 0, 1\rangle = \hat{c}_4^\dagger \hat{c}_1^\dagger \hat{c}_2^\dagger \|0\rangle$ |
+
+### Mengapa Aksi Operator Penciptaan/Pemusnahan Memunculkan Tanda $(-1)^{\sum_{j<k} n_j}$?
+
+Perhatikan apa yang terjadi ketika kita mengerjakan $\hat{c}_k^\dagger$ pada suatu vektor basis okupasi terurut $|n_1, n_2, \dots, n_M\rangle$:
+
+$$
+|n_1, n_2, \dots, n_M\rangle = (\hat{c}_1^\dagger)^{n_1} (\hat{c}_2^\dagger)^{n_2} \cdots (\hat{c}_{k-1}^\dagger)^{n_{k-1}} (\hat{c}_k^\dagger)^{n_k} \cdots (\hat{c}_M^\dagger)^{n_M} |0\rangle
+$$
+
+Jika kita mengalikan $\hat{c}_k^\dagger$ dari sebelah kiri (untuk mengisi mode $k$ yang awalnya kosong, $n_k = 0$), operator $\hat{c}_k^\dagger$ harus **bergeser ke kanan** melewati semua operator $(\hat{c}_j^\dagger)^{n_j}$ dengan $j < k$ agar menempati posisi kanoniknya di antara $k-1$ dan $k+1$.
+
+Setiap kali $\hat{c}_k^\dagger$ melewati satu operator $\hat{c}_j^\dagger$ yang aktif ($n_j = 1$), relasi antikomutasi $\hat{c}_k^\dagger \hat{c}_j^\dagger = -\hat{c}_j^\dagger \hat{c}_k^\dagger$ menyumbangkan satu faktor $(-1)$. Total faktor tanda yang terkumpul adalah:
+
+$$
+\hat{c}_k^\dagger |n_1, \dots, n_k, \dots, n_M\rangle = (1 - n_k) (-1)^{\sum_{j=1}^{k-1} n_j} \, |n_1, \dots, 1_k, \dots, n_M\rangle
+$$
+
+Dengan cara yang persis sama (atau mengambil konjugat Hermitean), operator pemusnahan $\hat{c}_k$ memberikan:
+
+$$
+\hat{c}_k |n_1, \dots, n_k, \dots, n_M\rangle = n_k (-1)^{\sum_{j=1}^{k-1} n_j} \, |n_1, \dots, 0_k, \dots, n_M\rangle
+$$
+
+Faktor tanda $(-1)^{\sum_{j=1}^{k-1} n_j}$ inilah yang disebut **faktor fase Jordan-Wigner**—menghitung paritas (genap/ganjil) jumlah fermion yang berada di mode-mode sebelum mode $k$.
+
+### Bukti Proyeksi Balik: Dari Ruang Fock ke Determinan Slater
+
+Untuk memverifikasi kesetaraan eksak antara kedua formalisme, definisikan **operator medan** pemusnahan di posisi $x$:
+
+$$
+\hat{\psi}(x) = \sum_{k} \phi_k(x) \hat{c}_k
+$$
+
+Mari kita hitung secara eksplisit proyeksi posisi untuk $N = 2$ ($\alpha \neq \beta$):
+
+$$
+\begin{aligned}
+\Psi(x_1, x_2) &= \frac{1}{\sqrt{2}} \langle 0 | \hat{\psi}(x_1) \hat{\psi}(x_2) \hat{c}_\alpha^\dagger \hat{c}_\beta^\dagger |0\rangle \\
+&= \frac{1}{\sqrt{2}} \sum_{k, m} \phi_k(x_1)\phi_m(x_2) \langle 0 | \hat{c}_k \hat{c}_m \hat{c}_\alpha^\dagger \hat{c}_\beta^\dagger |0\rangle
+\end{aligned}
+$$
+
+Kita evaluasi $\hat{c}_m \hat{c}_\alpha^\dagger \hat{c}_\beta^\dagger |0\rangle$ menggunakan $\hat{c}_m \hat{c}_\alpha^\dagger = \delta_{m\alpha} - \hat{c}_\alpha^\dagger \hat{c}_m$:
+
+$$
+\begin{aligned}
+\hat{c}_m \hat{c}_\alpha^\dagger \hat{c}_\beta^\dagger |0\rangle
+&= \left( \delta_{m\alpha} - \hat{c}_\alpha^\dagger \hat{c}_m \right) \hat{c}_\beta^\dagger |0\rangle \\
+&= \delta_{m\alpha} \hat{c}_\beta^\dagger |0\rangle - \hat{c}_\alpha^\dagger \left( \delta_{m\beta} - \hat{c}_\beta^\dagger \hat{c}_m \right) |0\rangle \\
+&= \delta_{m\alpha} \hat{c}_\beta^\dagger |0\rangle - \delta_{m\beta} \hat{c}_\alpha^\dagger |0\rangle \qquad (\text{karena } \hat{c}_m |0\rangle = 0)
+\end{aligned}
+$$
+
+Kerjakan $\langle 0 | \hat{c}_k$ dari kiri, dengan mengingat $\langle 0 | \hat{c}_k \hat{c}_\gamma^\dagger |0\rangle = \delta_{k\gamma}$:
+
+$$
+\langle 0 | \hat{c}_k \hat{c}_m \hat{c}_\alpha^\dagger \hat{c}_\beta^\dagger |0\rangle = \delta_{k\beta}\delta_{m\alpha} - \delta_{k\alpha}\delta_{m\beta}
+$$
+
+Substitusikan kembali ke penjumlahan atas $k$ dan $m$:
+
+$$
+\Psi(x_1, x_2) = \frac{1}{\sqrt{2}} \left[ \phi_\beta(x_1)\phi_\alpha(x_2) - \phi_\alpha(x_1)\phi_\beta(x_2) \right] = -\frac{1}{\sqrt{2}} \left[ \phi_\alpha(x_1)\phi_\beta(x_2) - \phi_\beta(x_1)\phi_\alpha(x_2) \right]
+$$
+
+*(Jika kita mendefinisikan basis posisi sebagai $\frac{1}{\sqrt{2}}\langle 0|\hat{\psi}(x_2)\hat{\psi}(x_1)$, tanda minus di depan hilang dan langsung menghasilkan $+\frac{1}{\sqrt{2}}[\phi_\alpha(x_1)\phi_\beta(x_2) - \phi_\beta(x_1)\phi_\alpha(x_2)]$.)*
+
+---
+
+## Bentuk Operator Tangga: Representasi Pauli & Transformasi Jordan-Wigner
+
+### Operator Tangga untuk 1 Mode Tunggal
+
+Satu mode fermion tunggal hanya memiliki dua keadaan basis ortonormal:
+
+$$
+|0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \quad (\text{kosong}), \qquad
+|1\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \quad (\text{terisi})
+$$
+
+Ingat definisi matriks Pauli standar:
+
+$$
+\hat{I} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad
+\hat{\sigma}_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+\hat{\sigma}_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+\hat{\sigma}_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+$$
+
+Dari aksi fisika $\hat{a}^\dagger |0\rangle = |1\rangle, \hat{a}^\dagger|1\rangle = 0$ dan $\hat{a}|1\rangle = |0\rangle, \hat{a}|0\rangle = 0$, kita langsung mendapatkan representasi matriks $2 \times 2$ yang unik menggunakan operator tangga Pauli $\hat{\sigma}_\pm = \frac{1}{2}(\hat{\sigma}_x \pm i\hat{\sigma}_y)$:
+
+$$
+\hat{a}^\dagger = |1\rangle\langle 0| = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \hat{\sigma}_-, \qquad
+\hat{a} = |0\rangle\langle 1| = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \hat{\sigma}_+
+$$
+
+Untuk 1 mode saja, sifat fermion terpenuhi otomatis:
+$$
+(\hat{a}^\dagger)^2 = 0, \qquad \hat{a}^2 = 0, \qquad \{\hat{a}, \hat{a}^\dagger\} = \hat{\sigma}_+\hat{\sigma}_- + \hat{\sigma}_-\hat{\sigma}_+ = \hat{I}, \qquad \hat{n} = \hat{a}^\dagger \hat{a} = \frac{\hat{I} - \hat{\sigma}_z}{2}
+$$
+
+::: {.callout-note}
+### Catatan Konvensi $|0\rangle$ dan $|1\rangle$
+Beberapa buku menggunakan konvensi spin-atas $|\uparrow\rangle = |1\rangle = \binom{1}{0}$ dan spin-bawah $|\downarrow\rangle = |0\rangle = \binom{0}{1}$, sehingga $\hat{a}^\dagger$ memakai $\hat{\sigma}_+$. Pada dokumen ini (sesuai notasi komputasi kuantum standar $|0\rangle = \binom{1}{0}, |1\rangle = \binom{0}{1}$), $\hat{a}^\dagger$ memakai $\hat{\sigma}_-$ dan $\hat{a}$ memakai $\hat{\sigma}_+$.
+:::
+
+### Mengapa Multi-Mode Memerlukan "Rantai $\hat{\sigma}_z$"?
+
+Untuk $M$ mode ($|n_1, n_2, \dots, n_M\rangle = |n_1\rangle \otimes \cdots \otimes |n_M\rangle$), tebakan naif $\hat{I} \otimes \cdots \otimes \hat{\sigma}_- \otimes \cdots \otimes \hat{I}$ **gagal** menjadi fermion karena operator antar-mode justru berkomutasi ($[\hat{b}_i^\dagger, \hat{b}_j^\dagger] = 0$), menghasilkan boson *hard-core*.
+
+Untuk mewujudkan faktor fase $(-1)^{\sum_{j<k} n_j}$ dari Determinan Slater, kita memanfaatkan fakta bahwa $\hat{\sigma}_z |n_j\rangle = (-1)^{n_j}|n_j\rangle$ dan $\{\hat{\sigma}_z, \hat{\sigma}_\pm\} = 0$. Dengan memasang **rantai $\hat{\sigma}_z$** (*Jordan-Wigner string*) pada semua mode $1, \dots, k-1$ di sebelah kiri mode $k$, kita memperoleh bentuk eksak operator tangga untuk 3 mode:
+
+- **Mode 1:** $\hat{a}_1^\dagger = \hat{\sigma}_- \otimes \hat{I} \otimes \hat{I}, \qquad \hat{a}_1 = \hat{\sigma}_+ \otimes \hat{I} \otimes \hat{I}$
+- **Mode 2:** $\hat{a}_2^\dagger = \hat{\sigma}_z \otimes \hat{\sigma}_- \otimes \hat{I}, \qquad \hat{a}_2 = \hat{\sigma}_z \otimes \hat{\sigma}_+ \otimes \hat{I}$
+- **Mode 3:** $\hat{a}_3^\dagger = \hat{\sigma}_z \otimes \hat{\sigma}_z \otimes \hat{\sigma}_-, \qquad \hat{a}_3 = \hat{\sigma}_z \otimes \hat{\sigma}_z \otimes \hat{\sigma}_+$
+
+Secara umum untuk $M$ mode:
+
+$$
+\hat{a}_k^\dagger = \left(\bigotimes_{j=1}^{k-1} \hat{\sigma}_z\right) \otimes \hat{\sigma}_- \otimes \left(\bigotimes_{j=k+1}^{M} \hat{I}\right), \qquad
+\hat{a}_k = \left(\bigotimes_{j=1}^{k-1} \hat{\sigma}_z\right) \otimes \hat{\sigma}_+ \otimes \left(\bigotimes_{j=k+1}^{M} \hat{I}\right)
+$$
+
+### Verifikasi Aljabar & Contoh Matriks Eksplisit
+
+#### 1. Bukti Antikomutasi Antara Mode Berbeda ($\{\hat{a}_1^\dagger, \hat{a}_2^\dagger\} = 0$)
+$$
+\begin{aligned}
+\hat{a}_1^\dagger \hat{a}_2^\dagger &= (\hat{\sigma}_- \otimes \hat{I} \otimes \hat{I})(\hat{\sigma}_z \otimes \hat{\sigma}_- \otimes \hat{I}) = (\hat{\sigma}_- \hat{\sigma}_z) \otimes \hat{\sigma}_- \otimes \hat{I} \\
+\hat{a}_2^\dagger \hat{a}_1^\dagger &= (\hat{\sigma}_z \otimes \hat{\sigma}_- \otimes \hat{I})(\hat{\sigma}_- \otimes \hat{I} \otimes \hat{I}) = (\hat{\sigma}_z \hat{\sigma}_-) \otimes \hat{\sigma}_- \otimes \hat{I}
+\end{aligned}
+$$
+Jika dijumlahkan:
+$$
+\{\hat{a}_1^\dagger, \hat{a}_2^\dagger\} = \underbrace{\{\hat{\sigma}_-, \hat{\sigma}_z\}}_{= 0} \otimes \hat{\sigma}_- \otimes \hat{I} = 0
+$$
+
+#### 2. Uji Coba Aksi pada Keadaan $|000\rangle$
+- **Urutan A ($\hat{a}_1^\dagger \hat{a}_3^\dagger |000\rangle$):**
+  1. $\hat{a}_3^\dagger |000\rangle = (\hat{\sigma}_z|0\rangle) \otimes (\hat{\sigma}_z|0\rangle) \otimes (\hat{\sigma}_-|0\rangle) = +|001\rangle$.
+  2. $\hat{a}_1^\dagger |001\rangle = (\hat{\sigma}_-|0\rangle) \otimes |0\rangle \otimes |1\rangle = +|101\rangle$.
+- **Urutan B ($\hat{a}_3^\dagger \hat{a}_1^\dagger |000\rangle$):**
+  1. $\hat{a}_1^\dagger |000\rangle = +|100\rangle$.
+  2. $\hat{a}_3^\dagger |100\rangle = (\hat{\sigma}_z|1\rangle) \otimes (\hat{\sigma}_z|0\rangle) \otimes (\hat{\sigma}_-|0\rangle) = (-1)|1\rangle \otimes (+1)|0\rangle \otimes |1\rangle = -|101\rangle$.
+
+#### 3. Contoh Matriks Eksplisit $4 \times 4$ untuk $M = 2$ Mode
+Pada basis $\{|00\rangle, |01\rangle, |10\rangle, |11\rangle\}$:
+$$
+\hat{a}_1^\dagger = \hat{\sigma}_- \otimes \hat{I} = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix}, \qquad
+\hat{a}_2^\dagger = \hat{\sigma}_z \otimes \hat{\sigma}_- = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & -1 & 0 \end{pmatrix}
+$$
+Perkalian langsungnya memberi $\hat{a}_1^\dagger \hat{a}_2^\dagger + \hat{a}_2^\dagger \hat{a}_1^\dagger = 0$.
+
+---
+
+## Ringkasan Jalur 1
+
+::: {.callout-note}
+### Karakteristik Jalur 1
+- **Asal-usul operator tangga:** Dibangun dari matriks transisi ruang 2-keadaan ($\hat{\sigma}_\pm$) ditambah rantai paritas $\hat{\sigma}_z$ agar memenuhi antisimetri Determinan Slater.
+- **Kelebihan:** Sangat konkret, berdimensi hingga ($2^M \times 2^M$), dan langsung siap dipakai untuk simulasi komputer kuantum (VQE/QPE), kimia kuantum, dan model kisi materi terkondensasi (seperti model Hubbard 1D).
+- **Keterbatasan:** Belum menjelaskan *mengapa* alam memilih antikomutator untuk partikel spin-$1/2$ relativistik—hal itu dibahas pada **Jalur 2**.
+:::

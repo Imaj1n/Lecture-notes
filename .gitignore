@@ -1,0 +1,39 @@
+# Ignored directories & private/legacy folders
+MPF/
+Aljabar_Lie/
+Eldin/
+Meklas/
+QFT/
+komputasi_eldin/
+
+# Quarto build & cache artifacts
+.quarto/
+**/.quarto/
+_site/
+**/_site/
+**/*_files/
+
+# Binary documents & LaTeX intermediates
+*.pdf
+*.docx
+*.odt
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS, editor, & Python/R cache
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.Rproj.user/
+.Rhistory
+
+/.quarto/
+**/*.quarto_ipynb

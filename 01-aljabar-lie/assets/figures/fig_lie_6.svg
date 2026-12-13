@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 760 540" width="760" height="540" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="at12" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="au12" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="av12" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <!-- Panel A: 1 Qutrit (3) -->
+  <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">1 Qutrit (3): p = 1, q = 0, d = 3</text>
+
+  <rect x="88"  y="56"  width="44" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="110" y="76"  text-anchor="middle" font-size="13" fill="#1e293b">|0⟩</text>
+  <rect x="208" y="56"  width="44" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="230" y="76"  text-anchor="middle" font-size="13" fill="#1e293b">|1⟩</text>
+  <rect x="148" y="160" width="44" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="170" y="180" text-anchor="middle" font-size="13" fill="#1e293b">|2⟩</text>
+  <text x="42"  y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">0</text>
+
+  <line x1="134" y1="71" x2="205" y2="71" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#at12)"/>
+  <text x="170" y="63" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="222" y1="88" x2="182" y2="158" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#au12)"/>
+  <text x="215" y="130" font-size="11.5" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="118" y1="88" x2="158" y2="158" stroke="#15803d" stroke-width="1.8" marker-end="url(#av12)"/>
+  <text x="122" y="130" font-size="11.5" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="94" y1="88" x2="52" y2="138" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#au12)"/>
+  <text x="58" y="108" font-size="11.5" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <!-- Panel B: 2 Qutrit Antisimetris (3bar) -->
+  <text x="545" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2 Qutrit Antisimetris (3̄): p = 0, q = 1, d = 3</text>
+
+  <rect x="465" y="56"  width="130" height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="530" y="77"  text-anchor="middle" font-size="12" fill="#1e293b">1/√2 (|01⟩ − |10⟩)</text>
+  <text x="678" y="77"  text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">0</text>
+
+  <rect x="370" y="160" width="130" height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="435" y="181" text-anchor="middle" font-size="12" fill="#1e293b">1/√2 (|02⟩ − |20⟩)</text>
+
+  <rect x="560" y="160" width="130" height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="625" y="181" text-anchor="middle" font-size="12" fill="#1e293b">1/√2 (|12⟩ − |21⟩)</text>
+
+  <line x1="598" y1="72" x2="664" y2="72" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#at12)"/>
+  <text x="631" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="505" y1="90" x2="452" y2="157" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#au12)"/>
+  <text x="462" y="122" font-size="11.5" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="555" y1="90" x2="608" y2="157" stroke="#15803d" stroke-width="1.8" marker-end="url(#av12)"/>
+  <text x="594" y="122" font-size="11.5" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="503" y1="176" x2="557" y2="176" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#at12)"/>
+  <text x="530" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <!-- Panel C: 2 Qutrit Simetris (6) -->
+  <text x="380" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2 Qutrit Simetris (6): p = 2, q = 0, d = 6</text>
+
+  <!-- Baris 0 -->
+  <rect x="135" y="278" width="54"  height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="162" y="299" text-anchor="middle" font-size="12.5" fill="#1e293b">|00⟩</text>
+
+  <rect x="315" y="278" width="130" height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="380" y="299" text-anchor="middle" font-size="12" fill="#1e293b">1/√2 (|01⟩ + |10⟩)</text>
+
+  <rect x="570" y="278" width="54"  height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="597" y="299" text-anchor="middle" font-size="12.5" fill="#1e293b">|11⟩</text>
+
+  <text x="692" y="299" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">0</text>
+  <text x="86"  y="374" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">0</text>
+
+  <!-- Baris 1 -->
+  <rect x="206" y="382" width="130" height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="271" y="403" text-anchor="middle" font-size="12" fill="#1e293b">1/√2 (|02⟩ + |20⟩)</text>
+
+  <rect x="424" y="382" width="130" height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="489" y="403" text-anchor="middle" font-size="12" fill="#1e293b">1/√2 (|12⟩ + |21⟩)</text>
+
+  <!-- Baris 2 -->
+  <rect x="353" y="486" width="54"  height="32" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="380" y="507" text-anchor="middle" font-size="12.5" fill="#1e293b">|22⟩</text>
+
+  <!-- Panah T_- baris 0 & 1 -->
+  <line x1="191" y1="294" x2="312" y2="294" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#at12)"/>
+  <text x="252" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="448" y1="294" x2="567" y2="294" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#at12)"/>
+  <text x="508" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="627" y1="294" x2="678" y2="294" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#at12)"/>
+  <text x="653" y="286" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="142" y1="312" x2="96"  y2="362" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#au12)"/>
+  <text x="104" y="332" font-size="11.5" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="339" y1="398" x2="421" y2="398" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#at12)"/>
+  <text x="380" y="390" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <!-- Panah V_- dan U_- -->
+  <line x1="178" y1="312" x2="245" y2="379" stroke="#15803d" stroke-width="1.8" marker-end="url(#av12)"/>
+  <text x="195" y="352" font-size="11.5" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="350" y1="312" x2="295" y2="379" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#au12)"/>
+  <text x="307" y="346" font-size="11.5" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="410" y1="312" x2="465" y2="379" stroke="#15803d" stroke-width="1.8" marker-end="url(#av12)"/>
+  <text x="450" y="346" font-size="11.5" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="581" y1="312" x2="515" y2="379" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#au12)"/>
+  <text x="560" y="352" font-size="11.5" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="295" y1="416" x2="360" y2="483" stroke="#15803d" stroke-width="1.8" marker-end="url(#av12)"/>
+  <text x="312" y="456" font-size="11.5" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="465" y1="416" x2="400" y2="483" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#au12)"/>
+  <text x="444" y="456" font-size="11.5" font-weight="600" fill="#b91c1c">U₋</text>
+</svg>

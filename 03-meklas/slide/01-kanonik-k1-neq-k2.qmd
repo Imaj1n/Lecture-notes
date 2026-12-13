@@ -1,0 +1,418 @@
+---
+title: "Transformasi Kanonik & Dekoupling Osilator Tergandeng"
+author: "Kelompok 1"
+format:
+  revealjs:
+    theme: [simple, custom.scss]
+    slide-number: true
+    transition: slide
+    math: mathjax
+    scrollable: true
+    center: false
+    fontsize: 28px
+---
+
+## Permasalahan Utama
+
+Mengubah Hamiltonian **dua osilator saling tergandeng** menjadi **dua osilator harmonik 1D yang independen** melalui transformasi kanonik $(\eta_1, \eta_2, p_1, p_2) \to (Q_1, Q_2, P_1, P_2)$.
+
+::: {.columns}
+::: {.column width="50%"}
+**Hamiltonian Awal ($H$)**
+
+$$
+\begin{aligned}
+H &= \frac{p_1^2}{2m_1} + \frac{p_2^2}{2m_2} \\
+  &\quad + \frac{1}{2}(k+k_1)\eta_1^2 + \frac{1}{2}(k+k_2)\eta_2^2 \\
+  &\quad - k\eta_1\eta_2
+\end{aligned}
+$$
+
+* Ada **suku kopling $-k\eta_1\eta_2$** pada potensial.
+* Gerak $\eta_1$ dan $\eta_2$ saling bergantung.
+:::
+
+::: {.column width="50%"}
+**Target Hamiltonian Akhir ($K$)**
+
+$$
+\begin{aligned}
+K(Q, P) &= K_1(Q_1, P_1) \\
+        &\quad + K_2(Q_2, P_2)
+\end{aligned}
+$$
+
+* Terpisah menjadi jumlah dua Hamiltonian osilator 1D independen ($K_1$ dan $K_2$).
+* Tidak ada suku silang $P_1 P_2$ maupun $Q_1 Q_2$.
+:::
+:::
+
+---
+
+## 4 Fungsi Pembangkit Transformasi Kanonik
+
+Dari prinsip Hamilton termodifikasi, terdapat 4 tipe fungsi pembangkit $F_a$ bergantung pada pasangan variabel bebas yang dipilih:
+
+| Tipe | Fungsi Pembangkit | Definisi Dasar (Prinsip Hamilton Termodifikasi) | Persamaan Transformasi |
+| :--- | :--- | :--- | :--- |
+| **Tipe 1** | $F_1(q, \bar{q}, t)$ | $\sum_i p_i \dot{q}_i - H = \sum_i \bar{p}_i \dot{\bar{q}}_i - \bar{H} + \dfrac{dF_1}{dt}$ | $p_i = \dfrac{\partial F_1}{\partial q_i}, \quad \bar{p}_i = -\dfrac{\partial F_1}{\partial \bar{q}_i}$ |
+| **Tipe 2** | $F_2(q, \bar{p}, t)$ | $\sum_i p_i \dot{q}_i - H = -\sum_i \bar{q}_i \dot{\bar{p}}_i - \bar{H} + \dfrac{dF_2}{dt}$ | $p_i = \dfrac{\partial F_2}{\partial q_i}, \quad \bar{q}_i = \dfrac{\partial F_2}{\partial \bar{p}_i}$ |
+| **Tipe 3** | $F_3(p, \bar{q}, t)$ | $-\sum_i q_i \dot{p}_i - H = \sum_i \bar{p}_i \dot{\bar{q}}_i - \bar{H} + \dfrac{dF_3}{dt}$ | $q_i = -\dfrac{\partial F_3}{\partial p_i}, \quad \bar{p}_i = -\dfrac{\partial F_3}{\partial \bar{q}_i}$ |
+| **Tipe 4** | $F_4(p, \bar{p}, t)$ | $-\sum_i q_i \dot{p}_i - H = -\sum_i \bar{q}_i \dot{\bar{p}}_i - \bar{H} + \dfrac{dF_4}{dt}$ | $q_i = -\dfrac{\partial F_4}{\partial p_i}, \quad \bar{q}_i = \dfrac{\partial F_4}{\partial \bar{p}_i}$ |
+
+Pada keempat tipe ($a = 1, 2, 3, 4$), berlaku $\bar{H} = H + \dfrac{\partial F_a}{\partial t}$ (dan $\bar{H} = H$ jika tak bergantung waktu).
+
+---
+
+## Strategi Menghilangkan Suku Silang
+
+Pada Hamiltonian awal $H$, energi kinetik $T$ sudah terpisah, tetapi energi potensial $V$ masih terikat oleh suku silang $-k\eta_1\eta_2$:
+
+$$
+V(\eta_1, \eta_2) = \frac{1}{2}(k+k_1)\eta_1^2 + \frac{1}{2}(k+k_2)\eta_2^2 - k\eta_1\eta_2
+$$
+
+Agar menjadi **dua Hamiltonian independen** $K = K_1(Q_1, P_1) + K_2(Q_2, P_2)$, langkahnya adalah:
+
+1. **Kombinasi Linier Koordinat:** Definisikan koordinat baru $Q_1, Q_2$ sebagai campuran linier $\eta_1, \eta_2$ (rotasi sumbu koordinat) agar suku silang $Q_1 Q_2$ pada $V$ dapat saling meniadakan.
+2. **Cari Momentum Baru via $F_2$:** Gunakan fungsi pembangkit Tipe 2 ($F_2(\eta, P)$) untuk menurunkan hubungan $p_1, p_2$ terhadap $P_1, P_2$ secara sah kanonik.
+3. **Eliminasi Suku Silang:** Pilih koefisien transformasi sehingga suku silang $P_1 P_2$ di $T$ **dan** suku silang $Q_1 Q_2$ di $V$ sama-sama nol.
+
+---
+
+## Bentuk Umum $F_2$ pada Transformasi Titik
+
+Kita mendefinisikan koordinat baru sebagai kombinasi linier dari koordinat lama:
+
+$$
+Q_1 = a_{11}\eta_1 + a_{12}\eta_2, \qquad Q_2 = a_{21}\eta_1 + a_{22}\eta_2
+$$
+
+* Dari aturan Tipe 2, berlaku $Q_i = \dfrac{\partial F_2}{\partial P_i}$. Karena $Q_1, Q_2$ tidak mengandung $P_1, P_2$, integrasi langsung terhadap $P_1$ dan $P_2$ menghasilkan:
+  $$F_2 = P_1 Q_1 + P_2 Q_2 + g(\eta_1, \eta_2)$$
+* Agar momentum lama hanya bergantung pada $P_1, P_2$ (saat $P_1 = P_2 = 0$, maka $p_1 = p_2 = 0$), kita pilih $g(\eta_1, \eta_2) = 0$:
+
+$$
+F_2 = \sum_i P_i Q_i = P_1 Q_1 + P_2 Q_2
+$$
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Integrasi Langsung $F_2$</summary>
+
+1. **Integralkan $Q_i = \dfrac{\partial F_2}{\partial P_i}$ terhadap $P_1$ dan $P_2$:**
+   Karena $Q_1$ dan $Q_2$ hanya bergantung pada $\eta_1, \eta_2$ (dianggap konstan saat diturunkan terhadap $P$):
+   $$
+   \begin{aligned}
+   \frac{\partial F_2}{\partial P_1} &= Q_1(\eta_1, \eta_2) \implies F_2 = P_1 Q_1 + C_1(\eta_1, \eta_2, P_2) \\[6pt]
+   \frac{\partial F_2}{\partial P_2} &= Q_2(\eta_1, \eta_2) \implies F_2 = P_1 Q_1 + P_2 Q_2 + g(\eta_1, \eta_2)
+   \end{aligned}
+   $$
+
+2. **Mengapa memilih $g(\eta_1, \eta_2) = 0$?**
+   Jika $g(\eta_1, \eta_2)$ tidak nol, maka saat mencari $p_i = \dfrac{\partial F_2}{\partial \eta_i}$ akan muncul suku tambahan $\dfrac{\partial g}{\partial \eta_i}$:
+   $$p_i = P_1 \frac{\partial Q_1}{\partial \eta_i} + P_2 \frac{\partial Q_2}{\partial \eta_i} + \frac{\partial g}{\partial \eta_i}$$
+   Suku tambahan ini akan memunculkan perkalian campuran $P$ dan $\eta$ di energi kinetik $T = \frac{p_1^2}{2m_1} + \frac{p_2^2}{2m_2}$. Dengan memilih $g(\eta_1, \eta_2) = 0$, kita langsung memperoleh $F_2 = P_1 Q_1 + P_2 Q_2$.
+
+</details>
+
+---
+
+## Penurunan Momentum $p_1, p_2$ dari $F_2$
+
+Substitusikan $Q_1 = a_{11}\eta_1 + a_{12}\eta_2$ dan $Q_2 = a_{21}\eta_1 + a_{22}\eta_2$ ke bentuk umum $F_2 = P_1 Q_1 + P_2 Q_2$ agar murni menjadi fungsi $(\eta_1, \eta_2, P_1, P_2)$:
+
+$$
+F_2(\eta_1, \eta_2, P_1, P_2) = P_1(a_{11}\eta_1 + a_{12}\eta_2) + P_2(a_{21}\eta_1 + a_{22}\eta_2)
+$$
+
+Dari aturan $p_i = \dfrac{\partial F_2}{\partial \eta_i}$, kita turunkan satu per satu:
+
+$$
+\begin{aligned}
+p_1 &= \frac{\partial F_2}{\partial \eta_1} = a_{11}P_1 + a_{21}P_2 \\[8pt]
+p_2 &= \frac{\partial F_2}{\partial \eta_2} = a_{12}P_1 + a_{22}P_2
+\end{aligned}
+$$
+
+---
+
+## Dekoupling Energi Kinetik $T$
+
+Substitusikan $p_1, p_2$ ke energi kinetik $T = \dfrac{p_1^2}{2m_1} + \dfrac{p_2^2}{2m_2}$:
+
+$$
+T = \frac{(a_{11}P_1 + a_{21}P_2)^2}{2m_1} + \frac{(a_{12}P_1 + a_{22}P_2)^2}{2m_2}
+$$
+
+Pilih koefisien agar faktor massa saling mencoret dan menyisakan rotasi sudut $\theta$:
+
+$$
+a_{11} = \sqrt{m_1}\cos\theta, \quad a_{12} = \sqrt{m_2}\sin\theta, \quad a_{21} = -\sqrt{m_1}\sin\theta, \quad a_{22} = \sqrt{m_2}\cos\theta
+$$
+
+Suku silang $P_1 P_2$ saling meniadakan untuk **sudut $\theta$ berapa pun**, sehingga:
+
+$$
+T = \frac{1}{2}P_1^2 + \frac{1}{2}P_2^2
+$$
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Ekspansi & Eliminasi Suku Silang $P_1 P_2$ pada $T$</summary>
+
+Substitusikan pilihan koefisien $a_{ij}$ ke dalam $T$:
+
+$$
+\begin{aligned}
+T &= \frac{(\sqrt{m_1}\cos\theta\, P_1 - \sqrt{m_1}\sin\theta\, P_2)^2}{2m_1} + \frac{(\sqrt{m_2}\sin\theta\, P_1 + \sqrt{m_2}\cos\theta\, P_2)^2}{2m_2} \\[8pt]
+  &= \frac{1}{2}\left(\cos^2\theta\, P_1^2 - 2\cos\theta\sin\theta\, P_1 P_2 + \sin^2\theta\, P_2^2\right) \\
+  &\quad + \frac{1}{2}\left(\sin^2\theta\, P_1^2 + 2\sin\theta\cos\theta\, P_1 P_2 + \cos^2\theta\, P_2^2\right) \\[8pt]
+  &= \frac{1}{2}(\cos^2\theta + \sin^2\theta)P_1^2 + \frac{1}{2}(\sin^2\theta + \cos^2\theta)P_2^2 + (-\cos\theta\sin\theta + \sin\theta\cos\theta)P_1 P_2 \\[8pt]
+  &= \frac{1}{2}P_1^2 + \frac{1}{2}P_2^2
+\end{aligned}
+$$
+
+</details>
+
+---
+
+## Uji Keabsahan Kanonik (*Poisson Bracket*)
+
+Dari pilihan $a_{ij}$, hubungan koordinat dan momentum barunya adalah:
+
+$$
+\begin{aligned}
+Q_1 &= \sqrt{m_1}\cos\theta\,\eta_1 + \sqrt{m_2}\sin\theta\,\eta_2, \qquad & Q_2 &= -\sqrt{m_1}\sin\theta\,\eta_1 + \sqrt{m_2}\cos\theta\,\eta_2 \\[6pt]
+P_1 &= \frac{\cos\theta}{\sqrt{m_1}}p_1 + \frac{\sin\theta}{\sqrt{m_2}}p_2, \qquad & P_2 &= -\frac{\sin\theta}{\sqrt{m_1}}p_1 + \frac{\cos\theta}{\sqrt{m_2}}p_2
+\end{aligned}
+$$
+
+Menggunakan definisi $[Q_i, P_j]_{\eta, p} = \dfrac{\partial Q_i}{\partial \eta_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial \eta_2}\dfrac{\partial P_j}{\partial p_2}$, diperoleh hasil 4 pengujian:
+
+* $[Q_1, P_1] = 1$ dan $[Q_2, P_2] = 1$
+* $[Q_1, P_2] = 0$ dan $[Q_2, P_1] = 0$
+
+Semua syarat *Poisson bracket* $[Q_i, P_j] = \delta_{ij}$ terpenuhi $\implies$ **transformasi sah kanonik**.
+
+<details class="callout-collapsible">
+<summary>Detail Penurunan: 4 Pengujian Poisson Bracket $[Q_i, P_j]_{\eta, p}$</summary>
+
+**Langkah 1 — Hitung seluruh turunan parsial:**
+
+$$
+\begin{aligned}
+\frac{\partial Q_1}{\partial \eta_1} &= \sqrt{m_1}\cos\theta, & \frac{\partial Q_1}{\partial \eta_2} &= \sqrt{m_2}\sin\theta, & \frac{\partial Q_2}{\partial \eta_1} &= -\sqrt{m_1}\sin\theta, & \frac{\partial Q_2}{\partial \eta_2} &= \sqrt{m_2}\cos\theta \\[6pt]
+\frac{\partial P_1}{\partial p_1} &= \frac{\cos\theta}{\sqrt{m_1}}, & \frac{\partial P_1}{\partial p_2} &= \frac{\sin\theta}{\sqrt{m_2}}, & \frac{\partial P_2}{\partial p_1} &= -\frac{\sin\theta}{\sqrt{m_1}}, & \frac{\partial P_2}{\partial p_2} &= \frac{\cos\theta}{\sqrt{m_2}}
+\end{aligned}
+$$
+
+**Langkah 2 — Substitusikan ke masing-masing dari 4 pengujian:**
+
+1. **Uji $[Q_1, P_1]$:**
+   $$
+   \begin{aligned}
+   [Q_1, P_1] &= \frac{\partial Q_1}{\partial \eta_1}\frac{\partial P_1}{\partial p_1} + \frac{\partial Q_1}{\partial \eta_2}\frac{\partial P_1}{\partial p_2} \\
+   &= \left(\sqrt{m_1}\cos\theta\right)\left(\frac{\cos\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\sin\theta\right)\left(\frac{\sin\theta}{\sqrt{m_2}}\right) \\
+   &= \cos^2\theta + \sin^2\theta = 1
+   \end{aligned}
+   $$
+
+2. **Uji $[Q_2, P_2]$:**
+   $$
+   \begin{aligned}
+   [Q_2, P_2] &= \frac{\partial Q_2}{\partial \eta_1}\frac{\partial P_2}{\partial p_1} + \frac{\partial Q_2}{\partial \eta_2}\frac{\partial P_2}{\partial p_2} \\
+   &= \left(-\sqrt{m_1}\sin\theta\right)\left(-\frac{\sin\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\cos\theta\right)\left(\frac{\cos\theta}{\sqrt{m_2}}\right) \\
+   &= \sin^2\theta + \cos^2\theta = 1
+   \end{aligned}
+   $$
+
+3. **Uji $[Q_1, P_2]$:**
+   $$
+   \begin{aligned}
+   [Q_1, P_2] &= \frac{\partial Q_1}{\partial \eta_1}\frac{\partial P_2}{\partial p_1} + \frac{\partial Q_1}{\partial \eta_2}\frac{\partial P_2}{\partial p_2} \\
+   &= \left(\sqrt{m_1}\cos\theta\right)\left(-\frac{\sin\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\sin\theta\right)\left(\frac{\cos\theta}{\sqrt{m_2}}\right) \\
+   &= -\cos\theta\sin\theta + \sin\theta\cos\theta = 0
+   \end{aligned}
+   $$
+
+4. **Uji $[Q_2, P_1]$:**
+   $$
+   \begin{aligned}
+   [Q_2, P_1] &= \frac{\partial Q_2}{\partial \eta_1}\frac{\partial P_1}{\partial p_1} + \frac{\partial Q_2}{\partial \eta_2}\frac{\partial P_1}{\partial p_2} \\
+   &= \left(-\sqrt{m_1}\sin\theta\right)\left(\frac{\cos\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\cos\theta\right)\left(\frac{\sin\theta}{\sqrt{m_2}}\right) \\
+   &= -\sin\theta\cos\theta + \cos\theta\sin\theta = 0
+   \end{aligned}
+   $$
+
+</details>
+
+---
+
+## Dekoupling Energi Potensial $V$ & Penentuan Sudut $\theta$
+
+Balikkan persamaan $(Q_1, Q_2)$ untuk menyatakan $\eta_1, \eta_2$:
+
+$$
+\eta_1 = \frac{1}{\sqrt{m_1}}(\cos\theta\, Q_1 - \sin\theta\, Q_2), \qquad \eta_2 = \frac{1}{\sqrt{m_2}}(\sin\theta\, Q_1 + \cos\theta\, Q_2)
+$$
+
+Agar suku silang $Q_1 Q_2$ pada $V = \frac{1}{2}(k+k_1)\eta_1^2 + \frac{1}{2}(k+k_2)\eta_2^2 - k\eta_1\eta_2$ lenyap, sudut $\theta$ harus memenuhi:
+
+$$
+\tan 2\theta = \frac{2k\sqrt{m_1 m_2}}{m_1(k+k_2) - m_2(k+k_1)}
+$$
+
+Dengan $\theta$ ini, potensial terpisah murni menjadi $V = \frac{1}{2}\Omega_1^2 Q_1^2 + \frac{1}{2}\Omega_2^2 Q_2^2$.
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Substitusi $\eta_1, \eta_2$ ke $V$ dan Syarat Suku Silang Nol</summary>
+
+Substitusikan $\eta_1$ dan $\eta_2$ ke masing-masing suku potensial:
+
+$$
+\begin{aligned}
+\frac{1}{2}(k+k_1)\eta_1^2 &= \frac{k+k_1}{2m_1}\left(\cos^2\theta\, Q_1^2 - 2\sin\theta\cos\theta\, Q_1 Q_2 + \sin^2\theta\, Q_2^2\right) \\[6pt]
+\frac{1}{2}(k+k_2)\eta_2^2 &= \frac{k+k_2}{2m_2}\left(\sin^2\theta\, Q_1^2 + 2\sin\theta\cos\theta\, Q_1 Q_2 + \cos^2\theta\, Q_2^2\right) \\[6pt]
+-k\eta_1\eta_2 &= -\frac{k}{\sqrt{m_1 m_2}}\left(\sin\theta\cos\theta\, Q_1^2 + (\cos^2\theta - \sin^2\theta)Q_1 Q_2 - \sin\theta\cos\theta\, Q_2^2\right)
+\end{aligned}
+$$
+
+Dengan identitas $2\sin\theta\cos\theta = \sin 2\theta$ dan $\cos^2\theta - \sin^2\theta = \cos 2\theta$, kumpulkan koefisien $Q_1 Q_2$ lalu samakan dengan nol:
+
+$$
+\begin{aligned}
+\text{Koefisien } Q_1 Q_2 &= -\frac{k+k_1}{2m_1}\sin 2\theta + \frac{k+k_2}{2m_2}\sin 2\theta - \frac{k}{\sqrt{m_1 m_2}}\cos 2\theta = 0 \\[6pt]
+\left(\frac{k+k_2}{2m_2} - \frac{k+k_1}{2m_1}\right)\sin 2\theta &= \frac{k}{\sqrt{m_1 m_2}}\cos 2\theta \\[6pt]
+\tan 2\theta &= \frac{2k\sqrt{m_1 m_2}}{m_1(k+k_2) - m_2(k+k_1)}
+\end{aligned}
+$$
+
+</details>
+
+---
+
+## Hamiltonian Akhir $K$ & Frekuensi Normal
+
+Karena $F_2$ tak bergantung waktu ($\frac{\partial F_2}{\partial t} = 0$), Hamiltonian barunya adalah $K = T + V$:
+
+$$
+K(Q_1, Q_2, P_1, P_2) = \left(\frac{1}{2}P_1^2 + \frac{1}{2}\Omega_1^2 Q_1^2\right) + \left(\frac{1}{2}P_2^2 + \frac{1}{2}\Omega_2^2 Q_2^2\right)
+$$
+
+dengan frekuensi normal kuadrat hasil pengelompokan koefisien $Q_1^2$ dan $Q_2^2$:
+
+$$
+\begin{aligned}
+\Omega_1^2 &= \left(\frac{k+k_1}{m_1}\right)\cos^2\theta + \left(\frac{k+k_2}{m_2}\right)\sin^2\theta - \frac{k}{\sqrt{m_1 m_2}}\sin 2\theta \\[8pt]
+\Omega_2^2 &= \left(\frac{k+k_1}{m_1}\right)\sin^2\theta + \left(\frac{k+k_2}{m_2}\right)\cos^2\theta + \frac{k}{\sqrt{m_1 m_2}}\sin 2\theta
+\end{aligned}
+$$
+
+Dari persamaan Hamilton $\dot{Q}_i = P_i$ dan $\dot{P}_i = -\Omega_i^2 Q_i$, diperoleh dua osilator bebas: $\ddot{Q}_i + \Omega_i^2 Q_i = 0$.
+
+---
+
+## Perbandingan Frekuensi dari Hamiltonian Asli $H$
+
+Definisikan $\alpha = \dfrac{k+k_1}{m_1}$, $\beta = \dfrac{k+k_2}{m_2}$, dan $\gamma = \dfrac{k}{\sqrt{m_1 m_2}}$. Dari persamaan Hamilton pada $H$:
+
+$$
+\ddot{\eta}_1 = -\alpha \eta_1 + \frac{k}{m_1}\eta_2, \qquad \ddot{\eta}_2 = \frac{k}{m_2}\eta_1 - \beta \eta_2
+$$
+
+Dengan ansatz harmonik $\eta_i(t) = A_i e^{i\omega t}$, diperoleh frekuensi eigen $\omega_{\pm}^2$:
+
+$$
+\omega_{\pm}^2 = \frac{\alpha + \beta}{2} \pm \sqrt{\left(\frac{\alpha - \beta}{2}\right)^2 + \gamma^2}
+$$
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Persamaan Karakteristik & Rumus Kuadrat ABC</summary>
+
+Substitusikan $\eta_i(t) = A_i e^{i\omega t}$ ($\ddot{\eta}_i = -\omega^2 \eta_i$) ke persamaan gerak:
+
+$$
+(\alpha - \omega^2)A_1 = \frac{k}{m_1}A_2, \qquad (\beta - \omega^2)A_2 = \frac{k}{m_2}A_1
+$$
+
+Kalikan kedua persamaan dan coret $A_1 A_2 \neq 0$ (dengan $\frac{k^2}{m_1 m_2} = \gamma^2$):
+
+$$
+\begin{aligned}
+(\alpha - \omega^2)(\beta - \omega^2) &= \gamma^2 \\[6pt]
+\omega^4 - (\alpha + \beta)\omega^2 + (\alpha\beta - \gamma^2) &= 0
+\end{aligned}
+$$
+
+Selesaikan untuk $\omega^2$ menggunakan rumus kuadrat ABC:
+
+$$
+\begin{aligned}
+\omega_{\pm}^2 &= \frac{(\alpha + \beta) \pm \sqrt{(\alpha + \beta)^2 - 4(\alpha\beta - \gamma^2)}}{2} \\[6pt]
+&= \frac{\alpha + \beta}{2} \pm \sqrt{\left(\frac{\alpha - \beta}{2}\right)^2 + \gamma^2}
+\end{aligned}
+$$
+
+</details>
+
+---
+
+## Perbandingan Frekuensi dari Hamiltonian Asli $H$
+
+Dengan identitas sudut rangkap dan substitusi $\tan 2\theta = \dfrac{\gamma}{(\beta - \alpha)/2}$ pada $\Omega_1^2, \Omega_2^2$ (untuk $\beta > \alpha$), diperoleh:
+
+$$
+\Omega_1^2 = \frac{\alpha + \beta}{2} - R = \omega_-^2, \qquad \Omega_2^2 = \frac{\alpha + \beta}{2} + R = \omega_+^2
+$$
+
+dengan $R = \sqrt{\left(\dfrac{\alpha - \beta}{2}\right)^2 + \gamma^2}$.
+
+Didapatkan $\Omega_1^2$ dan $\Omega_2^2$ hasil transformasi kanonik sama persis dengan frekuensi eigen Hamiltonian asli $H$.
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Identitas Sudut Rangkap & Substitusi Segitiga Siku-Siku</summary>
+
+Ubah $\cos^2\theta = \dfrac{1+\cos 2\theta}{2}$ dan $\sin^2\theta = \dfrac{1-\cos 2\theta}{2}$ pada $\Omega_1^2$ dan $\Omega_2^2$:
+
+$$
+\begin{aligned}
+\Omega_1^2 &= \frac{\alpha + \beta}{2} + \frac{\alpha - \beta}{2}\cos 2\theta - \gamma\sin 2\theta \\[6pt]
+\Omega_2^2 &= \frac{\alpha + \beta}{2} - \frac{\alpha - \beta}{2}\cos 2\theta + \gamma\sin 2\theta
+\end{aligned}
+$$
+
+Dari $\tan 2\theta = \dfrac{\gamma}{(\beta - \alpha)/2}$ dan sisi miring $R = \sqrt{\left(\dfrac{\alpha - \beta}{2}\right)^2 + \gamma^2}$ (untuk $\beta > \alpha$):
+
+$$
+\sin 2\theta = \frac{\gamma}{R}, \qquad \cos 2\theta = -\frac{\alpha - \beta}{2R}
+$$
+
+Substitusikan ke $\Omega_1^2$ dan $\Omega_2^2$:
+
+$$
+\begin{aligned}
+\Omega_1^2 &= \frac{\alpha + \beta}{2} - \frac{1}{R}\left[\left(\frac{\alpha - \beta}{2}\right)^2 + \gamma^2\right] = \frac{\alpha + \beta}{2} - R = \omega_-^2 \\[6pt]
+\Omega_2^2 &= \frac{\alpha + \beta}{2} + \frac{1}{R}\left[\left(\frac{\alpha - \beta}{2}\right)^2 + \gamma^2\right] = \frac{\alpha + \beta}{2} + R = \omega_+^2
+\end{aligned}
+$$
+
+</details>
+
+---
+
+## Cek Kasus Khusus
+
+* **Limit Tanpa Kopling ($k = 0$):**
+  $\tan 2\theta = 0 \implies \theta = 0$, sehingga:
+
+  $$
+  \Omega_1^2 = \frac{k_1}{m_1}, \qquad \Omega_2^2 = \frac{k_2}{m_2}
+  $$
+
+  Kembali tepat menjadi dua osilator bebas terpisah.
+
+* **Kasus Simetris ($m_1 = m_2 = m$, $k_1 = k_2 = k_0$):**
+  Penyebut $\tan 2\theta$ menjadi nol $\implies \theta = 45^\circ$, sehingga:
+
+  $$
+  \Omega_1^2 = \frac{k_0}{m} \quad \text{(mode sefase)}, \qquad \Omega_2^2 = \frac{k_0 + 2k}{m} \quad \text{(mode berlawanan fase)}
+  $$

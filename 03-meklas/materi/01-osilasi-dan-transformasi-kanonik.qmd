@@ -1,0 +1,908 @@
+---
+title: "Ringkasan & Penurunan Lengkap Materi EAS Mekanika Klasik"
+subtitle: "Osilasi Kecil (Formalisme Lagrangian) & Transformasi Kanonik Osilator Harmonik"
+author: "Alief Hisyam"
+lang: id
+code-fold: true
+format:
+  html:
+    default-image-extension: svg
+  pdf:
+    default-image-extension: pdf
+---
+
+Dokumen ini disusun ulang secara runut dari catatan materi EAS dengan lima bagian utama:
+
+1. **Bagian I — Osilasi Kecil (*Small Oscillations*):** dari kasus 1 dimensi, generalisasi $n$ derajat kebebasan dalam bentuk matriks, pembuktian ortogonalitas mode normal, hingga 4 contoh soal lengkap.
+2. **Bagian II — Transformasi Kanonik Osilator Harmonik ($F_1$):** pemilihan fungsi pembangkit $F_1(q, Q)$, penurunan transformasi $(q,p) \leftrightarrow (Q,P)$, verifikasi *Poisson bracket*, dan penyelesaian gerak tanpa persamaan diferensial orde 2.
+3. **Bagian III — Dekoupling Dua Osilator Tergandeng via Transformasi Kanonik ($F_2$):** 4 tipe fungsi pembangkit, bentuk umum $F_2$ pada transformasi titik, representasi vektor–matriks (rotasi dan *scaling* massa) pada $H$ dan $K$, uji 4 *Poisson bracket*, penentuan sudut $\theta$, hingga verifikasi kesamaan frekuensi normal $\Omega_{1,2}^2 = \omega_{\pm}^2$.
+4. **Bagian IV — Studi Kasus Unik (Osilator Teredam Caldirola–Kanai):** aplikasi Lagrangian & Hamiltonian bergantung waktu serta transformasi kanonik $F(q, \bar{q}, \bar{p}, t)$ untuk menemukan konstanta gerak $K$ dan solusi osilasi teredam.
+5. **Latihan Terpisah:** 14 soal latihan EAS & pembahasannya kini dipisahkan ke halaman [Bank Soal Latihan EAS](../latihan-soal/01-bank-soal-eas.qmd).
+
+---
+
+# Osilasi Kecil (*Small Oscillations*)
+
+## Kasus 1 Dimensi: Osilator Harmonik Sederhana (SHO)
+
+Hampir semua sistem fisis yang bergerak dengan simpangan sangat kecil di sekitar titik kesetimbangan stabil akan berperilaku seperti **osilator harmonik sederhana**.
+
+### Syarat Kesetimbangan Stabil
+
+Untuk partikel bermassa $m$ dalam 1 dimensi dengan koordinat $x$, energi kinetik dan Lagrangiannya adalah:
+
+$$
+T = \frac{1}{2}m\dot{x}^2, \qquad L = T - V = \frac{1}{2}m\dot{x}^2 - V(x)
+$$
+
+Titik kesetimbangan stabil $x = x_0$ berada pada **minimum lokal** potensial $V(x)$:
+
+$$
+\left.\frac{dV}{dx}\right|_{x_0} = 0 \qquad \text{dan} \qquad \left.\frac{d^2V}{dx^2}\right|_{x_0} > 0
+$$
+
+### Koordinat Simpangan Kecil dan Ekspansi Taylor
+
+Definisikan koordinat simpangan kecil $\eta$ di sekitar $x_0$:
+
+$$
+x = x_0 + \eta \implies \dot{x} = \dot{\eta} \qquad (\eta \ll 1)
+$$
+
+Energi kinetik menjadi $T = \frac{1}{2}m\dot{\eta}^2$, sedangkan potensial $V(x)$ diekspansi menggunakan deret Taylor di sekitar $x_0$:
+
+$$
+V(x_0 + \eta) = \underbrace{V(x_0)}_{\text{set } = 0} + \underbrace{\left.\frac{dV}{dx}\right|_{x_0}}_{=\,0}\eta + \frac{1}{2}\underbrace{\left.\frac{d^2V}{dx^2}\right|_{x_0}}_{V_{xx}}\eta^2 + \mathcal{O}(\eta^3)
+$$
+
+* **Suku konstan $V(x_0)$** dapat diset $= 0$ karena menggeser titik acuan energi potensial tidak memengaruhi gaya maupun persamaan gerak.
+* **Suku orde pertama** bernilai nol karena syarat kesetimbangan $\left.\frac{dV}{dx}\right|_{x_0} = 0$.
+* **Suku orde ketiga ke atas** ($\eta^3, \eta^4, \dots$) diabaikan karena $\eta \ll 1$.
+
+![Aproksimasi parabolik (Taylor orde-2) di sekitar titik kesetimbangan stabil $x_0$.](../assets/figures/fig_taylor_sho){fig-align="center"}
+
+### Persamaan Gerak dan Solusi SHO
+
+Dengan Lagrangian aproksimasi $L = \frac{1}{2}m\dot{\eta}^2 - \frac{1}{2}V_{xx}\eta^2$, substitusi ke persamaan Euler-Lagrange $\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial \dot{\eta}}\right) - \dfrac{\partial L}{\partial \eta} = 0$ menghasilkan:
+
+$$
+m\ddot{\eta} + V_{xx}\eta = 0 \implies \eta(t) = A\cos(\omega t + \varphi), \qquad \omega = \sqrt{\frac{V_{xx}}{m}}
+$$
+
+---
+
+## Generalisasi ke $n$ Derajat Kebebasan (Bentuk Matriks)
+
+Untuk sistem dengan $n$ koordinat umum $q_1, q_2, \dots, q_n$ yang bergetar kecil di sekitar titik kesetimbangan $q^0 = (q_1^0, q_2^0, \dots, q_n^0)$, definisikan simpangan kecil:
+
+$$
+q_i = q_i^0 + \eta_i \implies \dot{q}_i = \dot{\eta}_i \qquad (\eta_i \ll 1,\; i = 1, \dots, n)
+$$
+
+### Ekspansi Energi Potensial $V(\{q_i\})$
+
+Dengan deret Taylor multivariabel di sekitar $q^0$ dan menyetel $V(q^0) = 0$:
+
+$$
+V(\{q_i\}) = \underbrace{V(q^0)}_{=\,0} + \sum_{i=1}^{n} \underbrace{\left.\frac{\partial V}{\partial q_i}\right|_{q^0}}_{=\,0}\eta_i + \frac{1}{2}\sum_{i,j=1}^{n} \underbrace{\left.\frac{\partial^2 V}{\partial q_i \partial q_j}\right|_{q^0}}_{V_{ij}}\eta_i\eta_j + \mathcal{O}(\eta^3)
+$$
+
+Karena turunan parsial kedua saling komutatif, matriks $[V]$ berukuran $n \times n$ bersifat **simetris** ($V_{ij} = V_{ji}$). Dengan vektor kolom $\bar{\eta} = (\eta_1, \dots, \eta_n)^t$:
+
+$$
+V(\bar{\eta}) = \frac{1}{2}\sum_{i,j} V_{ij}\eta_i\eta_j = \frac{1}{2}\bar{\eta}^t [V] \bar{\eta}
+$$
+
+### Ekspansi Energi Kinetik $T$ (Sistem Skleronomik)
+
+Untuk sistem skleronomik (kendala tidak bergantung waktu secara eksplisit), energi kinetik berbentuk kuadratik terhadap kecepatan umum:
+
+$$
+T = \frac{1}{2}\sum_{i,j} f_{ij}(\{q\})\dot{q}_i\dot{q}_j
+$$
+
+Ekspansikan $f_{ij}(\{q\})$ di sekitar $q^0$:
+
+$$
+T = \frac{1}{2}\sum_{i,j} \underbrace{f_{ij}(q^0)}_{T_{ij}}\dot{\eta}_i\dot{\eta}_j + \underbrace{\frac{1}{2}\sum_{i,j,k} \left.\frac{\partial f_{ij}}{\partial q_k}\right|_{q^0}\eta_k\dot{\eta}_i\dot{\eta}_j + \dots}_{\text{diabaikan (orde ke-3 dalam }\eta,\dot{\eta}\text{)}}
+$$
+
+Agar konsisten dengan aproksimasi orde kedua pada $L$, hanya suku orde terendah $T_{ij} = f_{ij}(q^0)$ yang dipertahankan. Matriks $[T]$ juga **simetris** ($T_{ij} = T_{ji}$) dan definit positif:
+
+$$
+T(\dot{\bar{\eta}}) = \frac{1}{2}\sum_{i,j} T_{ij}\dot{\eta}_i\dot{\eta}_j = \frac{1}{2}\dot{\bar{\eta}}^t [T] \dot{\bar{\eta}}
+$$
+
+### Lagrangian dan Aturan Praktis Membaca Matriks $[T], [V]$
+
+Lagrangian sistem untuk osilasi kecil menjadi:
+
+$$
+L = T - V = \frac{1}{2}\dot{\bar{\eta}}^t [T]\dot{\bar{\eta}} - \frac{1}{2}\bar{\eta}^t [V]\bar{\eta}
+$$
+
+::: {.callout-tip title="Cara Praktis Membaca Elemen Matriks [T] dan [V] dari L"}
+Karena $L = \frac{1}{2}\sum_{i,j} T_{ij}\dot{\eta}_i\dot{\eta}_j - \frac{1}{2}\sum_{i,j} V_{ij}\eta_i\eta_j$:
+
+* **Elemen diagonal ($T_{ii}$ atau $V_{ii}$):** ambil koefisien di depan $\dot{\eta}_i^2$ (atau $\eta_i^2$), lalu **kalikan $2$** (jika faktor $\frac{1}{2}$ belum ditarik keluar).
+* **Elemen luar diagonal ($T_{ij} = T_{ji}$ atau $V_{ij} = V_{ji}$, $i \neq j$):** dalam penjumlahan $\sum_{i,j}$, suku silang muncul dua kali ($T_{ij}\dot{\eta}_i\dot{\eta}_j + T_{ji}\dot{\eta}_j\dot{\eta}_i$). Jadi, koefisien total $\dot{\eta}_i\dot{\eta}_j$ di dalam $\frac{1}{2}(\dots)$ **dibagi $2$** ke posisi $(i,j)$ dan $(j,i)$.
+  *Contoh:* $-\frac{1}{2}(2kl^2\theta_1\theta_2)$ menghasilkan $V_{12} = V_{21} = -kl^2$.
+:::
+
+---
+
+## Persamaan Gerak Terkopel hingga Persamaan Sekuler
+
+Untuk mengubah skalar $L$ menjadi persamaan frekuensi normal, ada **4 jembatan transformasi** berurutan:
+
+### Langkah 1–2: Persamaan Euler-Lagrange Terkopel
+
+Terapkan $\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial \dot{\eta}_k}\right) - \dfrac{\partial L}{\partial \eta_k} = 0$ untuk $k = 1, \dots, n$.
+
+::: {.callout-note collapse="true" title="Detail Penurunan: Mengapa Faktor 1/2 Hilang saat Diturunkan"}
+Perhatikan turunan parsial $V = \frac{1}{2}\sum_{i,j} V_{ij}\eta_i\eta_j$ terhadap $\eta_k$:
+
+$$
+\frac{\partial V}{\partial \eta_k} = \frac{1}{2}\sum_j V_{kj}\eta_j + \frac{1}{2}\sum_i V_{ik}\eta_i
+$$
+
+Karena $[V]$ simetris ($V_{ik} = V_{ki}$) dan $i, j$ adalah indeks *dummy* penjumlahan, kedua suku tersebut identik dan bergabung menghilangkan $\frac{1}{2}$:
+
+$$
+\frac{\partial L}{\partial \eta_k} = -\sum_i V_{ki}\eta_i, \qquad \text{dan dengan cara sama:} \quad \frac{\partial L}{\partial \dot{\eta}_k} = \sum_i T_{ki}\dot{\eta}_i
+$$
+:::
+
+Substitusi ke Euler-Lagrange menghasilkan $n$ persamaan diferensial linear terkopel:
+
+$$
+\sum_{i=1}^{n} T_{ki}\ddot{\eta}_i + \sum_{i=1}^{n} V_{ki}\eta_i = 0 \quad (k = 1, \dots, n) \qquad \Longleftrightarrow \qquad [T]\ddot{\bar{\eta}} + [V]\bar{\eta} = 0
+$$
+
+### Langkah 3: *Ansatz* Harmonik dan Masalah Nilai Eigen
+
+Untuk mengubah persamaan diferensial menjadi persamaan aljabar, masukkan tebakan solusi (*ansatz*) harmonik dengan frekuensi tunggal $\omega$:
+
+$$
+\bar{\eta}(t) = C[a]e^{-i\omega t} \implies \text{solusi fisis} = \operatorname{Re}\left[C[a]e^{-i\omega t}\right]
+$$
+
+dengan $C$ konstanta kompleks (skala amplitudo dan fase) serta $[a]$ vektor amplitudo relatif. Karena $\ddot{\bar{\eta}}(t) = -\omega^2 C[a]e^{-i\omega t}$ dan $e^{-i\omega t} \neq 0$, substitusi ke persamaan gerak menghasilkan **masalah nilai eigen tergeneralisasi**:
+
+$$
+\left([V] - \omega^2[T]\right)[a] = 0 \qquad \Longleftrightarrow \qquad [V][a] = \omega^2[T][a]
+$$
+
+### Langkah 4: Syarat Solusi Non-Trivial (Persamaan Sekuler)
+
+Sistem linear homogen $M[a] = 0$ dengan $M = [V] - \omega^2[T]$ hanya memiliki solusi tak nol ($[a] \neq 0$, sistem benar-benar berosilasi) jika $M$ singular (tidak memiliki invers):
+
+$$
+\det\left([V] - \omega^2[T]\right) = 0
+$$
+
+Persamaan polinomial berderajat $n$ terhadap $\omega^2$ ini disebut **persamaan karakteristik** atau **persamaan sekuler**, yang akar-akarnya memberikan $n$ **frekuensi normal** $\omega_1, \omega_2, \dots, \omega_n$.
+
+---
+
+## Sifat Solusi, Ortogonalitas, dan Normalisasi Mode Normal
+
+### Sifat Nilai Eigen dan Superposisi Umum
+
+* **Mengapa $\omega_l^2$ dan $[a_l]$ pasti riil?** Karena $[V]$ dan $[T]$ merupakan matriks $n \times n$ yang **riil dan simetris** (serta $[T]$ definit positif), seluruh nilai eigen $\omega_l^2$ dijamin **riil**. Akibatnya, matriks koefisien $[V] - \omega_l^2[T]$ juga riil sehingga vektor eigen $[a_l]$ dapat dipilih **riil**.
+* **Syarat osilasi stabil:** $\omega_l^2 > 0$ (jika $\omega_l^2 < 0$, solusi tumbuh/meluruh eksponensial; jika $\omega_l^2 = 0$, muncul mode gerak translasi bebas).
+* **Solusi umum (superposisi):** Gerak koordinat ke-$i$ adalah penjumlahan seluruh $n$ mode normal:
+
+$$
+\eta_i(t) = \operatorname{Re}\left(\sum_{l=1}^{n} C_l a_{il} e^{-i\omega_l t}\right) = \sum_{l=1}^{n} |C_l|\, a_{il} \cos(\omega_l t + \delta_l)
+$$
+
+dengan $|C_l|$ dan $\delta_l$ ditentukan oleh kondisi awal $\eta_i(0)$ dan $\dot{\eta}_i(0)$.
+
+### Pembuktian Ortogonalitas & Normalisasi
+
+Untuk dua mode berbeda $l$ dan $l'$:
+
+$$
+\text{(i)}\quad [V][a_l] = \omega_l^2[T][a_l], \qquad \text{(ii)}\quad [V][a_{l'}] = \omega_{l'}^2[T][a_{l'}]
+$$
+
+::: {.callout-note collapse="true" title="Detail Pembuktian: $[a_l]^t [T] [a_{l'}] = \delta_{ll'}$"}
+
+1. Kalikan (i) dari kiri dengan $[a_{l'}]^t$ dan kalikan (ii) dari kiri dengan $[a_l]^t$:
+   $$
+   [a_{l'}]^t [V][a_l] = \omega_l^2 [a_{l'}]^t [T][a_l], \qquad [a_l]^t [V][a_{l'}] = \omega_{l'}^2 [a_l]^t [T][a_{l'}]
+   $$
+
+2. Karena $[V]$ dan $[T]$ simetris, kedua skalar transpose bernilai sama:
+   $$
+   [a_{l'}]^t [V][a_l] = [a_l]^t [V][a_{l'}] \quad \text{dan} \quad [a_{l'}]^t [T][a_l] = [a_l]^t [T][a_{l'}]
+   $$
+
+3. Kurangkan kedua persamaan sehingga suku $[V]$ saling meniadakan:
+   $$
+   \left(\omega_l^2 - \omega_{l'}^2\right)[a_l]^t [T][a_{l'}] = 0
+   $$
+
+4. Jika $l \neq l'$ dan $\omega_l \neq \omega_{l'}$, wajib berlaku $[a_l]^t [T][a_{l'}] = 0$ (**ortogonal dengan bobot matriks $[T]$**).
+5. Karena persamaan homogen hanya menentukan arah $[a_l]$, panjangnya dapat diskalakan untuk $l = l'$ agar $[a_l]^t [T][a_l] = 1$.
+
+:::
+
+Secara ringkas, ortonormalitas mode normal dinyatakan dengan delta Kronecker:
+
+$$
+[a_l]^t [T] [a_{l'}] = \delta_{ll'}
+$$
+
+---
+
+## Contoh Soal Lengkap
+
+### Soal 1 (Kasus 1D): Osilasi Kecil dalam Potensial Molekuler
+
+Sebuah partikel bermassa $m$ bergerak dalam 1 dimensi ($x > 0$) di bawah energi potensial:
+
+$$
+V(x) = V_0\left(\frac{a^2}{x^2} - \frac{2a}{x}\right) \qquad (V_0 > 0,\; a > 0)
+$$
+
+Tentukan titik kesetimbangan stabil $x_0$ serta frekuensi sudut osilasi kecil $\omega$ di sekitar titik tersebut.
+
+**Penyelesaian:**
+
+1. **Titik kesetimbangan ($\frac{dV}{dx} = 0$):**
+   $$
+   \frac{dV}{dx} = V_0\left(-\frac{2a^2}{x^3} + \frac{2a}{x^2}\right) = \frac{2aV_0}{x^3}(x - a) = 0 \implies x_0 = a
+   $$
+
+2. **Uji kestabilan & nilai $V_{xx}$:**
+   $$
+   \frac{d^2V}{dx^2} = V_0\left(\frac{6a^2}{x^4} - \frac{4a}{x^3}\right) \implies V_{xx} = \left.\frac{d^2V}{dx^2}\right|_{x=a} = V_0\left(\frac{6}{a^2} - \frac{4}{a^2}\right) = \frac{2V_0}{a^2} > 0
+   $$
+   Karena $V_{xx} > 0$, $x_0 = a$ merupakan titik kesetimbangan stabil.
+
+3. **Lagrangian & frekuensi osilasi kecil ($\eta = x - a$):**
+   $$
+   L = \frac{1}{2}m\dot{\eta}^2 - \frac{1}{2}V_{xx}\eta^2 = \frac{1}{2}m\dot{\eta}^2 - \frac{V_0}{a^2}\eta^2
+   $$
+   $$
+   m\ddot{\eta} + \frac{2V_0}{a^2}\eta = 0 \implies \omega = \sqrt{\frac{V_{xx}}{m}} = \sqrt{\frac{2V_0}{ma^2}}
+   $$
+
+---
+
+### Soal 2 (Kasus 2D, Kopling di $[V]$): Dua Massa dengan Tiga Pegas
+
+Dua benda bermassa sama $m$ di atas lantai horizontal licin dihubungkan ke dua dinding tetap oleh pegas kiri-kanan berkonstanta $k$, dan dihubungkan satu sama lain oleh pegas tengah berkonstanta $k'$. Tentukan $[T]$, $[V]$, frekuensi normal $\omega_1, \omega_2$, serta vektor eigen ternormalisasi $[a_1], [a_2]$.
+
+![Sistem dua massa dengan tiga pegas beserta dua mode normalnya.](../assets/figures/fig_dua_massa_tiga_pegas){fig-align="center"}
+
+**Penyelesaian:**
+
+1. **Energi kinetik $T$ dan potensial $V$ (simpangan $x_1, x_2$):**
+   $$
+   T = \frac{1}{2}m\dot{x}_1^2 + \frac{1}{2}m\dot{x}_2^2
+   $$
+   $$
+   V = \frac{1}{2}kx_1^2 + \frac{1}{2}k'(x_2 - x_1)^2 + \frac{1}{2}kx_2^2 = \frac{1}{2}\left[(k+k')x_1^2 + (k+k')x_2^2 - 2k'x_1x_2\right]
+   $$
+
+2. **Matriks $[T]$ dan $[V]$:**
+   $$
+   [T] = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}, \qquad [V] = \begin{pmatrix} k+k' & -k' \\ -k' & k+k' \end{pmatrix}
+   $$
+
+3. **Persamaan sekuler $\det([V] - \omega^2[T]) = 0$:**
+   $$
+   \begin{vmatrix} k+k'-m\omega^2 & -k' \\ -k' & k+k'-m\omega^2 \end{vmatrix} = 0 \implies (k+k'-m\omega^2)^2 - k'^2 = 0
+   $$
+   Diperoleh dua frekuensi normal:
+   * $m\omega_1^2 = k + k' - k' = k \implies \omega_1 = \sqrt{\dfrac{k}{m}}$ (mode sefase)
+   * $m\omega_2^2 = k + k' + k' = k + 2k' \implies \omega_2 = \sqrt{\dfrac{k + 2k'}{m}}$ (mode berlawanan fase)
+
+4. **Vektor eigen ternormalisasi ($[a_l]^t[T][a_l] = 1$):**
+   * Untuk $\omega_1^2 = k/m$: $k'a_{11} - k'a_{21} = 0 \implies a_{11} = a_{21} = c$. Dari $m(c^2 + c^2) = 1 \implies c = \frac{1}{\sqrt{2m}}$.
+   * Untuk $\omega_2^2 = (k+2k')/m$: $-k'a_{12} - k'a_{22} = 0 \implies a_{22} = -a_{12}$.
+
+   $$
+   [a_1] = \frac{1}{\sqrt{2m}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad [a_2] = \frac{1}{\sqrt{2m}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}
+   $$
+
+---
+
+### Soal 3 (Kasus 2D, Kopling di $[V]$): Dua Bandul Tergandeng Pegas
+
+Dua bandul identik (massa $m$, panjang tali $l$, jarak titik gantung $d$) dihubungkan pegas berkonstanta $k$ pada posisi setimbang ($\theta_1 = \theta_2 = 0$).
+
+![Dua bandul identik yang digandeng oleh pegas $k$.](../assets/figures/fig_dua_bandul_pegas){fig-align="center"}
+
+1. **Menyusun Matriks $[T]$:**
+
+   ::: {.callout-note collapse="true" title="Detail Penurunan $[T]$ dari Koordinat Kartesius"}
+
+   Posisi masing-masing bandul dengan titik gantung di $(0,0)$ dan $(d,0)$:
+   $$
+   x_1 = l\sin\theta_1, \quad y_1 = -l\cos\theta_1 \qquad\text{dan}\qquad x_2 = d + l\sin\theta_2, \quad y_2 = -l\cos\theta_2
+   $$
+   Turunkan terhadap waktu $t$:
+   $$
+   \dot{x}_i = l\cos\theta_i\,\dot{\theta}_i, \quad \dot{y}_i = l\sin\theta_i\,\dot{\theta}_i \implies v_i^2 = \dot{x}_i^2 + \dot{y}_i^2 = l^2\dot{\theta}_i^2
+   $$
+   Sehingga $T = \frac{1}{2}ml^2\dot{\theta}_1^2 + \frac{1}{2}ml^2\dot{\theta}_2^2$ (tidak ada suku silang $\dot{\theta}_1\dot{\theta}_2$ karena titik gantung kedua bandul terpisah dan tetap).
+
+   :::
+
+   $$
+   [T] = \begin{pmatrix} ml^2 & 0 \\ 0 & ml^2 \end{pmatrix}
+   $$
+
+2. **Menyusun Matriks $[V]$ (Aproksimasi Sudut Kecil $\theta_1, \theta_2 \ll 1$):**
+   $$
+   V = mgl(1 - \cos\theta_1) + mgl(1 - \cos\theta_2) + \frac{1}{2}kl^2(\sin\theta_1 - \sin\theta_2)^2
+   $$
+   Gunakan $1 - \cos\theta \approx \frac{1}{2}\theta^2$ dan $\sin\theta \approx \theta$:
+   $$
+   V \approx \frac{1}{2}(mgl + kl^2)(\theta_1^2 + \theta_2^2) - kl^2\theta_1\theta_2 \implies [V] = \begin{pmatrix} mgl + kl^2 & -kl^2 \\ -kl^2 & mgl + kl^2 \end{pmatrix}
+   $$
+
+3. **Frekuensi Normal, Matriks Modal $[A]$, dan Koordinat Normal $\xi_1$:**
+   Dari determinan sekuler $(mgl + kl^2 - ml^2\omega^2)^2 - k^2 l^4 = 0$, diperoleh:
+   $$
+   \omega_1 = \sqrt{\frac{g}{l}}, \qquad \omega_2 = \sqrt{\frac{g}{l} + \frac{2k}{m}}
+   $$
+   Dengan normalisasi $[a_l]^t[T][a_l] = 1 \implies 2ml^2 a_1^2 = 1 \implies a_1 = \dfrac{1}{\sqrt{2ml^2}}$, diperoleh vektor eigen dan matriks modal $[A]$:
+   $$
+   [a_1] = \frac{1}{\sqrt{2ml^2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}, \qquad [a_2] = \frac{1}{\sqrt{2ml^2}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}, \qquad [A] = \frac{1}{\sqrt{2ml^2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+   $$
+   Untuk koordinat normal $\xi_1(t) = |C_1|\cos(\omega_1 t + \delta_1)$, gerak kedua bandul pada mode 1 adalah $\theta_{11} = \theta_{21} = \dfrac{1}{\sqrt{2ml^2}}\xi_1$.
+
+---
+
+### Soal 4 (Kasus 2D, Kopling di $[T]$): Kereta dengan Bandul di Bawahnya
+
+Sebuah kereta bermassa $M$ bergerak bebas di rel horizontal licin (koordinat $x$). Di bagian bawah kereta tergantung bandul bermassa $m$ dan panjang tali $l$ dengan sudut simpangan $\theta \ll 1$. Tentukan $[T]$, $[V]$, dan frekuensi normalnya.
+
+![Sistem kereta bermassa $M$ dengan bandul $(m, l)$ tergantung di bawahnya.](../assets/figures/fig_kereta_bandul){fig-align="center"}
+
+**Penyelesaian:**
+
+1. **Posisi dan kecepatan masing-masing massa:**
+   * Kereta: $x_M = x,\; y_M = 0 \implies v_M^2 = \dot{x}^2$
+   * Bandul: $x_m = x + l\sin\theta,\; y_m = -l\cos\theta \implies \dot{x}_m = \dot{x} + l\cos\theta\,\dot{\theta},\; \dot{y}_m = l\sin\theta\,\dot{\theta}$
+   $$
+   v_m^2 = \dot{x}_m^2 + \dot{y}_m^2 = \dot{x}^2 + 2l\cos\theta\,\dot{x}\dot{\theta} + l^2\dot{\theta}^2
+   $$
+
+2. **Aproksimasi osilasi kecil di sekitar $\theta_0 = 0$:**
+   Pada $T$, evaluasi $\cos\theta$ di $\theta_0 = 0$ ($\cos 0 = 1$), karena suku $-\frac{1}{2}\theta^2\dot{x}\dot{\theta}$ berorde ke-4 sehingga diabaikan:
+   $$
+   T \approx \frac{1}{2}(M + m)\dot{x}^2 + ml\dot{x}\dot{\theta} + \frac{1}{2}ml^2\dot{\theta}^2, \qquad V = mgl(1 - \cos\theta) \approx \frac{1}{2}mgl\theta^2
+   $$
+
+3. **Matriks $[T]$ dan $[V]$:**
+   Koefisien suku silang $+ml\dot{x}\dot{\theta}$ terbagi rata menjadi $\frac{1}{2}(ml\dot{x}\dot{\theta} + ml\dot{\theta}\dot{x})$:
+   $$
+   [T] = \begin{pmatrix} M+m & ml \\ ml & ml^2 \end{pmatrix}, \qquad [V] = \begin{pmatrix} 0 & 0 \\ 0 & mgl \end{pmatrix}
+   $$
+
+4. **Persamaan karakteristik $\det([V] - \omega^2[T]) = 0$:**
+   $$
+   \begin{vmatrix} -(M+m)\omega^2 & -ml\omega^2 \\ -ml\omega^2 & mgl - ml^2\omega^2 \end{vmatrix} = 0
+   $$
+   $$
+   -(M+m)\omega^2(mgl - ml^2\omega^2) - m^2l^2\omega^4 = 0 \implies \omega^2\left[Mml^2\omega^2 - (M+m)mgl\right] = 0
+   $$
+   Diperoleh dua frekuensi normal:
+   * $\omega_1 = 0$: mode gerak translasi bebas seluruh sistem (karena tidak ada pegas yang menahan kereta).
+   * $\omega_2 = \sqrt{\dfrac{(M+m)g}{Ml}}$: mode osilasi relatif kereta–bandul (saat $M \to \infty$, kereta diam dan $\omega_2 \to \sqrt{g/l}$).
+
+---
+
+# Transformasi Kanonik pada Osilator Harmonik Sederhana
+
+Untuk osilator pegas sederhana dengan Hamiltonian:
+
+$$
+H = \frac{p^2}{2m} + \frac{1}{2}kq^2 = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2 \qquad \left(\omega = \sqrt{\frac{k}{m}}\right)
+$$
+
+kita dapat menyelesaikan gerak sistem **murni lewat aljabar** tanpa menyelesaikan persamaan diferensial orde ke-2 dengan memilih fungsi pembangkit **$F_1(q, Q)$**.
+
+## Mengapa Memilih $F_1(q, Q)$?
+
+Perhatikan bahwa $H \propto p^2 + (m\omega q)^2$ berbentuk penjumlahan dua kuadrat. Dalam trigonometri, identitas penjumlahan dua kuadrat yang saling menghilangkan variabel sudut adalah $\cos^2 Q + \sin^2 Q = 1$.
+
+Kita arahkan transformasi $(q, p) \to (Q, P)$ agar:
+
+$$
+q \propto \sin Q \qquad \text{dan} \qquad p \propto m\omega \cos Q
+$$
+
+Membagi kedua relasi tersebut mencoret faktor skalanya dan langsung menghasilkan hubungan antara $p, q,$ dan $Q$:
+
+$$
+\frac{p}{m\omega q} = \frac{\cos Q}{\sin Q} = \cot Q \implies p = m\omega q \cot Q
+$$
+
+Karena kita sudah memiliki $p$ sebagai fungsi $(q, Q)$, fungsi pembangkit yang paling tepat adalah **Tipe 1: $F_1(q, Q)$** (dengan aturan $p = \dfrac{\partial F_1}{\partial q}$). Integrasi terhadap $q$ menghasilkan:
+
+$$
+F_1(q, Q) = \frac{1}{2}m\omega q^2 \cot Q
+$$
+
+## Penurunan Transformasi $(q, p) \leftrightarrow (Q, P)$
+
+Gunakan kedua persamaan transformasi untuk $F_1(q, Q)$:
+
+1. **Dari $p = \dfrac{\partial F_1}{\partial q}$:**
+   $$p = m\omega q \cot Q$$
+2. **Dari $P = -\dfrac{\partial F_1}{\partial Q}$:**
+   $$P = -\frac{1}{2}m\omega q^2\left(-\frac{1}{\sin^2 Q}\right) = \frac{m\omega q^2}{2\sin^2 Q}$$
+
+Dari persamaan kedua, nyatakan $q$ dalam variabel baru $(Q, P)$:
+
+$$
+q = \sqrt{\frac{2P}{m\omega}}\sin Q
+$$
+
+Substitusikan $q$ tersebut ke persamaan pertama untuk memperoleh $p(Q, P)$:
+
+$$
+p = m\omega\left(\sqrt{\frac{2P}{m\omega}}\sin Q\right)\frac{\cos Q}{\sin Q} = \sqrt{2m\omega P}\cos Q
+$$
+
+::: {.callout-note collapse="true" title="Verifikasi Keabsahan Kanonik: Uji Kurung Poisson $\{q, p\}_{Q,P} = 1$"}
+
+Hitung turunan parsial masing-masing:
+$$
+\frac{\partial q}{\partial Q} = \sqrt{\frac{2P}{m\omega}}\cos Q, \qquad \frac{\partial q}{\partial P} = \frac{\sin Q}{\sqrt{2m\omega P}}, \qquad \frac{\partial p}{\partial Q} = -\sqrt{2m\omega P}\sin Q, \qquad \frac{\partial p}{\partial P} = \sqrt{\frac{m\omega}{2P}}\cos Q
+$$
+
+Substitusikan ke definisi Kurung Poisson $\{q, p\}_{Q,P} = \dfrac{\partial q}{\partial Q}\dfrac{\partial p}{\partial P} - \dfrac{\partial q}{\partial P}\dfrac{\partial p}{\partial Q}$:
+
+$$
+\begin{aligned}
+\{q, p\}_{Q,P} &= \left(\sqrt{\frac{2P}{m\omega}}\cos Q\right)\left(\sqrt{\frac{m\omega}{2P}}\cos Q\right) - \left(\frac{\sin Q}{\sqrt{2m\omega P}}\right)\left(-\sqrt{2m\omega P}\sin Q\right) \\[6pt]
+&= \cos^2 Q + \sin^2 Q = 1
+\end{aligned}
+$$
+
+Terbukti transformasi sah kanonik.
+
+:::
+
+## Menyelesaikan Gerak Tanpa Persamaan Diferensial Orde 2
+
+Karena $F_1$ tidak bergantung waktu secara eksplisit ($\frac{\partial F_1}{\partial t} = 0$), Hamiltonian barunya adalah $K = H$:
+
+$$
+K(Q, P) = \frac{2m\omega P\cos^2 Q}{2m} + \frac{1}{2}m\omega^2\left(\frac{2P}{m\omega}\sin^2 Q\right) = \omega P\left(\cos^2 Q + \sin^2 Q\right) = \omega P
+$$
+
+Karena variabel $Q$ hilang sepenuhnya dari $K$ ($Q$ adalah **koordinat siklik**), persamaan kanonik Hamilton menjadi sangat sederhana:
+
+1. $\dot{P} = -\dfrac{\partial K}{\partial Q} = 0 \implies P = \text{konstan} = \dfrac{E}{\omega}$ (karena $K = E$ adalah energi total sistem).
+2. $\dot{Q} = \dfrac{\partial K}{\partial P} = \omega \implies Q(t) = \omega t + \phi$ (dengan $\phi$ konstanta fase awal).
+
+Terakhir, kembalikan ke koordinat posisi $q(t)$:
+
+$$
+q(t) = \sqrt{\frac{2(E/\omega)}{m\omega}}\sin(\omega t + \phi) = \sqrt{\frac{2E}{k}}\sin(\omega t + \phi)
+$$
+
+---
+
+# Dekoupling Dua Osilator Tergandeng via Transformasi Kanonik ($F_2$)
+
+## Permasalahan Utama & Representasi Matriks Hamiltonian Asli $H$
+
+Tujuan utama adalah mengubah Hamiltonian **dua osilator saling tergandeng** menjadi **dua osilator harmonik 1D yang independen** melalui transformasi kanonik $(\eta_1, \eta_2, p_1, p_2) \to (Q_1, Q_2, P_1, P_2)$:
+
+$$
+H = \frac{p_1^2}{2m_1} + \frac{p_2^2}{2m_2} + \frac{1}{2}(k+k_1)\eta_1^2 + \frac{1}{2}(k+k_2)\eta_2^2 - k\eta_1\eta_2 \quad \longrightarrow \quad K(Q, P) = K_1(Q_1, P_1) + K_2(Q_2, P_2)
+$$
+
+Dalam bentuk vektor dan matriks, dengan $\bar{\eta} = \begin{pmatrix} \eta_1 \\ \eta_2 \end{pmatrix}$ dan $\bar{p} = \begin{pmatrix} p_1 \\ p_2 \end{pmatrix}$, Hamiltonian asli $H$ dapat ditulis:
+
+$$
+H(\bar{\eta}, \bar{p}) = \frac{1}{2}\bar{p}^t [M]^{-1}\bar{p} + \frac{1}{2}\bar{\eta}^t [V]\bar{\eta}
+$$
+
+dengan matriks massa $[M]$ dan matriks potensial $[V]$:
+
+$$
+[M] = \begin{pmatrix} m_1 & 0 \\ 0 & m_2 \end{pmatrix}, \qquad [M]^{-1} = \begin{pmatrix} \frac{1}{m_1} & 0 \\ 0 & \frac{1}{m_2} \end{pmatrix}, \qquad [V] = \begin{pmatrix} k+k_1 & -k \\ -k & k+k_2 \end{pmatrix}
+$$
+
+Terlihat bahwa energi kinetik $[M]^{-1}$ sudah diagonal, sedangkan energi potensial $[V]$ masih memiliki elemen luar diagonal $-k$ (suku kopling $-k\eta_1\eta_2$).
+
+## 4 Fungsi Pembangkit & Strategi Dekoupling
+
+Dari prinsip Hamilton termodifikasi, terdapat 4 tipe fungsi pembangkit $F_a$:
+
+| Tipe | Fungsi Pembangkit | Definisi Dasar (Prinsip Hamilton Termodifikasi) | Persamaan Transformasi |
+| :--- | :--- | :--- | :--- |
+| **Tipe 1** | $F_1(q, \bar{q}, t)$ | $\sum_i p_i \dot{q}_i - H = \sum_i \bar{p}_i \dot{\bar{q}}_i - \bar{H} + \dfrac{dF_1}{dt}$ | $p_i = \dfrac{\partial F_1}{\partial q_i}, \quad \bar{p}_i = -\dfrac{\partial F_1}{\partial \bar{q}_i}$ |
+| **Tipe 2** | $F_2(q, \bar{p}, t)$ | $\sum_i p_i \dot{q}_i - H = -\sum_i \bar{q}_i \dot{\bar{p}}_i - \bar{H} + \dfrac{dF_2}{dt}$ | $p_i = \dfrac{\partial F_2}{\partial q_i}, \quad \bar{q}_i = \dfrac{\partial F_2}{\partial \bar{p}_i}$ |
+| **Tipe 3** | $F_3(p, \bar{q}, t)$ | $-\sum_i q_i \dot{p}_i - H = \sum_i \bar{p}_i \dot{\bar{q}}_i - \bar{H} + \dfrac{dF_3}{dt}$ | $q_i = -\dfrac{\partial F_3}{\partial p_i}, \quad \bar{p}_i = -\dfrac{\partial F_3}{\partial \bar{q}_i}$ |
+| **Tipe 4** | $F_4(p, \bar{p}, t)$ | $-\sum_i q_i \dot{p}_i - H = -\sum_i \bar{q}_i \dot{\bar{p}}_i - \bar{H} + \dfrac{dF_4}{dt}$ | $q_i = -\dfrac{\partial F_4}{\partial p_i}, \quad \bar{q}_i = \dfrac{\partial F_4}{\partial \bar{p}_i}$ |
+
+Pada keempat tipe berlaku $\bar{H} = H + \dfrac{\partial F_a}{\partial t}$ (dan $\bar{H} = H$ jika tak bergantung waktu).
+
+**Strategi menghilangkan suku silang:**
+
+1. Definisikan koordinat baru $Q_1, Q_2$ sebagai kombinasi linier $\eta_1, \eta_2$ (rotasi sumbu setelah *scaling* massa).
+2. Gunakan fungsi pembangkit Tipe 2 ($F_2(\eta, P)$) untuk menurunkan hubungan momentum $p_1, p_2$ terhadap $P_1, P_2$ secara sah kanonik.
+3. Pilih koefisien transformasi sehingga suku silang $P_1 P_2$ di $T$ **dan** suku silang $Q_1 Q_2$ di $V$ sama-sama lenyap.
+
+## Bentuk Umum $F_2$ dan Penurunan Momentum $p_1, p_2$
+
+Definisikan koordinat baru sebagai kombinasi linier dari koordinat lama:
+
+$$
+Q_1 = a_{11}\eta_1 + a_{12}\eta_2, \qquad Q_2 = a_{21}\eta_1 + a_{22}\eta_2 \qquad \Longleftrightarrow \qquad \bar{Q} = [A]\bar{\eta}
+$$
+
+Dari aturan Tipe 2, $Q_i = \dfrac{\partial F_2}{\partial P_i}$. Karena $Q_1, Q_2$ tidak mengandung $P_1, P_2$, integrasi langsung terhadap $P_1$ dan $P_2$ menghasilkan:
+
+$$
+F_2(\eta, P) = P_1 Q_1 + P_2 Q_2 + g(\eta_1, \eta_2)
+$$
+
+Agar saat $P_1 = P_2 = 0$ momentum lama juga $p_1 = p_2 = 0$ (tanpa suku tambahan $\frac{\partial g}{\partial \eta_i}$ yang mengotori $T$), dipilih $g(\eta_1, \eta_2) = 0$:
+
+$$
+F_2(\eta_1, \eta_2, P_1, P_2) = P_1(a_{11}\eta_1 + a_{12}\eta_2) + P_2(a_{21}\eta_1 + a_{22}\eta_2)
+$$
+
+Dari aturan $p_i = \dfrac{\partial F_2}{\partial \eta_i}$, diperoleh momentum lama:
+
+$$
+p_1 = a_{11}P_1 + a_{21}P_2, \qquad p_2 = a_{12}P_1 + a_{22}P_2 \qquad \Longleftrightarrow \qquad \bar{p} = [A]^t \bar{P}
+$$
+
+## Transformasi Matriks (*Scaling* + Rotasi) & Dekoupling $T$
+
+Substitusikan $p_1, p_2$ ke energi kinetik $T = \dfrac{p_1^2}{2m_1} + \dfrac{p_2^2}{2m_2}$:
+
+$$
+T = \frac{(a_{11}P_1 + a_{21}P_2)^2}{2m_1} + \frac{(a_{12}P_1 + a_{22}P_2)^2}{2m_2}
+$$
+
+Pilih koefisien agar faktor massa saling mencoret dan menyisakan rotasi sudut $\theta$:
+
+$$
+a_{11} = \sqrt{m_1}\cos\theta, \quad a_{12} = \sqrt{m_2}\sin\theta, \quad a_{21} = -\sqrt{m_1}\sin\theta, \quad a_{22} = \sqrt{m_2}\cos\theta
+$$
+
+::: {.callout-important title="Struktur Vektor & Matriks: Transformasi Kanonik = Scaling Massa + Rotasi"}
+Dengan pilihan koefisien di atas, matriks $[A]$ terfaktor menjadi **matriks rotasi $[R(\theta)]$** dikali **matriks *scaling* massa $[M]^{1/2}$**:
+
+$$
+[A] = \begin{pmatrix} \sqrt{m_1}\cos\theta & \sqrt{m_2}\sin\theta \\ -\sqrt{m_1}\sin\theta & \sqrt{m_2}\cos\theta \end{pmatrix} = \underbrace{\begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix}}_{[R(\theta)]} \underbrace{\begin{pmatrix} \sqrt{m_1} & 0 \\ 0 & \sqrt{m_2} \end{pmatrix}}_{[M]^{1/2}}
+$$
+
+Sehingga transformasi koordinat dan momentumnya berbentuk:
+
+$$
+\bar{Q} = [R(\theta)]\,[M]^{1/2}\,\bar{\eta}, \qquad \bar{P} = \left([A]^{-1}\right)^t \bar{p} = [R(\theta)]\,[M]^{-1/2}\,\bar{p}
+$$
+
+Dalam bentuk matriks, energi kinetik $T$ langsung terdekoupel karena $[M]^{1/2}[M]^{-1}[M]^{1/2} = [I]$ dan sifat ortogonal rotasi $[R(\theta)][R(\theta)]^t = [I]$:
+
+$$
+T = \frac{1}{2}\bar{p}^t [M]^{-1}\bar{p} = \frac{1}{2}\bar{P}^t \left([R(\theta)][M]^{1/2}[M]^{-1}[M]^{1/2}[R(\theta)]^t\right)\bar{P} = \frac{1}{2}\bar{P}^t [I]\bar{P} = \frac{1}{2}P_1^2 + \frac{1}{2}P_2^2
+$$
+:::
+
+![Interpretasi geometris: *scaling* massa $(\sqrt{m_1}\eta_1, \sqrt{m_2}\eta_2)$ diikuti rotasi sudut $\theta$ menuju sumbu utama $(Q_1, Q_2)$.](../assets/figures/fig_rotasi_kanonik){fig-align="center"}
+
+::: {.callout-note collapse="true" title="Detail Aljabar: Ekspansi & Eliminasi Suku Silang $P_1 P_2$ pada $T$"}
+$$
+\begin{aligned}
+T &= \frac{(\sqrt{m_1}\cos\theta\, P_1 - \sqrt{m_1}\sin\theta\, P_2)^2}{2m_1} + \frac{(\sqrt{m_2}\sin\theta\, P_1 + \sqrt{m_2}\cos\theta\, P_2)^2}{2m_2} \\[6pt]
+  &= \frac{1}{2}(\cos^2\theta + \sin^2\theta)P_1^2 + \frac{1}{2}(\sin^2\theta + \cos^2\theta)P_2^2 + (-\cos\theta\sin\theta + \sin\theta\cos\theta)P_1 P_2 \\[6pt]
+  &= \frac{1}{2}P_1^2 + \frac{1}{2}P_2^2
+\end{aligned}
+$$
+:::
+
+## Uji Keabsahan Kanonik (4 *Poisson Bracket*)
+
+Dari $\bar{Q} = [R(\theta)][M]^{1/2}\bar{\eta}$ dan $\bar{P} = [R(\theta)][M]^{-1/2}\bar{p}$, hubungan eksplisitnya adalah:
+
+$$
+\begin{aligned}
+Q_1 &= \sqrt{m_1}\cos\theta\,\eta_1 + \sqrt{m_2}\sin\theta\,\eta_2, \qquad & Q_2 &= -\sqrt{m_1}\sin\theta\,\eta_1 + \sqrt{m_2}\cos\theta\,\eta_2 \\[6pt]
+P_1 &= \frac{\cos\theta}{\sqrt{m_1}}p_1 + \frac{\sin\theta}{\sqrt{m_2}}p_2, \qquad & P_2 &= -\frac{\sin\theta}{\sqrt{m_1}}p_1 + \frac{\cos\theta}{\sqrt{m_2}}p_2
+\end{aligned}
+$$
+
+Menggunakan $[Q_i, P_j]_{\eta, p} = \dfrac{\partial Q_i}{\partial \eta_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial \eta_2}\dfrac{\partial P_j}{\partial p_2}$:
+
+* $[Q_1, P_1] = 1$ dan $[Q_2, P_2] = 1$
+* $[Q_1, P_2] = 0$ dan $[Q_2, P_1] = 0$
+
+::: {.callout-note collapse="true" title="Detail Penurunan: 4 Pengujian Poisson Bracket $[Q_i, P_j]_{\eta, p}$"}
+**Turunan parsial:**
+$$
+\begin{aligned}
+\frac{\partial Q_1}{\partial \eta_1} &= \sqrt{m_1}\cos\theta, & \frac{\partial Q_1}{\partial \eta_2} &= \sqrt{m_2}\sin\theta, & \frac{\partial Q_2}{\partial \eta_1} &= -\sqrt{m_1}\sin\theta, & \frac{\partial Q_2}{\partial \eta_2} &= \sqrt{m_2}\cos\theta \\[6pt]
+\frac{\partial P_1}{\partial p_1} &= \frac{\cos\theta}{\sqrt{m_1}}, & \frac{\partial P_1}{\partial p_2} &= \frac{\sin\theta}{\sqrt{m_2}}, & \frac{\partial P_2}{\partial p_1} &= -\frac{\sin\theta}{\sqrt{m_1}}, & \frac{\partial P_2}{\partial p_2} &= \frac{\cos\theta}{\sqrt{m_2}}
+\end{aligned}
+$$
+
+1. $[Q_1, P_1] = \left(\sqrt{m_1}\cos\theta\right)\left(\frac{\cos\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\sin\theta\right)\left(\frac{\sin\theta}{\sqrt{m_2}}\right) = \cos^2\theta + \sin^2\theta = 1$
+2. $[Q_2, P_2] = \left(-\sqrt{m_1}\sin\theta\right)\left(-\frac{\sin\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\cos\theta\right)\left(\frac{\cos\theta}{\sqrt{m_2}}\right) = \sin^2\theta + \cos^2\theta = 1$
+3. $[Q_1, P_2] = \left(\sqrt{m_1}\cos\theta\right)\left(-\frac{\sin\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\sin\theta\right)\left(\frac{\cos\theta}{\sqrt{m_2}}\right) = -\cos\theta\sin\theta + \sin\theta\cos\theta = 0$
+4. $[Q_2, P_1] = \left(-\sqrt{m_1}\sin\theta\right)\left(\frac{\cos\theta}{\sqrt{m_1}}\right) + \left(\sqrt{m_2}\cos\theta\right)\left(\frac{\sin\theta}{\sqrt{m_2}}\right) = -\sin\theta\cos\theta + \cos\theta\sin\theta = 0$
+:::
+
+*(Catatan: dalam notasi matriks, matriks Jacobian transformasi memenuhi $\left[\frac{\partial \bar{Q}}{\partial \bar{\eta}}\right]\left[\frac{\partial \bar{P}}{\partial \bar{p}}\right]^t = [R(\theta)][M]^{1/2}[M]^{-1/2}[R(\theta)]^t = [I]$, sehingga $[Q_i, P_j] = \delta_{ij}$ otomatis terpenuhi.)*
+
+## Dekoupling Energi Potensial $V$ & Hamiltonian Akhir $K$ (Bentuk Matriks)
+
+Balikkan $\bar{Q} = [R(\theta)][M]^{1/2}\bar{\eta}$ menjadi $\bar{\eta} = [M]^{-1/2}[R(\theta)]^t\bar{Q}$:
+
+$$
+\eta_1 = \frac{1}{\sqrt{m_1}}(\cos\theta\, Q_1 - \sin\theta\, Q_2), \qquad \eta_2 = \frac{1}{\sqrt{m_2}}(\sin\theta\, Q_1 + \cos\theta\, Q_2)
+$$
+
+Substitusikan ke $V = \frac{1}{2}\bar{\eta}^t [V]\bar{\eta} = \frac{1}{2}\bar{Q}^t \left([R(\theta)][M]^{-1/2}[V][M]^{-1/2}[R(\theta)]^t\right)\bar{Q}$. Agar suku silang $Q_1 Q_2$ (elemen luar diagonal) bernilai nol, sudut rotasi $\theta$ harus memenuhi:
+
+$$
+\tan 2\theta = \frac{2k\sqrt{m_1 m_2}}{m_1(k+k_2) - m_2(k+k_1)}
+$$
+
+::: {.callout-note collapse="true" title="Detail Perhitungan: Substitusi $\eta_1, \eta_2$ ke $V$ dan Syarat Suku Silang Nol"}
+$$
+\begin{aligned}
+\frac{1}{2}(k+k_1)\eta_1^2 &= \frac{k+k_1}{2m_1}\left(\cos^2\theta\, Q_1^2 - \sin 2\theta\, Q_1 Q_2 + \sin^2\theta\, Q_2^2\right) \\[6pt]
+\frac{1}{2}(k+k_2)\eta_2^2 &= \frac{k+k_2}{2m_2}\left(\sin^2\theta\, Q_1^2 + \sin 2\theta\, Q_1 Q_2 + \cos^2\theta\, Q_2^2\right) \\[6pt]
+-k\eta_1\eta_2 &= -\frac{k}{\sqrt{m_1 m_2}}\left(\frac{1}{2}\sin 2\theta\, Q_1^2 + \cos 2\theta\, Q_1 Q_2 - \frac{1}{2}\sin 2\theta\, Q_2^2\right)
+\end{aligned}
+$$
+Menyamakan koefisien $Q_1 Q_2$ dengan nol:
+$$
+\left(\frac{k+k_2}{2m_2} - \frac{k+k_1}{2m_1}\right)\sin 2\theta - \frac{k}{\sqrt{m_1 m_2}}\cos 2\theta = 0 \implies \tan 2\theta = \frac{2k\sqrt{m_1 m_2}}{m_1(k+k_2) - m_2(k+k_1)}
+$$
+:::
+
+Dengan sudut $\theta$ tersebut, matriks potensial terdiagonalisasi menjadi $[\Omega^2] = \begin{pmatrix} \Omega_1^2 & 0 \\ 0 & \Omega_2^2 \end{pmatrix}$, sehingga **Hamiltonian transformasi kanonik $K(\bar{Q}, \bar{P})$ dalam bentuk vektor dan matriks** adalah:
+
+$$
+K(\bar{Q}, \bar{P}) = \frac{1}{2}\bar{P}^t [I]\bar{P} + \frac{1}{2}\bar{Q}^t [\Omega^2]\bar{Q} = \frac{1}{2}\begin{pmatrix} P_1 & P_2 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} P_1 \\ P_2 \end{pmatrix} + \frac{1}{2}\begin{pmatrix} Q_1 & Q_2 \end{pmatrix}\begin{pmatrix} \Omega_1^2 & 0 \\ 0 & \Omega_2^2 \end{pmatrix}\begin{pmatrix} Q_1 \\ Q_2 \end{pmatrix}
+$$
+
+atau dalam bentuk skalar:
+
+$$
+K(Q_1, Q_2, P_1, P_2) = \left(\frac{1}{2}P_1^2 + \frac{1}{2}\Omega_1^2 Q_1^2\right) + \left(\frac{1}{2}P_2^2 + \frac{1}{2}\Omega_2^2 Q_2^2\right)
+$$
+
+dengan frekuensi normal kuadrat:
+
+$$
+\begin{aligned}
+\Omega_1^2 &= \left(\frac{k+k_1}{m_1}\right)\cos^2\theta + \left(\frac{k+k_2}{m_2}\right)\sin^2\theta - \frac{k}{\sqrt{m_1 m_2}}\sin 2\theta \\[6pt]
+\Omega_2^2 &= \left(\frac{k+k_1}{m_1}\right)\sin^2\theta + \left(\frac{k+k_2}{m_2}\right)\cos^2\theta + \frac{k}{\sqrt{m_1 m_2}}\sin 2\theta
+\end{aligned}
+$$
+
+## Verifikasi Frekuensi Normal ($\Omega_{1,2}^2 = \omega_{\pm}^2$) & Kasus Khusus
+
+Definisikan $\alpha = \dfrac{k+k_1}{m_1}$, $\beta = \dfrac{k+k_2}{m_2}$, dan $\gamma = \dfrac{k}{\sqrt{m_1 m_2}}$.
+
+1. **Dari Hamiltonian asli $H$:** persamaan gerak $\ddot{\eta}_1 = -\alpha\eta_1 + \frac{k}{m_1}\eta_2$ dan $\ddot{\eta}_2 = \frac{k}{m_2}\eta_1 - \beta\eta_2$ dengan ansatz $\eta_i(t) = A_i e^{i\omega t}$ menghasilkan $\omega^4 - (\alpha+\beta)\omega^2 + (\alpha\beta - \gamma^2) = 0$, sehingga:
+   $$
+   \omega_{\pm}^2 = \frac{\alpha + \beta}{2} \pm \sqrt{\left(\frac{\alpha - \beta}{2}\right)^2 + \gamma^2}
+   $$
+2. **Dari Hamiltonian transformasi $K$:** menggunakan identitas sudut rangkap dan $\tan 2\theta = \dfrac{\gamma}{(\beta - \alpha)/2}$ (untuk $\beta > \alpha$) dengan $R = \sqrt{\left(\dfrac{\alpha - \beta}{2}\right)^2 + \gamma^2}$, diperoleh:
+   $$
+   \Omega_1^2 = \frac{\alpha + \beta}{2} - R = \omega_-^2, \qquad \Omega_2^2 = \frac{\alpha + \beta}{2} + R = \omega_+^2
+   $$
+
+::: {.callout-note collapse="true" title="Detail Pembuktian: Kesamaan $\Omega_{1,2}^2$ dan $\omega_{\pm}^2$"}
+Dari $\cos^2\theta = \frac{1+\cos 2\theta}{2}$ dan $\sin^2\theta = \frac{1-\cos 2\theta}{2}$:
+$$
+\Omega_1^2 = \frac{\alpha + \beta}{2} + \frac{\alpha - \beta}{2}\cos 2\theta - \gamma\sin 2\theta, \qquad \Omega_2^2 = \frac{\alpha + \beta}{2} - \frac{\alpha - \beta}{2}\cos 2\theta + \gamma\sin 2\theta
+$$
+Substitusi $\sin 2\theta = \frac{\gamma}{R}$ dan $\cos 2\theta = -\frac{\alpha - \beta}{2R}$:
+$$
+\begin{aligned}
+\Omega_1^2 &= \frac{\alpha + \beta}{2} - \frac{1}{R}\left[\left(\frac{\alpha - \beta}{2}\right)^2 + \gamma^2\right] = \frac{\alpha + \beta}{2} - R = \omega_-^2 \\[6pt]
+\Omega_2^2 &= \frac{\alpha + \beta}{2} + \frac{1}{R}\left[\left(\frac{\alpha - \beta}{2}\right)^2 + \gamma^2\right] = \frac{\alpha + \beta}{2} + R = \omega_+^2
+\end{aligned}
+$$
+:::
+
+**Cek Kasus Khusus:**
+
+* **Limit Tanpa Kopling ($k = 0$):** $\tan 2\theta = 0 \implies \theta = 0$, sehingga $\Omega_1^2 = \dfrac{k_1}{m_1}$ dan $\Omega_2^2 = \dfrac{k_2}{m_2}$ (dua osilator bebas terpisah).
+* **Kasus Simetris ($m_1 = m_2 = m$, $k_1 = k_2 = k_0$):** penyebut $\tan 2\theta$ nol $\implies \theta = 45^\circ$, sehingga $\Omega_1^2 = \dfrac{k_0}{m}$ (mode sefase) dan $\Omega_2^2 = \dfrac{k_0 + 2k}{m}$ (mode berlawanan fase).
+
+---
+
+# Studi Kasus Unik: Osilator Teredam Caldirola–Kanai
+
+Bagian ini membahas satu studi kasus khusus mengenai bagaimana sistem disipatif (dengan gaya redaman) tetap dapat dirumuskan dalam formalisme Lagrangian–Hamiltonian dan diselesaikan melalui transformasi kanonik bergantung waktu.
+
+::: {.callout-note title="Deskripsi Masalah"}
+Sebuah partikel bermassa $m$ yang digambarkan oleh satu koordinat umum $q$ bergerak di bawah pengaruh potensial $V(q)$ dan gaya redaman $f = -2m\gamma\dot{q}$, sebanding dengan kecepatannya.
+
+a. Tunjukkan bahwa $L = e^{2\gamma t}\left(\frac{1}{2}m\dot{q}^2 - V(q)\right)$ menggambarkan persamaan gerak sesuai deskripsi.
+b. Tuliskan Hamiltonian $H(q, p, t)$.
+c. Tinjau sebuah fungsi pembangkit $F = e^{\gamma t}q\bar{p} - \bar{q}\bar{p}$. Turunkan persamaan transformasi kanonik sesuai fungsi pembangkit tersebut, dapatkan transformasi dari $(q, p)$ ke $(\bar{q}, \bar{p})$, serta Hamiltonian yang baru $K(\bar{q}, \bar{p}, t)$.
+d. Apabila digunakan potensial osilator harmonik $V(q) = \frac{1}{2}m\omega^2 q^2$ dengan frekuensi natural $\omega$, tunjukkan bahwa $K(\bar{q}, \bar{p}, t)$ adalah konstanta gerak (*gerak konstan*).
+e. Carilah solusi $\bar{q}(t)$ jika $\gamma < \omega$ dengan memecahkan persamaan Hamilton yang baru. Selanjutnya, tuliskan solusi $q(t)$ dengan menggunakan transformasi kanonik.
+:::
+
+## a. Menunjukkan Persamaan Gerak dari Lagrangian
+
+Diketahui Lagrangian (**Lagrangian Caldirola–Kanai**):
+
+$$
+L(q, \dot{q}, t) = e^{2\gamma t}\left(\frac{1}{2}m\dot{q}^2 - V(q)\right)
+$$
+
+Persamaan Euler–Lagrange untuk koordinat $q$ adalah:
+
+$$
+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}}\right) - \frac{\partial L}{\partial q} = 0
+$$
+
+Hitung masing-masing turunannya:
+
+$$
+\frac{\partial L}{\partial \dot{q}} = m\dot{q}e^{2\gamma t}
+$$
+
+$$
+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}}\right) = m\ddot{q}e^{2\gamma t} + 2m\gamma\dot{q}e^{2\gamma t} = e^{2\gamma t}\left(m\ddot{q} + 2m\gamma\dot{q}\right)
+$$
+
+$$
+\frac{\partial L}{\partial q} = -e^{2\gamma t}\frac{dV}{dq}
+$$
+
+Substitusikan ke persamaan Euler–Lagrange:
+
+$$
+e^{2\gamma t}\left(m\ddot{q} + 2m\gamma\dot{q} + \frac{dV}{dq}\right) = 0
+$$
+
+Karena $e^{2\gamma t} \neq 0$, maka diperoleh:
+
+$$
+m\ddot{q} = -\frac{dV}{dq} - 2m\gamma\dot{q}
+$$
+
+Persamaan ini tepat menggambarkan gerak partikel bermassa $m$ di bawah pengaruh gaya potensial $-\frac{dV}{dq}$ dan gaya redaman $f = -2m\gamma\dot{q}$.
+
+## b. Menentukan Hamiltonian $H(q, p, t)$
+
+Momentum kanonik $p$ adalah:
+
+$$
+p = \frac{\partial L}{\partial \dot{q}} = m\dot{q}e^{2\gamma t} \implies \dot{q} = \frac{p}{m}e^{-2\gamma t}
+$$
+
+Melalui transformasi Legendre, Hamiltoniannya adalah:
+
+$$
+\begin{aligned}
+H(q, p, t) &= p\dot{q} - L \\
+&= p\left(\frac{p}{m}e^{-2\gamma t}\right) - e^{2\gamma t}\left[\frac{1}{2}m\left(\frac{p}{m}e^{-2\gamma t}\right)^2 - V(q)\right] \\
+&= \frac{p^2}{m}e^{-2\gamma t} - \frac{p^2}{2m}e^{-2\gamma t} + e^{2\gamma t}V(q) \\
+&= \frac{p^2}{2m}e^{-2\gamma t} + e^{2\gamma t}V(q)
+\end{aligned}
+$$
+
+## c. Transformasi Kanonik dan Hamiltonian Baru $K(\bar{q}, \bar{p}, t)$
+
+Diketahui fungsi pembangkit $F(q, \bar{q}, \bar{p}, t) = e^{\gamma t}q\bar{p} - \bar{q}\bar{p}$. Dari prinsip aksi Hamilton, syarat transformasi kanonik memenuhi:
+
+$$
+p\dot{q} - H = \bar{p}\dot{\bar{q}} - K + \frac{dF}{dt}
+$$
+
+Ekspansikan $\frac{dF}{dt}$:
+
+$$
+\begin{aligned}
+p\dot{q} - H &= \bar{p}\dot{\bar{q}} - K + \frac{\partial F}{\partial q}\dot{q} + \frac{\partial F}{\partial \bar{q}}\dot{\bar{q}} + \frac{\partial F}{\partial \bar{p}}\dot{\bar{p}} + \frac{\partial F}{\partial t} \\
+p\dot{q} - H &= \frac{\partial F}{\partial q}\dot{q} + \left(\bar{p} + \frac{\partial F}{\partial \bar{q}}\right)\dot{\bar{q}} + \frac{\partial F}{\partial \bar{p}}\dot{\bar{p}} + \frac{\partial F}{\partial t} - K
+\end{aligned}
+$$
+
+Dengan menyamakan koefisien $\dot{q}$, $\dot{\bar{q}}$, $\dot{\bar{p}}$, dan suku sisa, diperoleh persamaan transformasi kanonik:
+
+1. $p = \dfrac{\partial F}{\partial q} = e^{\gamma t}\bar{p}$
+2. $\bar{p} + \dfrac{\partial F}{\partial \bar{q}} = \bar{p} - \bar{p} = 0$ (terpenuhi secara identik)
+3. $\dfrac{\partial F}{\partial \bar{p}} = 0 \implies e^{\gamma t}q - \bar{q} = 0 \implies \bar{q} = e^{\gamma t}q$
+4. $K = H + \dfrac{\partial F}{\partial t}$
+
+Dari persamaan (1) dan (3), transformasi dari $(q, p)$ ke $(\bar{q}, \bar{p})$ adalah:
+
+$$
+\bar{q} = e^{\gamma t}q, \qquad \bar{p} = e^{-\gamma t}p
+$$
+
+atau kebalikannya $q = e^{-\gamma t}\bar{q}$ dan $p = e^{\gamma t}\bar{p}$.
+
+Selanjutnya, hitung $\frac{\partial F}{\partial t}$ dan nyatakan dalam variabel baru:
+
+$$
+\frac{\partial F}{\partial t} = \gamma e^{\gamma t}q\bar{p} = \gamma e^{\gamma t}\left(e^{-\gamma t}\bar{q}\right)\bar{p} = \gamma\bar{q}\bar{p}
+$$
+
+Nyatakan $H$ dalam $(\bar{q}, \bar{p}, t)$:
+
+$$
+H = \frac{\left(e^{\gamma t}\bar{p}\right)^2}{2m}e^{-2\gamma t} + e^{2\gamma t}V\left(e^{-\gamma t}\bar{q}\right) = \frac{\bar{p}^2}{2m} + e^{2\gamma t}V\left(e^{-\gamma t}\bar{q}\right)
+$$
+
+Sehingga Hamiltonian yang baru adalah:
+
+$$
+K(\bar{q}, \bar{p}, t) = \frac{\bar{p}^2}{2m} + e^{2\gamma t}V\left(e^{-\gamma t}\bar{q}\right) + \gamma\bar{q}\bar{p}
+$$
+
+## d. Menunjukkan $K(\bar{q}, \bar{p}, t)$ sebagai Konstanta Gerak untuk Osilator Harmonik
+
+Untuk $V(q) = \frac{1}{2}m\omega^2 q^2$, substitusikan ke dalam $K$:
+
+$$
+e^{2\gamma t}V\left(e^{-\gamma t}\bar{q}\right) = e^{2\gamma t}\left[\frac{1}{2}m\omega^2\left(e^{-\gamma t}\bar{q}\right)^2\right] = \frac{1}{2}m\omega^2\bar{q}^2
+$$
+
+Maka Hamiltonian baru menjadi:
+
+$$
+K(\bar{q}, \bar{p}, t) = \frac{\bar{p}^2}{2m} + \frac{1}{2}m\omega^2\bar{q}^2 + \gamma\bar{q}\bar{p}
+$$
+
+Perhatikan bahwa $K$ tidak lagi bergantung secara eksplisit pada waktu $t$ ($\frac{\partial K}{\partial t} = 0$). Laju perubahan total $K$ terhadap waktu adalah:
+
+$$
+\frac{dK}{dt} = \frac{\partial K}{\partial \bar{q}}\dot{\bar{q}} + \frac{\partial K}{\partial \bar{p}}\dot{\bar{p}} + \frac{\partial K}{\partial t} = \left(-\dot{\bar{p}}\right)\dot{\bar{q}} + \dot{\bar{q}}\dot{\bar{p}} + 0 = 0
+$$
+
+Karena $\frac{dK}{dt} = 0$, maka $K(\bar{q}, \bar{p}, t)$ bernilai konstan sepanjang gerak (*constant of motion*).
+
+## e. Solusi $\bar{q}(t)$ dan $q(t)$ untuk Kasus $\gamma < \omega$
+
+Tuliskan persamaan Hamilton dari $K(\bar{q}, \bar{p})$:
+
+$$
+\dot{\bar{q}} = \frac{\partial K}{\partial \bar{p}} = \frac{\bar{p}}{m} + \gamma\bar{q}, \qquad \dot{\bar{p}} = -\frac{\partial K}{\partial \bar{q}} = -m\omega^2\bar{q} - \gamma\bar{p}
+$$
+
+Dari persamaan pertama, nyatakan $\bar{p}$ dan turunannya:
+
+$$
+\bar{p} = m\left(\dot{\bar{q}} - \gamma\bar{q}\right) \implies \dot{\bar{p}} = m\left(\ddot{\bar{q}} - \gamma\dot{\bar{q}}\right)
+$$
+
+Substitusikan ke persamaan kedua:
+
+$$
+\begin{aligned}
+m\left(\ddot{\bar{q}} - \gamma\dot{\bar{q}}\right) &= -m\omega^2\bar{q} - \gamma m\left(\dot{\bar{q}} - \gamma\bar{q}\right) \\
+\ddot{\bar{q}} - \gamma\dot{\bar{q}} &= -\omega^2\bar{q} - \gamma\dot{\bar{q}} + \gamma^2\bar{q} \\
+\ddot{\bar{q}} + \left(\omega^2 - \gamma^2\right)\bar{q} &= 0
+\end{aligned}
+$$
+
+Karena $\gamma < \omega$, maka $\omega^2 - \gamma^2 > 0$. Dengan mendefinisikan frekuensi osilasi teredam $\Omega = \sqrt{\omega^2 - \gamma^2}$, solusi umum untuk $\bar{q}(t)$ adalah:
+
+$$
+\bar{q}(t) = A\cos\left(\Omega t + \phi\right) = A\cos\left(\sqrt{\omega^2 - \gamma^2}\,t + \phi\right)
+$$
+
+dengan $A$ dan $\phi$ merupakan konstanta integrasi dari syarat awal. Menggunakan transformasi kanonik $q(t) = e^{-\gamma t}\bar{q}(t)$, diperoleh solusi koordinat asli:
+
+$$
+q(t) = A e^{-\gamma t}\cos\left(\sqrt{\omega^2 - \gamma^2}\,t + \phi\right)
+$$

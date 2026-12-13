@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 920 770" width="920" height="770" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="ato" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="auo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="avo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <!-- ================= OCTET PERTAMA (8_A) ================= -->
+  <text x="460" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Octet Pertama (8_A) — dari 3̄ ⊗ 3 (p = 1, q = 1, d = 8)</text>
+
+  <!-- Baris atas -->
+  <rect x="240" y="48" width="144" height="30" rx="4" fill="#f1f5f9" stroke="#b91c1c" stroke-width="2"/>
+  <text x="312" y="68" text-anchor="middle" font-size="11.5" fill="#1e293b">1/√2 (|010⟩ − |100⟩)</text>
+
+  <rect x="536" y="48" width="144" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="608" y="68" text-anchor="middle" font-size="11.5" fill="#1e293b">1/√2 (|011⟩ − |101⟩)</text>
+
+  <!-- Baris tengah -->
+  <rect x="24"  y="174" width="144" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="96"  y="194" text-anchor="middle" font-size="11.5" fill="#1e293b">1/√2 (|020⟩ − |200⟩)</text>
+
+  <rect x="290" y="152" width="340" height="74" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="460" y="173" text-anchor="middle" font-size="11" fill="#1e293b">ψ₁ = 1/2 (|012⟩ − |102⟩ + |021⟩ − |201⟩)</text>
+  <text x="460" y="195" text-anchor="middle" font-size="11" fill="#1e293b">ψ₂ = 1/√12 (2|120⟩ − 2|210⟩ − |012⟩</text>
+  <text x="460" y="213" text-anchor="middle" font-size="11" fill="#1e293b">+ |102⟩ + |021⟩ − |201⟩)</text>
+
+  <rect x="752" y="174" width="144" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="824" y="194" text-anchor="middle" font-size="11.5" fill="#1e293b">1/√2 (|121⟩ − |211⟩)</text>
+
+  <!-- Baris bawah -->
+  <rect x="240" y="300" width="144" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="312" y="320" text-anchor="middle" font-size="11.5" fill="#1e293b">1/√2 (|022⟩ − |202⟩)</text>
+
+  <rect x="536" y="300" width="144" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="608" y="320" text-anchor="middle" font-size="11.5" fill="#1e293b">1/√2 (|122⟩ − |212⟩)</text>
+
+  <!-- Panah T_- (8_A) -->
+  <line x1="386" y1="63"  x2="533" y2="63"  stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="460" y="56"  text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="170" y1="189" x2="287" y2="189" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="228" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="632" y1="189" x2="749" y2="189" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="690" y="182" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="386" y1="315" x2="533" y2="315" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="460" y="308" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <!-- Panah U_- dan V_- (8_A) -->
+  <line x1="275" y1="80"  x2="130" y2="172" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="188" y="118" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="330" y1="80"  x2="375" y2="149" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="364" y="118" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="590" y1="80"  x2="545" y2="149" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="552" y="118" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="645" y1="80"  x2="790" y2="172" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="726" y="118" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="130" y1="206" x2="275" y2="298" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="188" y="264" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="375" y1="228" x2="330" y2="298" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="364" y="266" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="545" y1="228" x2="590" y2="298" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="552" y="266" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="790" y1="206" x2="645" y2="298" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="726" y="264" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <!-- ================= OCTET KEDUA (8_S) ================= -->
+  <text x="460" y="408" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Octet Kedua (8_S) — dari 6 ⊗ 3 (p = 1, q = 1, d = 8)</text>
+
+  <!-- Baris atas -->
+  <rect x="218" y="432" width="184" height="30" rx="4" fill="#f1f5f9" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="310" y="452" text-anchor="middle" font-size="11" fill="#1e293b">1/√6 (2|001⟩ − |010⟩ − |100⟩)</text>
+
+  <rect x="518" y="432" width="184" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="610" y="452" text-anchor="middle" font-size="11" fill="#1e293b">1/√6 (|011⟩ + |101⟩ − 2|110⟩)</text>
+
+  <!-- Baris tengah -->
+  <rect x="14"  y="558" width="184" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="106" y="578" text-anchor="middle" font-size="11" fill="#1e293b">1/√6 (2|002⟩ − |020⟩ − |200⟩)</text>
+
+  <rect x="290" y="536" width="340" height="74" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="460" y="557" text-anchor="middle" font-size="11" fill="#1e293b">φ₁ = 1/√12 (2|012⟩ + 2|102⟩ − |021⟩</text>
+  <text x="460" y="574" text-anchor="middle" font-size="11" fill="#1e293b">− |201⟩ − |120⟩ − |210⟩)</text>
+  <text x="460" y="596" text-anchor="middle" font-size="11" fill="#1e293b">φ₂ = 1/2 (|021⟩ + |201⟩ − |120⟩ − |210⟩)</text>
+
+  <rect x="722" y="558" width="184" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="814" y="578" text-anchor="middle" font-size="11" fill="#1e293b">1/√6 (|112⟩ + |121⟩ − 2|211⟩)</text>
+
+  <!-- Baris bawah -->
+  <rect x="218" y="684" width="184" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="310" y="704" text-anchor="middle" font-size="11" fill="#1e293b">1/√6 (|022⟩ + |202⟩ − 2|220⟩)</text>
+
+  <rect x="518" y="684" width="184" height="30" rx="4" fill="#f1f5f9" stroke="#184e77" stroke-width="1.4"/>
+  <text x="610" y="704" text-anchor="middle" font-size="11" fill="#1e293b">1/√6 (|122⟩ + |212⟩ − 2|221⟩)</text>
+
+  <!-- Panah T_- (8_S) -->
+  <line x1="404" y1="447" x2="515" y2="447" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="460" y="440" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="200" y1="573" x2="287" y2="573" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="244" y="566" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="632" y1="573" x2="719" y2="573" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="676" y="566" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <line x1="404" y1="699" x2="515" y2="699" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#ato)"/>
+  <text x="460" y="692" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">T₋</text>
+
+  <!-- Panah U_- dan V_- (8_S) -->
+  <line x1="275" y1="464" x2="138" y2="556" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="192" y="502" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="330" y1="464" x2="375" y2="533" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="364" y="502" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="590" y1="464" x2="545" y2="533" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="552" y="502" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="645" y1="464" x2="782" y2="556" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="722" y="502" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="138" y1="590" x2="275" y2="682" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="192" y="648" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="375" y1="612" x2="330" y2="682" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="364" y="650" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+
+  <line x1="545" y1="612" x2="590" y2="682" stroke="#15803d" stroke-width="1.8" marker-end="url(#avo)"/>
+  <text x="552" y="650" font-size="11" font-weight="600" fill="#15803d">V₋</text>
+
+  <line x1="782" y1="590" x2="645" y2="682" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#auo)"/>
+  <text x="722" y="648" font-size="11" font-weight="600" fill="#b91c1c">U₋</text>
+</svg>

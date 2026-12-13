@@ -1,0 +1,128 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - 01-aljabar-lie/materi/01-root-weight-su3.qmd
+    - 01-aljabar-lie/materi/02-root-weight-su2-su4.qmd
+    - 02-eldin/materi/01-pembahasan-kovarian.qmd
+    - 02-eldin/materi/02-generator-spinor-dirac.md
+    - 02-eldin/materi/03-lorentz-group.md
+    - 02-eldin/slide/transformasi-medan-em.qmd
+    - 03-meklas/materi/01-osilasi-dan-transformasi-kanonik.qmd
+    - 03-meklas/latihan-soal/01-bank-soal-eas.qmd
+    - 03-meklas/slide/01-kanonik-k1-neq-k2.qmd
+    - 03-meklas/slide/02-kanonik-k1-eq-k2.qmd
+    - 04-qft/01-fondasi-dirac/01-persamaan-dirac-ansatz.qmd
+    - 04-qft/01-fondasi-dirac/02-persamaan-dirac-fourier.qmd
+    - 04-qft/02-jalur-operator-tangga/01-jalur1-okupasi-jordan-wigner.qmd
+    - 04-qft/02-jalur-operator-tangga/02-jalur2-kanonik-dirac-qft.qmd
+    - 04-qft/02-jalur-operator-tangga/03-distribusi-fermi-dirac.qmd
+    - 04-qft/slide/solusi-medan-dirac.qmd
+
+website:
+  title: "Catatan Fisika Teori"
+  description: "Buku web bergaya Tufte berisi catatan Fisika Teori & Matematika."
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    pinned: true
+    right:
+      - text: "Beranda"
+        href: index.qmd
+  sidebar:
+    style: "docked"
+    search: false
+    collapse-level: 1
+    contents:
+      - text: "Beranda & Sampul"
+        href: index.qmd
+      - section: "1. Aljabar Lie"
+        contents:
+          - section: "Materi"
+            contents:
+              - text: "Root, Weight, Cartan & Irrep SU(2)–SU(4)"
+                href: 01-aljabar-lie/materi/02-root-weight-su2-su4.qmd
+              - text: "Root and Weight dalam SU(3)"
+                href: 01-aljabar-lie/materi/01-root-weight-su3.qmd
+      - section: "2. Elektrodinamika (Eldin)"
+        contents:
+          - section: "Materi"
+            contents:
+              - text: "Pembahasan Lengkap (Slide 1–17)"
+                href: 02-eldin/materi/01-pembahasan-kovarian.qmd
+              - text: "Generator Aljabar Lorentz (Spinor Dirac)"
+                href: 02-eldin/materi/02-generator-spinor-dirac.md
+              - text: "The Lorentz Group"
+                href: 02-eldin/materi/03-lorentz-group.md
+          - section: "Slide Presentasi"
+            contents:
+              - text: "Transformasi Medan EM"
+                href: 02-eldin/slide/transformasi-medan-em.qmd
+      - section: "3. Mekanika Klasik (Meklas)"
+        contents:
+          - section: "Materi"
+            contents:
+              - text: "Osilasi Kecil & Transformasi Kanonik"
+                href: 03-meklas/materi/01-osilasi-dan-transformasi-kanonik.qmd
+          - section: "Latihan Soal"
+            contents:
+              - text: "Bank Soal Latihan EAS (14 Soal)"
+                href: 03-meklas/latihan-soal/01-bank-soal-eas.qmd
+          - section: "Slide Presentasi"
+            contents:
+              - text: "Transformasi Kanonik (k1 ≠ k2)"
+                href: 03-meklas/slide/01-kanonik-k1-neq-k2.qmd
+              - text: "Transformasi Kanonik (k1 = k2)"
+                href: 03-meklas/slide/02-kanonik-k1-eq-k2.qmd
+      - section: "4. Teori Medan Kuantum (QFT)"
+        contents:
+          - section: "Fondasi Persamaan Dirac"
+            contents:
+              - text: "Solusi Ansatz Gelombang Datar"
+                href: 04-qft/01-fondasi-dirac/01-persamaan-dirac-ansatz.qmd
+              - text: "Solusi Transformasi Fourier"
+                href: 04-qft/01-fondasi-dirac/02-persamaan-dirac-fourier.qmd
+          - section: "Dua Jalur Operator Tangga"
+            contents:
+              - text: "Jalur 1: Okupasi & Jordan-Wigner"
+                href: 04-qft/02-jalur-operator-tangga/01-jalur1-okupasi-jordan-wigner.qmd
+              - text: "Jalur 2: Kuantisasi Kanonik Dirac"
+                href: 04-qft/02-jalur-operator-tangga/02-jalur2-kanonik-dirac-qft.qmd
+              - text: "Aplikasi: Distribusi Fermi-Dirac"
+                href: 04-qft/02-jalur-operator-tangga/03-distribusi-fermi-dirac.qmd
+          - section: "Slide Presentasi"
+            contents:
+              - text: "Solusi Medan Dirac"
+                href: 04-qft/slide/solusi-medan-dirac.qmd
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/tufte-light.scss]
+      dark: [darkly, styles/tufte-dark.scss]
+    css: styles/tufte-common.css
+    grid:
+      sidebar-width: 260px
+      body-width: 960px
+      margin-width: 240px
+      gutter-width: 1.5rem
+    toc: true
+    toc-location: right
+    toc-depth: 3
+    toc-title: "Daftar Isi"
+    number-sections: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    reference-location: margin
+    citation-location: margin
+    include-after-body: styles/toc-scrollspy.html
+  pdf:
+    toc: true
+    number-sections: true
+    colorlinks: true
+    reference-location: margin
+    citation-location: margin

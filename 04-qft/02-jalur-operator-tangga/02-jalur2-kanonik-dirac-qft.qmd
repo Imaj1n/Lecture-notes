@@ -1,0 +1,390 @@
+---
+title: "Jalur 2: Penurunan Operator Tangga dari Kuantisasi Kanonik Medan Dirac (QFT)"
+subtitle: "Pendekatan Teori Medan Kuantum Relativistik"
+lang: id
+---
+
+## Titik Awal: Dari Osilator Harmonik ke Medan Relativistik
+
+Dalam Teori Medan Kuantum (QFT) untuk **medan skalar real (spin-0 / boson)**, prosedur standarnya mirip dengan Osilator Harmonik Kuantum (QHO): kita menulis Lagrangian Klein-Gordon $\mathcal{L}_{\text{KG}}$, menentukan momentum konjugat $\pi = \partial_0 \phi$, menerapkan **komutator kanonik** $[\phi(\mathbf{x}), \pi(\mathbf{y})] = i\delta^{(3)}(\mathbf{x}-\mathbf{y})$, lalu mengekspansi $\phi(x)$ ke mode Fourier. Koefisien Fourier tersebut otomatis menjadi operator tangga bosonik $[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})$.
+
+Untuk **fermion spin-$1/2$**, kita menjalankan prosedur kuantisasi kanonik yang paralel, tetapi menggunakan **Lagrangian Dirac** dan **postulat antikomutator kanonik**. Dari prosedur inilah operator tangga fermion ($\hat{b}_{\mathbf{p},s}, \hat{d}_{\mathbf{p},s}$) turun secara alami.
+
+---
+
+## Langkah 1: Lagrangian Dirac, Persamaan Gerak, dan Momentum Konjugat
+
+Medan Dirac bebas $\psi(x)$ (spinor 4-komponen) dideskripsikan oleh rapat Lagrangian:
+
+$$
+\mathcal{L} = \bar{\psi}(x) \left( i\gamma^\mu \partial_\mu - m \right) \psi(x), \qquad \bar{\psi}(x) = \psi^\dagger(x)\gamma^0
+$$
+
+Persamaan Euler-Lagrange untuk $\bar{\psi}$ menghasilkan **Persamaan Dirac**:
+
+$$
+(i\gamma^\mu \partial_\mu - m)\psi(x) = 0
+$$
+
+Selanjutnya, kita hitung momentum konjugat kanonik $\pi_\alpha(x)$ yang berpasangan dengan komponen medan $\psi_\alpha(x)$:
+
+$$
+\pi_\alpha(x) = \frac{\partial \mathcal{L}}{\partial (\partial_0 \psi_\alpha)} = i\left(\bar{\psi}(x)\gamma^0\right)_\alpha = i\psi_\alpha^\dagger(x)
+$$
+
+*(Karena $(\gamma^0)^2 = I$, maka $\bar{\psi}\gamma^0 = \psi^\dagger\gamma^0\gamma^0 = \psi^\dagger$.)*
+
+Hamiltonian klasik medan Dirac diperoleh melalui transformasi Legendre:
+
+$$
+H = \int d^3x \left( \pi \partial_0 \psi - \mathcal{L} \right) = \int d^3x \, \psi^\dagger(x) \left( -i\boldsymbol{\alpha}\cdot\nabla + \beta m \right) \psi(x)
+$$
+
+dengan $\alpha^i = \gamma^0 \gamma^i$ dan $\beta = \gamma^0$.
+
+---
+
+## Langkah 2: Ekspansi Mode Fourier (Gelombang Bidang)
+
+Setiap solusi umum persamaan Dirac dapat diekspansi ke dalam basis lengkap solusi gelombang bidang: spinor energi positif $u_s(p)e^{-ip\cdot x}$ dan spinor energi negatif $v_s(p)e^{ip\cdot x}$ (dengan $p^0 = E_{\mathbf{p}} = \sqrt{\mathbf{p}^2 + m^2} > 0$, dan indeks spin $s \in \{1, 2\}$):
+
+$$
+\psi(t, \mathbf{x}) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}} \sum_{s=1}^{2} \left( \hat{b}_{\mathbf{p},s} u_s(\mathbf{p}) e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} + \hat{d}_{\mathbf{p},s}^\dagger v_s(\mathbf{p}) e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+
+Spinor basis memenuhi relasi ortogonalitas standar pada momentum tiga $\mathbf{p}$ yang sama:
+
+$$
+u_s^\dagger(\mathbf{p}) u_r(\mathbf{p}) = 2E_{\mathbf{p}} \delta_{sr}, \qquad
+v_s^\dagger(\mathbf{p}) v_r(\mathbf{p}) = 2E_{\mathbf{p}} \delta_{sr}, \qquad
+u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p}) = 0
+$$
+
+Pada tahap ini, $\hat{b}_{\mathbf{p},s}$ dan $\hat{d}_{\mathbf{p},s}^\dagger$ barulah koefisien operator yang sifat aljabarnya akan kita **turunkan** dari kuantisasi medan $\psi(x)$.
+
+---
+
+## Langkah 3: Kuantisasi Kanonik & Penurunan Relasi Antikomutator
+
+Agar energi Hamiltonian positif definit dan kausalitas relativistik terjaga (Teorema Spin-Statistik), kita menerapkan **aturan kuantisasi kanonik antikomutator waktu-sama** (*equal-time canonical anticommutation relations*):
+
+$$
+\{\psi_\alpha(t, \mathbf{x}), \pi_\beta(t, \mathbf{y})\} = i\delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})
+\;\implies\;
+\{\psi_\alpha(t, \mathbf{x}), \psi_\beta^\dagger(t, \mathbf{y})\} = \delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})
+$$
+$$
+\{\psi_\alpha(t, \mathbf{x}), \psi_\beta(t, \mathbf{y})\} = 0, \qquad \{\psi_\alpha^\dagger(t, \mathbf{x}), \psi_\beta^\dagger(t, \mathbf{y})\} = 0
+$$
+
+### Inversi Fourier untuk Mengekstrak $\hat{b}_{\mathbf{p},s}$ dan $\hat{d}_{\mathbf{p},s}^\dagger$
+
+Pada ekspansi $\psi(t,\mathbf{x})$, operator $\hat{b}_{\mathbf{p},s}$ dan $\hat{d}_{\mathbf{p},s}^\dagger$ masih tercampur di dalam satu integral. Bagaimana cara memisahkan dan mengekstrak salah satunya saja tanpa menyisakan yang lain? Kuncinya adalah **kombinasi dua hal**: (1) fungsi delta dari integral ruang $\mathbf{x}$, dan (2) ortogonalitas silang spinor $u_s^\dagger(\mathbf{p})v_r(-\mathbf{p}) = 0$.
+
+#### A. Mengekstrak $\hat{b}_{\mathbf{p},s}$ (Melenyapkan Suku $\hat{d}^\dagger$)
+Tulis ulang ekspansi $\psi(t,\mathbf{x})$ menggunakan variabel dummy momentum $\mathbf{q}$ dan spin $r$ (agar tidak bentrok dengan $\mathbf{p}$ dan $s$ yang ingin kita ekstrak):
+$$
+\psi(t, \mathbf{x}) = \int \frac{d^3q}{(2\pi)^3 \sqrt{2E_{\mathbf{q}}}} \sum_{r=1}^{2} \left( \hat{b}_{\mathbf{q},r} u_r(\mathbf{q}) e^{-i(E_{\mathbf{q}}t - \mathbf{q}\cdot\mathbf{x})} + \hat{d}_{\mathbf{q},r}^\dagger v_r(\mathbf{q}) e^{+i(E_{\mathbf{q}}t - \mathbf{q}\cdot\mathbf{x})} \right)
+$$
+
+Kalikan kedua ruas dari sebelah kiri dengan faktor proyeksi $e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} u_s^\dagger(\mathbf{p})$, lalu integralkan atas seluruh ruang $d^3x$:
+
+1. **Gabungkan faktor eksponensial waktu dan ruang pada kedua suku:**
+   - Pada suku $\hat{b}_{\mathbf{q},r}$: $e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \cdot e^{-i(E_{\mathbf{q}}t - \mathbf{q}\cdot\mathbf{x})} = e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} \, e^{i(\mathbf{q}-\mathbf{p})\cdot\mathbf{x}}$
+   - Pada suku $\hat{d}_{\mathbf{q},r}^\dagger$: $e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \cdot e^{+i(E_{\mathbf{q}}t - \mathbf{q}\cdot\mathbf{x})} = e^{i(E_{\mathbf{p}}+E_{\mathbf{q}})t} \, e^{-i(\mathbf{q}+\mathbf{p})\cdot\mathbf{x}}$
+
+   Sehingga:
+   $$
+   \begin{aligned}
+   \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} u_s^\dagger(\mathbf{p}) \psi(t,\mathbf{x})
+   &= \int \frac{d^3q}{(2\pi)^3 \sqrt{2E_{\mathbf{q}}}} \sum_{r=1}^{2} \Bigg[
+   \hat{b}_{\mathbf{q},r} \, u_s^\dagger(\mathbf{p}) u_r(\mathbf{q}) \, e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} \underbrace{\int d^3x \, e^{i(\mathbf{q}-\mathbf{p})\cdot\mathbf{x}}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{p})} \\
+   &\qquad + \hat{d}_{\mathbf{q},r}^\dagger \, u_s^\dagger(\mathbf{p}) v_r(\mathbf{q}) \, e^{i(E_{\mathbf{p}}+E_{\mathbf{q}})t} \underbrace{\int d^3x \, e^{-i(\mathbf{q}+\mathbf{p})\cdot\mathbf{x}}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}+\mathbf{p})}
+   \Bigg]
+   \end{aligned}
+   $$
+
+2. **Evaluasi integral atas $d^3q$ menggunakan kedua fungsi delta:**
+   Faktor $(2\pi)^3$ di pembilang dan penyebut saling mencoret:
+   - Pada **suku pertama**, $\delta^{(3)}(\mathbf{q}-\mathbf{p})$ memaksa $\mathbf{q} = \mathbf{p}$ (sehingga $E_{\mathbf{q}} = E_{\mathbf{p}}$ dan $e^{i(E_{\mathbf{p}}-E_{\mathbf{p}})t} = 1$).
+   - Pada **suku kedua**, $\delta^{(3)}(\mathbf{q}+\mathbf{p})$ memaksa $\mathbf{q} = -\mathbf{p}$ (sehingga $E_{-\mathbf{p}} = E_{\mathbf{p}}$ dan $e^{2iE_{\mathbf{p}}t}$ tetap ada, **tetapi** vektor spinornya berubah menjadi $v_r(-\mathbf{p})$!).
+
+   Hasil setelah integrasi $d^3q$:
+   $$
+   \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} u_s^\dagger(\mathbf{p}) \psi(t,\mathbf{x})
+   = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \sum_{r=1}^{2} \Bigg[ \hat{b}_{\mathbf{p},r} \underbrace{u_s^\dagger(\mathbf{p}) u_r(\mathbf{p})}_{2E_{\mathbf{p}}\delta_{sr}} + \hat{d}_{-\mathbf{p},r}^\dagger \, e^{2iE_{\mathbf{p}}t} \underbrace{u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p})}_{= 0} \Bigg]
+   $$
+
+3. **Mengapa suku $\hat{d}_{-\mathbf{p},r}^\dagger$ lenyap total?**
+   Karena $u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p}) = 0$ untuk semua $s, r$ (tanda minus pada $-\mathbf{p}$ di $v_r(-\mathbf{p})$ membuat komponen atas dan bawah saling meniadakan). Sementara pada suku pertama, $2E_{\mathbf{p}}\delta_{sr}$ menyaring hanya $r = s$:
+   $$
+   \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} u_s^\dagger(\mathbf{p}) \psi(t,\mathbf{x})
+   = \frac{2E_{\mathbf{p}}}{\sqrt{2E_{\mathbf{p}}}} \hat{b}_{\mathbf{p},s} = \sqrt{2E_{\mathbf{p}}} \, \hat{b}_{\mathbf{p},s}
+   $$
+
+Dengan membagi kedua ruas dengan $\sqrt{2E_{\mathbf{p}}}$ dan mengambil konjugat Hermiteannya, kita peroleh:
+$$
+\hat{b}_{\mathbf{p},s} = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \, u_s^\dagger(\mathbf{p}) \psi(t, \mathbf{x})
+$$
+$$
+\hat{b}_{\mathbf{p},s}^\dagger = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \, \psi^\dagger(t, \mathbf{x}) u_s(\mathbf{p})
+$$
+
+#### B. Mengekstrak $\hat{d}_{\mathbf{p},s}^\dagger$ (Melenyapkan Suku $\hat{b}$)
+Sekarang kita lakukan trik kebalikannya: kalikan $\psi(t,\mathbf{x})$ dari sebelah kiri dengan $e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} v_s^\dagger(\mathbf{p})$ (tanda eksponennya minus agar cocok dengan suku $\hat{d}^\dagger$), lalu integralkan atas $d^3x$:
+
+$$
+\begin{aligned}
+\int d^3x \, e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} v_s^\dagger(\mathbf{p}) \psi(t,\mathbf{x})
+&= \int \frac{d^3q}{(2\pi)^3 \sqrt{2E_{\mathbf{q}}}} \sum_{r=1}^{2} \Bigg[
+\hat{b}_{\mathbf{q},r} \, v_s^\dagger(\mathbf{p}) u_r(\mathbf{q}) \, e^{-i(E_{\mathbf{p}}+E_{\mathbf{q}})t} \underbrace{\int d^3x \, e^{i(\mathbf{q}+\mathbf{p})\cdot\mathbf{x}}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}+\mathbf{p})} \\
+&\qquad + \hat{d}_{\mathbf{q},r}^\dagger \, v_s^\dagger(\mathbf{p}) v_r(\mathbf{q}) \, e^{-i(E_{\mathbf{p}}-E_{\mathbf{q}})t} \underbrace{\int d^3x \, e^{-i(\mathbf{q}-\mathbf{p})\cdot\mathbf{x}}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{p})}
+\Bigg]
+\end{aligned}
+$$
+
+Evaluasi integral $d^3q$:
+- Pada **suku $\hat{b}_{\mathbf{q},r}$**, $\delta^{(3)}(\mathbf{q}+\mathbf{p})$ memaksa $\mathbf{q} = -\mathbf{p}$, sehingga muncul $v_s^\dagger(\mathbf{p}) u_r(-\mathbf{p}) = 0$ $\implies$ **suku $\hat{b}$ lenyap total!**
+- Pada **suku $\hat{d}_{\mathbf{q},r}^\dagger$**, $\delta^{(3)}(\mathbf{q}-\mathbf{p})$ memaksa $\mathbf{q} = \mathbf{p}$, sehingga $e^{-i(E_{\mathbf{p}}-E_{\mathbf{p}})t} = 1$ dan $v_s^\dagger(\mathbf{p})v_r(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{sr}$:
+
+$$
+\int d^3x \, e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} v_s^\dagger(\mathbf{p}) \psi(t,\mathbf{x})
+= \frac{1}{\sqrt{2E_{\mathbf{p}}}} \sum_{r=1}^{2} \Bigg[ \hat{b}_{-\mathbf{p},r} \, e^{-2iE_{\mathbf{p}}t} \underbrace{v_s^\dagger(\mathbf{p}) u_r(-\mathbf{p})}_{= 0} + \hat{d}_{\mathbf{p},r}^\dagger \underbrace{v_s^\dagger(\mathbf{p}) v_r(\mathbf{p})}_{2E_{\mathbf{p}}\delta_{sr}} \Bigg]
+= \sqrt{2E_{\mathbf{p}}} \, \hat{d}_{\mathbf{p},s}^\dagger
+$$
+
+Dengan membagi kedua ruas dengan $\sqrt{2E_{\mathbf{p}}}$ dan mengambil konjugat Hermiteannya, kita peroleh:
+$$
+\hat{d}_{\mathbf{p},s}^\dagger = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \, v_s^\dagger(\mathbf{p}) \psi(t, \mathbf{x})
+$$
+$$
+\hat{d}_{\mathbf{p},s} = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \, \psi^\dagger(t, \mathbf{x}) v_s(\mathbf{p})
+$$
+
+### Penurunan Eksplisit $\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\}$
+
+Tuliskan komponen spinor secara eksplisit ($\alpha, \beta \in \{1, 2, 3, 4\}$):
+$$
+\hat{b}_{\mathbf{p},s} = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \sum_{\alpha=1}^4 u_{s,\alpha}^\dagger(\mathbf{p}) \psi_\alpha(t,\mathbf{x})
+$$
+$$
+\hat{b}_{\mathbf{q},r}^\dagger = \frac{1}{\sqrt{2E_{\mathbf{q}}}} \int d^3y \, e^{-i(E_{\mathbf{q}}t - \mathbf{q}\cdot\mathbf{y})} \sum_{\beta=1}^4 \psi_\beta^\dagger(t,\mathbf{y}) u_{r,\beta}(\mathbf{q})
+$$
+
+Karena faktor eksponensial dan komponen spinor $u_{s,\alpha}^\dagger(\mathbf{p}), u_{r,\beta}(\mathbf{q})$ hanyalah bilangan kompleks (bukan operator), mereka dapat ditarik keluar dari antikomutator $\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\} = \hat{b}_{\mathbf{p},s}\hat{b}_{\mathbf{q},r}^\dagger + \hat{b}_{\mathbf{q},r}^\dagger\hat{b}_{\mathbf{p},s}$:
+
+$$
+\begin{aligned}
+\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\}
+&= \frac{1}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \int d^3x \int d^3y \, e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} e^{-i(\mathbf{p}\cdot\mathbf{x} - \mathbf{q}\cdot\mathbf{y})} \sum_{\alpha,\beta=1}^4 u_{s,\alpha}^\dagger(\mathbf{p}) \underbrace{\{\psi_\alpha(t,\mathbf{x}), \psi_\beta^\dagger(t,\mathbf{y})\}}_{\delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})} u_{r,\beta}(\mathbf{q}) \\
+&= \frac{1}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \int d^3x \int d^3y \, e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} e^{-i(\mathbf{p}\cdot\mathbf{x} - \mathbf{q}\cdot\mathbf{y})} \, \delta^{(3)}(\mathbf{x}-\mathbf{y}) \sum_{\alpha=1}^4 u_{s,\alpha}^\dagger(\mathbf{p}) u_{r,\alpha}(\mathbf{q})
+\end{aligned}
+$$
+
+Lakukan langkah penyederhanaan integral secara berurutan:
+
+1. **Integralkan atas $d^3y$:** Fungsi delta $\delta^{(3)}(\mathbf{x}-\mathbf{y})$ mengganti $\mathbf{y} \to \mathbf{x}$:
+   $$
+   \{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\} = \frac{1}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \, e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} \left( u_s^\dagger(\mathbf{p}) u_r(\mathbf{q}) \right) \int d^3x \, e^{-i(\mathbf{p}-\mathbf{q})\cdot\mathbf{x}}
+   $$
+
+2. **Integralkan atas $d^3x$:** Menghasilkan $(2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q})$, yang mengunci $\mathbf{q} = \mathbf{p}$ serta $E_{\mathbf{q}} = E_{\mathbf{p}}$ (sehingga $e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} = e^0 = 1$ dan $\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}} = 2E_{\mathbf{p}}$):
+   $$
+   \{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\} = \frac{1}{2E_{\mathbf{p}}} (2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q}) \left( u_s^\dagger(\mathbf{p}) u_r(\mathbf{p}) \right)
+   $$
+
+3. **Terapkan ortogonalitas spinor** $u_s^\dagger(\mathbf{p}) u_r(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{sr}$:
+   $$
+   \{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\} = \frac{1}{2E_{\mathbf{p}}} (2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q}) (2E_{\mathbf{p}}\delta_{sr}) = (2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q}) \, \delta_{sr}
+   $$
+
+### Penurunan Eksplisit $\{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\}$ dan Antikomutator Lainnya
+
+1. **Antikomutator antipartikel $\{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\}$:**
+   Menggunakan rumus $\hat{d}_{\mathbf{p},s}$ dan $\hat{d}_{\mathbf{q},r}^\dagger$ dari Langkah 4.1 serta $\{\psi_\alpha^\dagger(t,\mathbf{x}), \psi_\beta(t,\mathbf{y})\} = \{\psi_\beta(t,\mathbf{y}), \psi_\alpha^\dagger(t,\mathbf{x})\} = \delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})$:
+   $$
+   \begin{aligned}
+   \{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\}
+   &= \frac{1}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \int d^3x \int d^3y \, e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} e^{-i(\mathbf{p}\cdot\mathbf{x} - \mathbf{q}\cdot\mathbf{y})} \sum_{\alpha,\beta=1}^4 v_{r,\beta}^\dagger(\mathbf{q}) \underbrace{\{\psi_\alpha^\dagger(t,\mathbf{x}), \psi_\beta(t,\mathbf{y})\}}_{\delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})} v_{s,\alpha}(\mathbf{p}) \\
+   &= \frac{1}{2E_{\mathbf{p}}} (2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q}) \left( v_r^\dagger(\mathbf{p}) v_s(\mathbf{p}) \right) \\
+   &= (2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q}) \, \delta_{sr}
+   \end{aligned}
+   $$
+
+2. **Antikomutator silang yang bernilai nol:**
+   - Untuk $\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}\}$, $\{\hat{d}_{\mathbf{p},s}^\dagger, \hat{d}_{\mathbf{q},r}^\dagger\}$, dan $\{\hat{b}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\}$: masing-masing mengandung faktor $\{\psi_\alpha(t,\mathbf{x}), \psi_\beta(t,\mathbf{y})\} = 0$ di dalam integralnya, sehingga langsung bernilai **nol**.
+   - Untuk $\{\hat{b}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}\}$: mengandung $\{\psi_\alpha(t,\mathbf{x}), \psi_\beta^\dagger(t,\mathbf{y})\} = \delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})$, namun eksponensial ruangnya berbentuk $e^{-i(\mathbf{p}+\mathbf{q})\cdot\mathbf{x}}$ sehingga integral atas $d^3x$ menghasilkan $\delta^{(3)}(\mathbf{p}+\mathbf{q})$. Akibatnya $\mathbf{q} = -\mathbf{p}$, dan faktor spinornya menjadi $u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p}) = 0$:
+     $$
+     \{\hat{b}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}\} = \frac{1}{2E_{\mathbf{p}}} e^{i(E_{\mathbf{p}}+E_{\mathbf{q}})t} (2\pi)^3 \delta^{(3)}(\mathbf{p}+\mathbf{q}) \underbrace{u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p})}_{= 0} = 0
+     $$
+
+Dengan demikian, seluruh aljabar antikomutator operator tangga fermion telah diturunkan secara lengkap dan eksak dari kuantisasi kanonik medan Dirac.
+
+---
+
+## Langkah 4: Bukti Bahwa $\hat{b}^\dagger, \hat{d}^\dagger$ Benar-Benar Operator Tangga
+
+### Penurunan Detail Hamiltonian $H$ dalam Operator Tangga
+
+Ingat bentuk Hamiltonian medan Dirac dari Langkah 1:
+$$
+H = \int d^3x \, \psi^\dagger(t,\mathbf{x}) \, h_D \, \psi(t,\mathbf{x}), \qquad h_D \equiv -i\boldsymbol{\alpha}\cdot\nabla + \beta m
+$$
+
+Karena setiap komponen gelombang bidang pada $\psi(t,\mathbf{x})$ memenuhi persamaan Dirac $i\partial_t \psi = h_D \psi$, kita dapat langsung menghitung aksi $h_D$ pada ekspansi Fourier $\psi(t,\mathbf{x})$ (atau dengan menurunkan langsung terhadap $t$ menggunakan $i\partial_t$):
+
+- Pada suku energi positif:
+  $$
+  h_D \left( u_s(\mathbf{p}) e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right) = i\partial_t \left( u_s(\mathbf{p}) e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right) = +E_{\mathbf{p}} \, u_s(\mathbf{p}) e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})}
+  $$
+- Pada suku energi negatif:
+  $$
+  h_D \left( v_s(\mathbf{p}) e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right) = i\partial_t \left( v_s(\mathbf{p}) e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right) = -E_{\mathbf{p}} \, v_s(\mathbf{p}) e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})}
+  $$
+
+Sehingga:
+$$
+h_D \psi(t,\mathbf{x}) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s} u_s(\mathbf{p}) e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} - \hat{d}_{\mathbf{p},s}^\dagger v_s(\mathbf{p}) e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+
+Sekarang kalikan dari sebelah kiri dengan ekspansi konjugat Hermitean $\psi^\dagger(t,\mathbf{x})$ (gunakan variabel integrasi $\mathbf{q}$ dan indeks spin $r$):
+$$
+\psi^\dagger(t,\mathbf{x}) = \int \frac{d^3q}{(2\pi)^3 \sqrt{2E_{\mathbf{q}}}} \sum_{r=1}^{2} \left( \hat{b}_{\mathbf{q},r}^\dagger u_r^\dagger(\mathbf{q}) e^{+i(E_{\mathbf{q}}t - \mathbf{q}\cdot\mathbf{x})} + \hat{d}_{\mathbf{q},r} v_r^\dagger(\mathbf{q}) e^{-i(E_{\mathbf{q}}t - \mathbf{q}\cdot\mathbf{x})} \right)
+$$
+
+Ketika $\psi^\dagger \, h_D \psi$ diintegralkan atas $d^3x$, muncul **4 suku perkalian**:
+
+$$
+\begin{aligned}
+H &= \int \frac{d^3p}{(2\pi)^3} \frac{d^3q}{(2\pi)^3} \sum_{r,s=1}^{2} \frac{E_{\mathbf{p}}}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \Bigg[ \\
+&\quad \hat{b}_{\mathbf{q},r}^\dagger \hat{b}_{\mathbf{p},s} \, u_r^\dagger(\mathbf{q}) u_s(\mathbf{p}) \, e^{i(E_{\mathbf{q}}-E_{\mathbf{p}})t} \int d^3x \, e^{i(\mathbf{p}-\mathbf{q})\cdot\mathbf{x}} \\
+&\quad - \hat{d}_{\mathbf{q},r} \hat{d}_{\mathbf{p},s}^\dagger \, v_r^\dagger(\mathbf{q}) v_s(\mathbf{p}) \, e^{-i(E_{\mathbf{q}}-E_{\mathbf{p}})t} \int d^3x \, e^{-i(\mathbf{p}-\mathbf{q})\cdot\mathbf{x}} \\
+&\quad - \hat{b}_{\mathbf{q},r}^\dagger \hat{d}_{\mathbf{p},s}^\dagger \, u_r^\dagger(\mathbf{q}) v_s(\mathbf{p}) \, e^{i(E_{\mathbf{q}}+E_{\mathbf{p}})t} \int d^3x \, e^{-i(\mathbf{p}+\mathbf{q})\cdot\mathbf{x}} \\
+&\quad + \hat{d}_{\mathbf{q},r} \hat{b}_{\mathbf{p},s} \, v_r^\dagger(\mathbf{q}) u_s(\mathbf{p}) \, e^{-i(E_{\mathbf{q}}+E_{\mathbf{p}})t} \int d^3x \, e^{i(\mathbf{p}+\mathbf{q})\cdot\mathbf{x}} \Bigg]
+\end{aligned}
+$$
+
+Evaluasi masing-masing integral ruang $d^3x$:
+
+1. **Dua suku terakhir (suku silang $\hat{b}^\dagger \hat{d}^\dagger$ dan $\hat{d}\hat{b}$):**
+   Integral ruangnya menghasilkan $(2\pi)^3 \delta^{(3)}(\mathbf{p}+\mathbf{q})$, yang memaksa $\mathbf{q} = -\mathbf{p}$. Akibatnya, faktor spinornya menjadi $u_r^\dagger(-\mathbf{p}) v_s(\mathbf{p}) = 0$ dan $v_r^\dagger(-\mathbf{p}) u_s(\mathbf{p}) = 0$, sehingga **kedua suku silang lenyap total**.
+
+2. **Dua suku pertama (suku diagonal $\hat{b}^\dagger \hat{b}$ dan $\hat{d}\hat{d}^\dagger$):**
+   Integral ruangnya menghasilkan $(2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q})$, yang memaksa $\mathbf{q} = \mathbf{p}$ (dan $E_{\mathbf{q}} = E_{\mathbf{p}}$, sehingga faktor waktu $e^{\pm i(E_{\mathbf{q}}-E_{\mathbf{p}})t} = 1$ dan $\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}} = 2E_{\mathbf{p}}$). Dengan menerapkan ortogonalitas $u_r^\dagger(\mathbf{p}) u_s(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{rs}$ dan $v_r^\dagger(\mathbf{p}) v_s(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{rs}$, faktor $2E_{\mathbf{p}}$ saling mencoret:
+   $$
+   H = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} - \hat{d}_{\mathbf{p},s} \hat{d}_{\mathbf{p},s}^\dagger \right)
+   $$
+
+3. **Membalik urutan $\hat{d}\hat{d}^\dagger$ menggunakan antikomutator:**
+   Dari Langkah 3, $\{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\} = (2\pi)^3 \delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}$, sehingga pada $\mathbf{q} = \mathbf{p}, r = s$:
+   $$
+   -\hat{d}_{\mathbf{p},s} \hat{d}_{\mathbf{p},s}^\dagger = +\hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} - (2\pi)^3 \delta^{(3)}(0)
+   $$
+   Substitusikan kembali ke $H$:
+   $$
+   H = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} + \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} \right) + E_0
+   $$
+   di mana $E_0 = -\sum_{s=1}^2 \int d^3p \, E_{\mathbf{p}} \delta^{(3)}(0)$ adalah konstanta energi titik-nol vakum (*zero-point energy*) yang konstan dan dapat diserap sebagai referensi nol energi.
+
+Dengan cara yang persis sama (tanpa faktor $\pm E_{\mathbf{p}}$ dari $h_D$), substitusi $\psi^\dagger$ dan $\psi$ ke dalam operator muatan $Q = \int d^3x \, \psi^\dagger(x)\psi(x)$ (setelah *normal ordering* untuk membuang konstanta tak hingga) menghasilkan:
+$$
+Q = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} - \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} \right)
+$$
+
+### Bukti Komutator Menaikkan/Menurunkan Energi & Muatan
+
+Sekarang gunakan identitas komutator $[AB, C] = A\{B, C\} - \{A, C\}B$ untuk menghitung komutator $H$ dan $Q$ dengan $\hat{b}_{\mathbf{p},s}^\dagger$ serta $\hat{d}_{\mathbf{p},s}^\dagger$:
+
+1. **Menaikkan Energi (Sifat Operator Tangga):**
+   Untuk $H$ dengan $\hat{b}_{\mathbf{p},s}^\dagger$:
+   $$
+   \begin{aligned}
+   [H, \hat{b}_{\mathbf{p},s}^\dagger]
+   &= \int \frac{d^3q}{(2\pi)^3} \sum_{r=1}^{2} E_{\mathbf{q}} \left( \hat{b}_{\mathbf{q},r}^\dagger \underbrace{\{\hat{b}_{\mathbf{q},r}, \hat{b}_{\mathbf{p},s}^\dagger\}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{p})\delta_{rs}} - \underbrace{\{\hat{b}_{\mathbf{q},r}^\dagger, \hat{b}_{\mathbf{p},s}^\dagger\}}_{0} \hat{b}_{\mathbf{q},r} \right) \\
+   &= +E_{\mathbf{p}} \hat{b}_{\mathbf{p},s}^\dagger
+   \end{aligned}
+   $$
+   Dengan cara yang sama:
+   $$
+   [H, \hat{b}_{\mathbf{p},s}] = -E_{\mathbf{p}} \hat{b}_{\mathbf{p},s}, \qquad
+   [H, \hat{d}_{\mathbf{p},s}^\dagger] = +E_{\mathbf{p}} \hat{d}_{\mathbf{p},s}^\dagger, \qquad [H, \hat{d}_{\mathbf{p},s}] = -E_{\mathbf{p}} \hat{d}_{\mathbf{p},s}
+   $$
+   Artinya, jika $|E\rangle$ adalah keadaan eigen energi $H|E\rangle = E|E\rangle$, maka $\hat{b}_{\mathbf{p},s}^\dagger |E\rangle$ dan $\hat{d}_{\mathbf{p},s}^\dagger |E\rangle$ adalah keadaan eigen baru dengan energi $E + E_{\mathbf{p}}$.
+
+2. **Membedakan Partikel dan Antipartikel (Muatan):**
+   $$
+   [Q, \hat{b}_{\mathbf{p},s}^\dagger] = +\hat{b}_{\mathbf{p},s}^\dagger, \qquad [Q, \hat{d}_{\mathbf{p},s}^\dagger] = -\hat{d}_{\mathbf{p},s}^\dagger
+   $$
+   Jadi $\hat{b}_{\mathbf{p},s}^\dagger$ menciptakan satu **partikel** bermuatan $+1$, sedangkan $\hat{d}_{\mathbf{p},s}^\dagger$ menciptakan satu **antipartikel** bermuatan $-1$ (keduanya berenergi positif $+E_{\mathbf{p}}$).
+
+---
+
+## Mengapa Alam Memaksa Antikomutator? (Rantai Sebab-Akibat Matematis)
+
+Dari seluruh penurunan di atas, muncul satu pertanyaan fundamental: **mengapa alam memaksa partikel spin-$1/2$ mematuhi aljabar antikomutator, bukan komutator seperti boson?** Jawabannya bukan sekadar pilihan ad-hoc, melainkan terkunci secara ketat oleh rantai sebab-akibat matematis berikut:
+
+### 1. Persamaan Gerak Orde Satu $\implies$ Hamiltonian Linear terhadap Spinor
+Bandingkan struktur Hamiltonian medan skalar (boson, spin-$0$) dan medan Dirac (fermion, spin-$1/2$):
+
+- **Medan Klein-Gordon (Boson):** Persamaan geraknya berorde dua terhadap waktu ($\partial_t^2 \phi - \nabla^2\phi + m^2\phi = 0$). Melalui transformasi Legendre, rapat energinya berbentuk **kuadratik**:
+  $$
+  H_{\text{KG}} = \frac{1}{2} \int d^3x \left[ (\partial_t \phi)^2 + |\nabla\phi|^2 + m^2 \phi^2 \right] \ge 0
+  $$
+  Karena setiap sukunya berbentuk kuadrat, energinya otomatis tak-negatif bahkan pada level klasik—baik untuk mode frekuensi positif maupun negatif.
+
+- **Medan Dirac (Fermion):** Persamaan geraknya berorde satu terhadap waktu ($i\partial_t \psi = h_D \psi$, dengan $h_D = -i\boldsymbol{\alpha}\cdot\nabla + \beta m$). Akibatnya, Hamiltoniannya tidak berbentuk kuadrat, melainkan **linear** dalam $h_D$:
+  $$
+  H_{\text{Dirac}} = \int d^3x \, \psi^\dagger(t,\mathbf{x}) \, h_D \, \psi(t,\mathbf{x})
+  $$
+
+### 2. Solusi Energi Negatif $\implies$ Tanda Minus pada Antipartikel ($-\hat{d}\hat{d}^\dagger$)
+Saat ekspansi gelombang datar $\psi(t,\mathbf{x})$ dimasukkan ke $H_{\text{Dirac}}$, operator $h_D$ bekerja pada dua cabang solusi dengan tanda nilai eigen yang berlawanan:
+$$
+h_D \left(u_s(\mathbf{p}) e^{-ip\cdot x}\right) = +E_{\mathbf{p}} \, u_s(\mathbf{p}) e^{-ip\cdot x}, \qquad
+h_D \left(v_s(\mathbf{p}) e^{+ip\cdot x}\right) = -E_{\mathbf{p}} \, v_s(\mathbf{p}) e^{+ip\cdot x}
+$$
+Seperti yang baru saja kita turunkan pada Langkah 4, nilai eigen $-E_{\mathbf{p}}$ dari spinor $v_s(\mathbf{p})$ terbawa langsung ke dalam integral Hamiltonian menjadi tanda minus di depan suku antipartikel (sebelum urutan operatornya dibalik):
+$$
+H_{\text{Dirac}} = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} \;\mathbf{-}\; \hat{d}_{\mathbf{p},s} \hat{d}_{\mathbf{p},s}^\dagger \right)
+$$
+
+### 3. Tanda Minus + Syarat Stabilitas Vakum $\implies$ Wajib Antikomutator
+Untuk menafsirkan $\hat{d}_{\mathbf{p},s}^\dagger$ sebagai operator penciptaan antipartikel yang bekerja pada keadaan vakum $|0\rangle$ (di mana $\hat{d}_{\mathbf{p},s}|0\rangle = 0$), kita harus menggeser $\hat{d}_{\mathbf{p},s}^\dagger$ ke sebelah kiri $\hat{d}_{\mathbf{p},s}$ menjadi operator bilangan $\hat{n}^{(d)}_{\mathbf{p},s} = \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s}$. Sekarang bandingkan dua pilihan aljabar:
+
+- **Jika memaksakan KOMUTATOR** $[\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}$:
+  $$
+  \hat{d}_{\mathbf{p},s}\hat{d}_{\mathbf{p},s}^\dagger = +\hat{d}_{\mathbf{p},s}^\dagger\hat{d}_{\mathbf{p},s} + (2\pi)^3\delta^{(3)}(0)
+  $$
+  Tanda minus di depan suku kedua **bertahan**:
+  $$
+  H_{\text{komutator}} = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} \;\mathbf{-}\; \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} \right) + \text{konstanta}
+  $$
+  Setiap kali kita menciptakan sebuah antipartikel dengan $\hat{d}_{\mathbf{p},s}^\dagger$, energi total sistem **turun sebesar $-E_{\mathbf{p}}$**. Karena boson tidak memiliki batas okupasi, kita dapat menumpuk tak hingga banyaknya antipartikel sehingga $H \to -\infty$. Vakum tidak stabil dan alam semesta akan runtuh seketika.
+
+- **Jika menggunakan ANTIKOMUTATOR** $\{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\} = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}$:
+  $$
+  \hat{d}_{\mathbf{p},s}\hat{d}_{\mathbf{p},s}^\dagger = -\hat{d}_{\mathbf{p},s}^\dagger\hat{d}_{\mathbf{p},s} + (2\pi)^3\delta^{(3)}(0)
+  $$
+  Tanda minus dari energi-negatif bertemu tanda minus dari antikomutator, sehingga **berubah menjadi positif**:
+  $$
+  H_{\text{antikomutator}} = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} \;\mathbf{+}\; \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} \right) + E_0
+  $$
+  Baik partikel ($\hat{b}^\dagger\hat{b}$) maupun antipartikel ($\hat{d}^\dagger\hat{d}$) sama-sama memberikan kontribusi energi **positif** $+E_{\mathbf{p}} > 0$. Vakum $|0\rangle$ terkunci sebagai keadaan dasar stabil dengan energi terendah.
+
+### 4. Konsekuensi Otomatis $\implies$ Prinsip Larangan Pauli
+Begitu alam "mengunci" aljabar antikomutator demi menyelamatkan stabilitas vakum ($H$ terbatas ke bawah), relasi untuk dua operator penciptaan yang sama ikut terkunci:
+$$
+\{\hat{b}_{\mathbf{p},s}^\dagger, \hat{b}_{\mathbf{p},s}^\dagger\} = 2(\hat{b}_{\mathbf{p},s}^\dagger)^2 = 0 \implies (\hat{b}_{\mathbf{p},s}^\dagger)^2 = 0
+$$
+Artinya, **Prinsip Larangan Pauli**—bahwa dua fermion identik tidak dapat menempati keadaan kuantum yang sama—muncul secara otomatis sebagai konsekuensi tak terelakkan dari persamaan Dirac orde satu dan stabilitas energi vakum.
+
+---
+
+## Ringkasan Jalur 2
+
+::: {.callout-tip}
+### Karakteristik Jalur 2
+- **Asal-usul operator tangga:** Diturunkan lewat inversi Fourier dari medan spinor $\psi(x)$ yang dikuantisasi dengan aturan antikomutator kanonik $\{\psi_\alpha(\mathbf{x}), \psi_\beta^\dagger(\mathbf{y})\} = \delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})$.
+- **Kelebihan:** Memberikan fondasi fisika paling dalam—operator tangga partikel ($\hat{b}^\dagger$) dan antipartikel ($\hat{d}^\dagger$) beserta statistik Fermi-Dirac muncul sebagai konsekuensi langsung dari simetri Lorentz, persamaan Dirac, energi positif, dan kausalitas.
+- **Hubungan dengan Jalur 1:** Untuk setiap mode $(\mathbf{p}, s)$ yang tetap, aljabar $\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{p},s}^\dagger\}$ identik secara isomorfik dengan aljabar $\hat{c}_k, \hat{c}_k^\dagger$ pada Jalur 1.
+:::

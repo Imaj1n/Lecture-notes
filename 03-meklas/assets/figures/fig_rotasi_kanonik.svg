@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="100%" style="max-width:560px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <!-- Original scaled axes -->
+  <line x1="120" y1="155" x2="430" y2="155" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="275" y1="275" x2="275" y2="30" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="436" y="160" font-family="sans-serif" font-size="14" font-weight="600" fill="#475569">√m₁ η₁</text>
+  <text x="282" y="34" font-family="sans-serif" font-size="14" font-weight="600" fill="#475569">√m₂ η₂</text>
+
+  <!-- Tilted potential ellipse V = const -->
+  <ellipse cx="275" cy="155" rx="125" ry="58" transform="rotate(-32 275 155)" fill="#eff6ff" fill-opacity="0.55" stroke="#93c5fd" stroke-width="2"/>
+  <text x="355" y="72" font-family="sans-serif" font-size="13" fill="#1d4ed8">Kontur V(η) = konstan</text>
+
+  <!-- Rotated normal axes Q1, Q2 (32 deg counter-clockwise) -->
+  <line x1="150" y1="233" x2="405" y2="74" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <line x1="348" y1="272" x2="202" y2="38" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <text x="410" y="74" font-family="sans-serif" font-size="16" font-weight="700" fill="#2563eb">Q₁</text>
+  <text x="184" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#2563eb">Q₂</text>
+
+  <!-- Rotation angle theta -->
+  <path d="M 335 155 A 60 60 0 0 0 326 123" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <text x="342" y="142" font-family="sans-serif" font-size="15" font-weight="700" fill="#dc2626">θ</text>
+</svg>

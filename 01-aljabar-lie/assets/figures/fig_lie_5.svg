@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 120" width="360" height="120" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr-t-su2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-u-su2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- State |0> -->
+  <rect x="65" y="42" width="52" height="36" rx="5" fill="#eef4f8" stroke="#184e77" stroke-width="1.6"/>
+  <text x="91" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">|0⟩</text>
+
+  <!-- State |1> -->
+  <rect x="243" y="42" width="52" height="36" rx="5" fill="#eef4f8" stroke="#184e77" stroke-width="1.6"/>
+  <text x="269" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">|1⟩</text>
+
+  <!-- J_- : |0> -> |1> (atas) -->
+  <path d="M 120 44 Q 180 16 240 44" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-t-su2)"/>
+  <text x="180" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">J₋</text>
+
+  <!-- J_+ : |1> -> |0> (bawah) -->
+  <path d="M 240 76 Q 180 104 120 76" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-u-su2)"/>
+  <text x="180" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">J₊</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="100%" style="max-width:560px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <!-- Axes -->
+  <line x1="50" y1="245" x2="520" y2="245" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="80" y1="265" x2="80" y2="25" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="526" y="250" font-family="sans-serif" font-size="15" font-weight="600" fill="#334155">x</text>
+  <text x="64" y="22" font-family="sans-serif" font-size="15" font-weight="600" fill="#334155">V(x)</text>
+
+  <!-- True potential V(x) (asymmetric curve with minimum at x=260, y=195) -->
+  <path d="M 115 45 C 145 160, 200 195, 260 195 C 325 195, 375 140, 480 95" fill="none" stroke="#0f172a" stroke-width="2.8"/>
+  <text x="418" y="88" font-family="sans-serif" font-size="14" font-weight="600" fill="#0f172a">V(x) asli</text>
+
+  <!-- Taylor parabolic approximation: y = 195 - 0.0045*(x-260)^2 -->
+  <path d="M 140 130 Q 260 260 380 130" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="6,5"/>
+  <text x="355" y="122" font-family="sans-serif" font-size="13" font-weight="600" fill="#2563eb">½ V''(x₀) η² (Taylor)</text>
+
+  <!-- Equilibrium x0 -->
+  <line x1="260" y1="195" x2="260" y2="245" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <circle cx="260" cy="195" r="5" fill="#dc2626"/>
+  <text x="252" y="264" font-family="sans-serif" font-size="15" font-weight="700" fill="#dc2626">x₀</text>
+  <text x="195" y="180" font-family="sans-serif" font-size="13" fill="#dc2626">V'(x₀) = 0, V''(x₀) &gt; 0</text>
+
+  <!-- Small displacement eta -->
+  <line x1="305" y1="184" x2="305" y2="245" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="262" y1="226" x2="303" y2="226" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="278" y="220" font-family="sans-serif" font-size="14" font-weight="700" fill="#dc2626">η</text>
+  <text x="300" y="264" font-family="sans-serif" font-size="14" fill="#334155">x = x₀ + η</text>
+</svg>

@@ -1,0 +1,30 @@
+/*-- scss:defaults --*/
+$body-bg: #161614;
+$body-color: #e6e4dd;
+$link-color: #e57373;
+$headings-color: #f2f0e8;
+$code-bg: #20201c;
+$code-color: #f0a8a8;
+$border-color: #2e2d27;
+$navbar-bg: #161614;
+$navbar-fg: #e6e4dd;
+$sidebar-bg: #1b1b18;
+$sidebar-fg: #dad7ce;
+
+/*-- scss:rules --*/
+:root {
+  --tufte-bg: #161614;
+  --tufte-surface: #1b1b18;
+  --tufte-surface-alt: #23221e;
+  --tufte-ink: #e6e4dd;
+  --tufte-muted: #a6a296;
+  --tufte-accent: #e05a5a;
+  --tufte-accent-soft: rgba(224, 90, 90, 0.12);
+  --tufte-border: #2e2d27;
+  --tufte-math-bg: #1f1e1a;
+  --tufte-takeaway-bg: #221f1c;
+}
+
+body.quarto-dark .figure-container svg {
+  filter: invert(0.88) hue-rotate(180deg);
+}

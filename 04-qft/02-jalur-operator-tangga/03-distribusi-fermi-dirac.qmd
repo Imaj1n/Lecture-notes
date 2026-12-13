@@ -1,0 +1,57 @@
+---
+title: "Pembatasan Okupasi dan Distribusi Fermi-Dirac"
+subtitle: "Konsekuensi Aljabar Antikomutator terhadap Mekanika Statistik"
+lang: id
+---
+
+## Pembatasan Bilangan Okupasi ($\hat{n}_i \in \{0, 1\}$)
+
+Dari representasi Jordan-Wigner maupun aljabar antikomutator abstrak $\{\hat{a}_i, \hat{a}_j^\dagger\} = \delta_{ij}$, operator bilangan partikel pada mode $i$ didefinisikan sebagai:
+
+$$
+\hat{n}_i = \hat{a}_i^\dagger \hat{a}_i
+$$
+
+Mari kita kuadratkan operator bilangan $\hat{n}_i$:
+
+$$
+\hat{n}_i^2 = (\hat{a}_i^\dagger \hat{a}_i)(\hat{a}_i^\dagger \hat{a}_i) = \hat{a}_i^\dagger (\hat{a}_i \hat{a}_i^\dagger) \hat{a}_i
+$$
+
+Gunakan relasi antikomutator $\{\hat{a}_i, \hat{a}_i^\dagger\} = 1 \implies \hat{a}_i \hat{a}_i^\dagger = 1 - \hat{a}_i^\dagger \hat{a}_i$, lalu substitusikan ke persamaan di atas:
+
+$$
+\hat{n}_i^2 = \hat{a}_i^\dagger (1 - \hat{a}_i^\dagger \hat{a}_i) \hat{a}_i = \hat{a}_i^\dagger \hat{a}_i - \underbrace{(\hat{a}_i^\dagger)^2}_{0}\underbrace{(\hat{a}_i)^2}_{0} = \hat{a}_i^\dagger \hat{a}_i = \hat{n}_i
+$$
+
+Karena $\hat{n}_i^2 - \hat{n}_i = 0$, maka nilai eigen $n_i$ harus memenuhi persamaan aljabar:
+
+$$
+n_i(n_i - 1) = 0 \implies n_i = 0 \text{ atau } n_i = 1
+$$
+
+*(Dalam representasi Pauli Jordan-Wigner, $\hat{n}_i = \frac{1}{2}(\hat{I} - \hat{\sigma}_z^{(i)})$, yang juga langsung memperlihatkan spektrum nilai eigen hanya $\{0, 1\}$.)*
+
+---
+
+## Penurunan Distribusi Statistik Fermi-Dirac
+
+Dari spektrum nilai eigen $n_i \in \{0, 1\}$ yang dikunci oleh antikomutator di atas, kita dapat menurunkan fungsi distribusi rata-rata okupasi Fermi-Dirac dalam **ansambel kanonik agung** (*grand canonical ensemble*).
+
+Untuk satu mode energi $\epsilon_i$ dengan potensial kimia $\mu$ dan $\beta = \frac{1}{k_B T}$, fungsi partisi agungnya ($\mathcal{Z}_i$) dijumlahkan atas semua nilai eigen $\hat{n}_i$ yang diizinkan oleh antikomutator:
+
+$$
+\mathcal{Z}_i = \operatorname{Tr}\left(e^{-\beta (\epsilon_i - \mu)\hat{n}_i}\right) = \sum_{n_i=0}^{1} e^{-\beta (\epsilon_i - \mu)n_i} = 1 + e^{-\beta (\epsilon_i - \mu)}
+$$
+
+Rata-rata jumlah partikel $\langle \hat{n}_i \rangle$ pada keadaan tersebut dihitung melalui:
+
+$$
+\langle \hat{n}_i \rangle = \frac{1}{\mathcal{Z}_i} \sum_{n_i=0}^{1} n_i e^{-\beta (\epsilon_i - \mu)n_i} = \frac{0 + 1 \cdot e^{-\beta (\epsilon_i - \mu)}}{1 + e^{-\beta (\epsilon_i - \mu)}}
+$$
+
+Dengan membagi pembilang dan penyebut dengan $e^{-\beta (\epsilon_i - \mu)}$, kita mendapatkan rumus **Distribusi Fermi-Dirac**:
+
+$$
+\langle \hat{n}_i \rangle = \frac{1}{e^{\beta (\epsilon_i - \mu)} + 1}
+$$

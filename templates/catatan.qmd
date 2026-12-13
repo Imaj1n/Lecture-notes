@@ -1,0 +1,32 @@
+---
+title: "Judul Catatan Baru"
+subtitle: "Subjudul singkat atau topik bahasan"
+# date: last-modified
+# format:
+#   html:
+#     default-image-extension: svg
+#   pdf:
+#     default-image-extension: pdf
+---
+
+## Pendahuluan
+
+Tuliskan ringkasan atau motivasi matematis di sini. Anda juga dapat menambahkan catatan pinggir bergaya Tufte:
+
+::: {.column-margin}
+Catatan pinggir (*margin note*) untuk definisi singkat, pengingat konvensi, atau referensi halaman buku.
+:::
+
+## Penurunan Matematis
+
+$$
+\hat{H}\psi = E\psi
+$$
+
+::: {.math-box}
+**Hasil Utama:** Tuliskan persamaan atau teorema penting di dalam kotak ini.
+:::
+
+::: {.takeaway-box}
+**Intisari:** Ringkas makna fisis atau kesimpulan dari penurunan di atas.
+:::

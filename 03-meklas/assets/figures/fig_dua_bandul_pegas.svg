@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" width="100%" style="max-width:520px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <!-- Ceiling -->
+  <line x1="60" y1="35" x2="460" y2="35" stroke="#334155" stroke-width="4"/>
+  <text x="255" y="25" font-family="sans-serif" font-size="14" font-weight="600" fill="#475569">d</text>
+  <line x1="150" y1="28" x2="330" y2="28" stroke="#64748b" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+
+  <!-- Vertical reference lines -->
+  <line x1="150" y1="35" x2="150" y2="260" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <line x1="330" y1="35" x2="330" y2="260" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,5"/>
+
+  <!-- Pendulum 1 (pivot 150,35 -> bob 205,215) -->
+  <line x1="150" y1="35" x2="205" y2="215" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M 150 95 A 60 60 0 0 0 168 92" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="158" y="114" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563eb">θ₁</text>
+  <text x="158" y="150" font-family="sans-serif" font-size="14" fill="#334155">l</text>
+  <circle cx="205" cy="215" r="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="199" y="220" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">m</text>
+
+  <!-- Pendulum 2 (pivot 330,35 -> bob 405,208) -->
+  <line x1="330" y1="35" x2="405" y2="208" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M 330 95 A 60 60 0 0 0 353 90" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="342" y="114" font-family="sans-serif" font-size="14" font-weight="700" fill="#2563eb">θ₂</text>
+  <text x="372" y="132" font-family="sans-serif" font-size="14" fill="#334155">l</text>
+  <circle cx="405" cy="208" r="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="399" y="213" font-family="sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">m</text>
+
+  <!-- Coupling spring between bobs -->
+  <polyline points="219,214 245,213 253,202 265,224 277,202 289,224 301,202 313,224 325,202 337,224 345,210 391,209" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="296" y="194" font-family="sans-serif" font-size="15" font-weight="700" fill="#dc2626">k</text>
+
+  <!-- Labels -->
+  <text x="170" y="255" font-family="sans-serif" font-size="13" fill="#475569">(x₁, y₁)</text>
+  <text x="385" y="255" font-family="sans-serif" font-size="13" fill="#475569">(x₂, y₂)</text>
+</svg>

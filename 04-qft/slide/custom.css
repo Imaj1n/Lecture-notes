@@ -1,0 +1,81 @@
+/* Custom styling for colorful, clean, low-margin RevealJS slides */
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.reveal h2 {
+  border-bottom: 3px solid #3b82f6;
+  padding-bottom: 0.25em;
+  margin-bottom: 0.6em;
+  font-size: 1.35em;
+}
+
+.reveal .title-slide h1 {
+  color: #0f172a;
+}
+
+.reveal .subtitle {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.box-blue, .box-purple, .box-red, .box-green, .box-amber {
+  border-radius: 8px;
+  padding: 0.65em 1em;
+  margin: 0.45em 0;
+  overflow-x: auto;
+}
+
+.box-blue {
+  background: #eff6ff;
+  border-left: 6px solid #2563eb;
+}
+
+.box-purple {
+  background: #f5f3ff;
+  border-left: 6px solid #7c3aed;
+}
+
+.box-red {
+  background: #fef2f2;
+  border-left: 6px solid #dc2626;
+}
+
+.box-green {
+  background: #ecfdf5;
+  border-left: 6px solid #059669;
+}
+
+.box-amber {
+  background: #fffbeb;
+  border-left: 6px solid #d97706;
+}
+
+.box-title {
+  font-weight: 700;
+  margin-bottom: 0.35em;
+  font-size: 0.95em;
+}
+
+.box-blue .box-title { color: #1d4ed8; }
+.box-purple .box-title { color: #6d28d9; }
+.box-red .box-title { color: #b91c1c; }
+.box-green .box-title { color: #047857; }
+.box-amber .box-title { color: #b45309; }
+
+.step-badge {
+  display: inline-block;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75em;
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+  margin-right: 0.4em;
+  vertical-align: middle;
+}

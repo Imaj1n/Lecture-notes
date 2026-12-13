@@ -1,0 +1,442 @@
+---
+title: "Pembahasan Lengkap & Mudah Dipahami: Materi Slide 1 – 17"
+subtitle: "Penjelasan To-the-Point beserta Proses Matematis Langkah-demi-Langkah"
+author: "Panduan Belajar Elektrodinamika & Spinor Dirac"
+lang: id
+toc-depth: 2
+number-sections: false
+---
+
+Panduan ini menjelaskan materi **Slide 1 sampai Slide 17** secara langsung ke inti persoalan (*to the point*). Tidak ada langkah aljabar yang dilompati, dan setiap rumus disertai alasan **mengapa rumus itu dibuat seperti itu**.
+
+---
+
+# Bagian I: Elektrodinamika Relativistik (Slide 1 – 10)
+
+## 1. Kenapa Transformasi Galilei Gagal di Elektrodinamika?
+
+**Inti Masalah:**
+Di fisika klasik, jika kamu diam di kerangka $K$ dan temanmu bergerak dengan kecepatan konstan $\mathbf{v}$ di kerangka $K'$, hubungan posisi dan waktu kalian menurut **Transformasi Galilei** adalah:
+$$x'_1 = x_1 - v_1 t, \quad x'_2 = x_2 - v_2 t, \quad x'_3 = x_3 - v_3 t, \quad t' = t$$
+Di mekanika Newton ($F = m\ddot{x}$), rumus ini aman karena turunan kedua posisi terhadap waktu tidak berubah ($\ddot{\mathbf{x}}' = \ddot{\mathbf{x}}$). **Tapi saat dipakai untuk persamaan gelombang cahaya, rumusnya rusak.**
+
+### Hitungan Langkah demi Langkah
+Di kerangka $K'$ (temanmu), persamaan gelombang elektromagnetik adalah:
+$$\left( \nabla'^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t'^2} \right) \psi = 0$$
+Kita ingin mengubah $\nabla'$ dan $\frac{\partial}{\partial t'}$ menjadi $\nabla$ dan $\frac{\partial}{\partial t}$ (milikmu di $K$) memakai **aturan rantai** (*chain rule*):
+
+1. **Ubah turunan posisi ($\frac{\partial}{\partial x_i}$):**
+   $$\frac{\partial}{\partial x_i} = \sum_{j=1}^3 \frac{\partial x'_j}{\partial x_i}\frac{\partial}{\partial x'_j} + \frac{\partial t'}{\partial x_i}\frac{\partial}{\partial t'}$$
+   Karena $x'_j = x_j - v_j t$, maka $\frac{\partial x'_j}{\partial x_i} = 1$ jika $i=j$ dan $0$ jika $i\neq j$ (ditulis $\delta_{ij}$). Lalu karena $t'=t$ tidak mengandung $x_i$, maka $\frac{\partial t'}{\partial x_i} = 0$. Hasilnya:
+   $$\frac{\partial}{\partial x_i} = \frac{\partial}{\partial x'_i} \implies \nabla = \nabla'$$
+
+2. **Ubah turunan waktu ($\frac{\partial}{\partial t}$):**
+   $$\frac{\partial}{\partial t} = \sum_{j=1}^3 \frac{\partial x'_j}{\partial t}\frac{\partial}{\partial x'_j} + \frac{\partial t'}{\partial t}\frac{\partial}{\partial t'}$$
+   Karena $\frac{\partial x'_j}{\partial t} = -v_j$ dan $\frac{\partial t'}{\partial t} = 1$, maka:
+   $$\frac{\partial}{\partial t} = -\left(v_1 \frac{\partial}{\partial x'_1} + v_2 \frac{\partial}{\partial x'_2} + v_3 \frac{\partial}{\partial x'_3}\right) + \frac{\partial}{\partial t'} = -\mathbf{v}\cdot\nabla' + \frac{\partial}{\partial t'}$$
+   Karena $\nabla' = \nabla$, pindahkan $-\mathbf{v}\cdot\nabla$ ke kiri:
+   $$\frac{\partial}{\partial t'} = \frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla$$
+
+3. **Hitung turunan kedua waktu ($\frac{\partial^2}{\partial t'^2}$):**
+   Kalikan operator $\left(\frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla\right)$ dengan dirinya sendiri:
+   $$\begin{aligned}
+   \frac{\partial^2}{\partial t'^2} &= \left(\frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla\right)\left(\frac{\partial}{\partial t} + \mathbf{v}\cdot\nabla\right) \\
+   &= \frac{\partial^2}{\partial t^2} + \frac{\partial}{\partial t}(\mathbf{v}\cdot\nabla) + (\mathbf{v}\cdot\nabla)\frac{\partial}{\partial t} + (\mathbf{v}\cdot\nabla)^2 \\
+   &= \frac{\partial^2}{\partial t^2} + 2(\mathbf{v}\cdot\nabla)\frac{\partial}{\partial t} + (\mathbf{v}\cdot\nabla)^2
+   \end{aligned}$$
+   *(Catatan: $\mathbf{v}$ konstan, sehingga $\frac{\partial}{\partial t}(\mathbf{v}\cdot\nabla) = (\mathbf{v}\cdot\nabla)\frac{\partial}{\partial t}$).*
+
+4. **Masukkan kembali ke persamaan gelombang:**
+   $$\left[ \nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \frac{2}{c^2}(\mathbf{v}\cdot\nabla)\frac{\partial}{\partial t} - \frac{1}{c^2}(\mathbf{v}\cdot\nabla)^2 \right] \psi = 0$$
+
+**Kesimpulan:** Muncul dua suku tambahan (suku konvektif). Artinya, kalau Transformasi Galilei benar, kecepatan cahaya akan berubah-ubah tergantung kecepatan pengamat $\mathbf{v}$. Karena eksperimen membuktikan kecepatan cahaya selalu $c$, maka **Transformasi Galilei salah dan harus diganti dengan Transformasi Lorentz**.
+
+---
+
+## 2. Dari Mana Asal Rumus Transformasi Lorentz?
+
+**Inti Masalah:**
+Karena kecepatan cahaya $c$ harus sama di kerangka $K$ dan $K'$, maka jarak tempuh cahaya sejak $t=t'=0$ harus memenuhi $x^2+y^2+z^2 = c^2t^2$ di $K$ dan $x'^2+y'^2+z'^2 = c^2t'^2$ di $K'$. Dengan kata lain, **interval ruang-waktu ($s^2$)** harus bernilai sama:
+$$c^2 t^2 - x^2 - y^2 - z^2 = c^2 t'^2 - x'^2 - y'^2 - z'^2$$
+
+Misalkan $K'$ bergerak ke kanan (sumbu-$x$) dengan kecepatan $v$. Arah $y$ dan $z$ tidak bergerak, jadi $y'=y$ dan $z'=z$. Kita tinggal mencari rumus $x'$ dan $t'$.
+
+### Hitungan Langkah demi Langkah
+1. **Tebak bentuk linear:** Karena ruang seragam, hubungan $x'$ dan $x$ harus linear (pangkat satu). Titik nol $K'$ ($x'=0$) bergerak dengan posisi $x=vt$ di kerangka $K$, maka pasti:
+   $$x' = \gamma(x - vt)$$
+   Di mana $\gamma$ adalah konstanta pengali yang belum kita ketahui. Sebaliknya, menurut $K'$, kerangka $K$ bergerak ke kiri dengan kecepatan $-v$, jadi bentuk baliknya pasti sama dengan tanda $v$ dibalik:
+   $$x = \gamma(x' + vt')$$
+
+2. **Cari rumus $t'$:** Masukkan $x' = \gamma(x - vt)$ ke persamaan kedua:
+   $$x = \gamma\big[\gamma(x - vt) + vt'\big] = \gamma^2 x - \gamma^2 vt + \gamma vt'$$
+   Pindahkan $\gamma^2 x - \gamma^2 vt$ ke kiri:
+   $$\gamma vt' = x - \gamma^2 x + \gamma^2 vt = \gamma^2 vt - x(\gamma^2 - 1)$$
+   Bagi kedua ruas dengan $\gamma v$:
+   $$t' = \gamma t - \frac{x}{v}\left(\gamma - \frac{1}{\gamma}\right) = \gamma \left[ t - \frac{x}{v}\left(1 - \frac{1}{\gamma^2}\right) \right]$$
+
+3. **Cari nilai $\gamma$:** Masukkan $x'$ dan $t'$ ke syarat invariansi $c^2 t'^2 - x'^2 = c^2 t^2 - x^2$. Agar cepat, kita lihat kasus $x = 0$:
+   - Saat $x = 0$: $x' = -\gamma vt$ dan $t' = \gamma t$.
+   - Masukkan ke $c^2 t'^2 - x'^2 = c^2 t^2 - x^2$:
+     $$c^2(\gamma t)^2 - (-\gamma vt)^2 = c^2 t^2 - 0$$
+     $$\gamma^2 (c^2 - v^2) t^2 = c^2 t^2$$
+     $$\gamma^2 \left(1 - \frac{v^2}{c^2}\right) = 1 \implies \gamma = \frac{1}{\sqrt{1 - \beta^2}}, \qquad \text{dengan } \beta \equiv \frac{v}{c}$$
+
+4. **Sederhanakan $t'$:** Dari $\gamma^2(1 - \beta^2) = 1$, kita punya $\frac{1}{\gamma^2} = 1 - \beta^2$, sehingga $1 - \frac{1}{\gamma^2} = \beta^2 = \frac{v^2}{c^2}$. Masukkan ke rumus $t'$:
+   $$\frac{1}{v}\left(1 - \frac{1}{\gamma^2}\right) = \frac{1}{v}\left(\frac{v^2}{c^2}\right) = \frac{v}{c^2} \implies t' = \gamma\left(t - \frac{v}{c^2}x\right)$$
+   *(Kamu bisa mengecek sendiri bahwa dengan $\gamma$ ini, koefisien $x^2$ dan $xt$ di $c^2t'^2 - x'^2$ otomatis sama persis dengan $c^2t^2 - x^2$!)*
+
+5. **Tulis dalam bentuk matriks ($4\times 4$):** Kalikan $t'$ dengan $c$ agar satuannya sama dengan $x$ (meter):
+   $$ct' = \gamma(ct - \beta x), \qquad x' = \gamma(x - \beta ct), \qquad y' = y, \qquad z' = z$$
+   Dalam bentuk matriks $x'^\alpha = \Lambda^\alpha{}_\beta x^\beta$:
+   $$\begin{pmatrix} ct' \\ x' \\ y' \\ z' \end{pmatrix} = \begin{pmatrix} \gamma & -\gamma\beta & 0 & 0 \\ -\gamma\beta & \gamma & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} ct \\ x \\ y \\ z \end{pmatrix}$$
+
+---
+
+## 3. Ruang-Waktu Minkowski, Indeks Atas-Bawah, & Operator d'Alembertian
+
+**Inti Masalah:**
+Di relativitas, kita ingin menulis rumus fisika dalam bentuk vektor 4-dimensi (4-vektor) supaya langsung terlihat sama di semua kerangka. Masalahnya, "panjang" di ruang-waktu punya tanda minus: $(ct)^2 - x^2 - y^2 - z^2$, bukan plus semua.
+
+**Cara Mengakali Tanda Minus:**
+Kita buat dua jenis penulisan vektor, yaitu **indeks atas** ($x^\alpha$) dan **indeks bawah** ($x_\alpha$), yang dihubungkan oleh matriks **Metrik Minkowski** $g_{\alpha\beta}$:
+$$x^\alpha = (ct, x, y, z), \qquad g_{\alpha\beta} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}$$
+Jika $x^\alpha$ dikalikan $g_{\alpha\beta}$, komponen ruangnya berubah jadi minus:
+$$x_\alpha = g_{\alpha\beta} x^\beta = (ct, -x, -y, -z) = (ct, -\mathbf{x})$$
+Jadi setiap kali kamu melihat indeks kembar atas-bawah dikalikan (seperti $x_\alpha x^\alpha$), itu artinya kita menjumlahkan dari 0 sampai 3:
+$$x_\alpha x^\alpha = x_0 x^0 + x_1 x^1 + x_2 x^2 + x_3 x^3 = (ct)(ct) + (-x)(x) + (-y)(y) + (-z)(z) = c^2t^2 - x^2 - y^2 - z^2$$
+Nilai $A_\alpha B^\alpha$ dijamin **selalu sama** di semua kerangka inersia karena matriks Lorentz memenuhi $\Lambda^\mu{}_\alpha g_{\mu\nu} \Lambda^\nu{}_\beta = g_{\alpha\beta}$.
+
+### Kenapa Operator Gelombang $\square$ Otomatis Aman?
+Lihat definisi operator turunan terhadap $x^\alpha = (ct, x, y, z)$:
+- **Indeks bawah ($\partial_\alpha$):** $\partial_\alpha \equiv \frac{\partial}{\partial x^\alpha} = \left(\frac{1}{c}\frac{\partial}{\partial t}, \, +\nabla\right)$ *(tanda $\nabla$ positif karena kita langsung menurunkan terhadap $x, y, z$)*.
+- **Indeks atas ($\partial^\alpha$):** Naikkan indeks pakai $g^{\alpha\beta}$, sehingga $\nabla$ dapat tanda minus:
+  $$\partial^\alpha = g^{\alpha\beta}\partial_\beta = \left(\frac{1}{c}\frac{\partial}{\partial t}, \, -\nabla\right)$$
+
+Kalikan $\partial_\alpha$ dengan $\partial^\alpha$:
+$$\square \equiv \partial_\alpha \partial^\alpha = \left(\frac{1}{c}\frac{\partial}{\partial t}\right)^2 + \nabla\cdot(-\nabla) = \frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2$$
+Karena $\square = \partial_\alpha \partial^\alpha$ adalah perkalian indeks atas-bawah, nilainya **sama di semua kerangka** ($\square' = \square$). Tidak ada lagi suku konvektif yang merusak persamaan gelombang!
+
+---
+
+## 4. Sumber ($J^\alpha$), Masalah Potensial ($A^\alpha$), & Kenapa Butuh Gauge Lorenz
+
+### 1. Sumber $J^\alpha$
+Rapat muatan $\rho$ dan rapat arus $\mathbf{J}$ memenuhi kekekalan muatan $\frac{\partial \rho}{\partial t} + \nabla\cdot\mathbf{J} = 0$. Jika digabung menjadi 4-vektor $J^\alpha = (c\rho, \mathbf{J})$, maka:
+$$\partial_\alpha J^\alpha = \frac{1}{c}\frac{\partial(c\rho)}{\partial t} + \nabla\cdot\mathbf{J} = \frac{\partial\rho}{\partial t} + \nabla\cdot\mathbf{J} = 0$$
+
+### 2. Munculnya Dua Masalah saat Memakai Potensial $(\Phi, \mathbf{A})$
+Daripada langsung menghitung $\mathbf{E}$ dan $\mathbf{B}$ (6 komponen), sering kali lebih mudah memakai potensial skalar $\Phi$ dan potensial vektor $\mathbf{A}$:
+$$\mathbf{B} = \nabla \times \mathbf{A}, \qquad \mathbf{E} = -\nabla\Phi - \frac{1}{c}\frac{\partial\mathbf{A}}{\partial t}$$
+Mari kita masukkan $\mathbf{E}$ dan $\mathbf{B}$ ini ke dua persamaan Maxwell yang ada sumbernya:
+
+- **Ke Hukum Gauss ($\nabla\cdot\mathbf{E} = 4\pi\rho$):**
+  $$\nabla\cdot\left(-\nabla\Phi - \frac{1}{c}\frac{\partial\mathbf{A}}{\partial t}\right) = 4\pi\rho \implies \nabla^2\Phi + \frac{1}{c}\frac{\partial}{\partial t}(\nabla\cdot\mathbf{A}) = -4\pi\rho$$
+
+- **Ke Hukum Ampère–Maxwell ($\nabla\times\mathbf{B} - \frac{1}{c}\frac{\partial\mathbf{E}}{\partial t} = \frac{4\pi}{c}\mathbf{J}$):**
+  Pakai identitas vektor $\nabla\times(\nabla\times\mathbf{A}) = \nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}$:
+  $$\left[\nabla(\nabla\cdot\mathbf{A}) - \nabla^2\mathbf{A}\right] - \frac{1}{c}\frac{\partial}{\partial t}\left(-\nabla\Phi - \frac{1}{c}\frac{\partial\mathbf{A}}{\partial t}\right) = \frac{4\pi}{c}\mathbf{J}$$
+  Rapikan dengan mengumpulkan suku $\nabla(\dots)$ dan mengalikan $-1$:
+  $$\left(\nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2}\right)\mathbf{A} - \nabla\left(\nabla\cdot\mathbf{A} + \frac{1}{c}\frac{\partial\Phi}{\partial t}\right) = -\frac{4\pi}{c}\mathbf{J}$$
+
+Lihat **dua masalah** yang muncul dari hasil di atas:
+1. **Persamaan $\Phi$ dan $\mathbf{A}$ masih tercampur (terkopel)!** Untuk mencari $\Phi$, kamu butuh $\mathbf{A}$; untuk mencari $\mathbf{A}$, kamu butuh $\Phi$.
+2. **Jawabannya tidak unik!** Jika kamu mengganti $\mathbf{A}' = \mathbf{A} + \nabla\chi$ dan $\Phi' = \Phi - \frac{1}{c}\frac{\partial\chi}{\partial t}$ (dengan $\chi$ fungsi sembarang), maka:
+   - $\mathbf{B}' = \nabla\times(\mathbf{A} + \nabla\chi) = \nabla\times\mathbf{A} + 0 = \mathbf{B}$ (karena $\nabla\times\nabla\chi \equiv 0$).
+   - $\mathbf{E}' = -\nabla\Phi + \frac{1}{c}\nabla\partial_t\chi - \frac{1}{c}\partial_t\mathbf{A} - \frac{1}{c}\partial_t\nabla\chi = \mathbf{E}$.
+   Artinya, **ada tak hingga banyak pasangan $(\Phi, \mathbf{A})$ berbeda yang menghasilkan medan $(\mathbf{E}, \mathbf{B})$ yang sama**.
+
+### 3. Solusi: Syarat Gauge Lorenz ($\partial_\alpha A^\alpha = 0$)
+Karena kita bebas memilih $\chi$ tanpa merusak medan $\mathbf{E}$ dan $\mathbf{B}$, kita **gunakan kebebasan itu** untuk membunuh suku pengganggu $\left(\nabla\cdot\mathbf{A} + \frac{1}{c}\frac{\partial\Phi}{\partial t}\right)$ dengan memaksanya sama dengan nol:
+$$\partial_\alpha A^\alpha = \frac{1}{c}\frac{\partial \Phi}{\partial t} + \nabla\cdot\mathbf{A} = 0$$
+Begitu suku itu nol:
+- Di persamaan pertama: $\nabla\cdot\mathbf{A} = -\frac{1}{c}\frac{\partial\Phi}{\partial t}$, sehingga menjadi $\left(\frac{1}{c^2}\partial_t^2 - \nabla^2\right)\Phi = 4\pi\rho$.
+- Di persamaan kedua: suku $\nabla(\dots)$ langsung hilang, sehingga menjadi $\left(\frac{1}{c^2}\partial_t^2 - \nabla^2\right)\mathbf{A} = \frac{4\pi}{c}\mathbf{J}$.
+- Keduanya bergabung menjadi satu rumus super rapi:
+  $$\square A^\alpha = \frac{4\pi}{c}J^\alpha$$
+Dan karena $\partial_\alpha A^\alpha = 0$ adalah perkalian indeks atas-bawah (skalar Lorentz), syarat ini berlaku di semua kerangka acuan. Kalau $A^\alpha$ awal belum nol divergensinya, kita selalu bisa memilih $\chi$ yang memenuhi $\square\chi = \partial_\alpha A^\alpha$ agar $A'^\alpha$ memenuhi syarat Lorenz.
+
+---
+
+## 5. Kenapa $\mathbf{E}$ dan $\mathbf{B}$ Tidak Bisa Dibuat 4-Vektor? (Penyatuan dalam $F^{\alpha\beta}$)
+
+Ini pertanyaan yang sangat penting. Mengapa kita tidak membuat $E^\alpha = (E_0, E_x, E_y, E_z)$ dan $B^\alpha = (B_0, B_x, B_y, B_z)$ saja? Ada **tiga alasan fatal** mengapa itu mustahil:
+
+### Alasan 1: Slot Komponennya Tidak Cocok
+Satu 4-vektor hanya punya **4 slot**. Jika kamu paksa masukkan $\mathbf{E} = (E_x, E_y, E_z)$ ke dalam 4-vektor $E^\alpha = (?, E_x, E_y, E_z)$, slot ke-0 (`?`) tidak ada di alam (tidak ada "rapat energi listrik" atau skalar yang berpasangan dengan $\mathbf{E}$ seperti $c\rho$ berpasangan dengan $\mathbf{J}$). Sama halnya dengan $\mathbf{B}$, tidak ada komponen ke-0-nya. Di sisi lain, $\mathbf{E}$ dan $\mathbf{B}$ bersama-sama punya $3 + 3 = \mathbf{6}$ **komponen**.
+
+### Alasan 2: Aturan Transformasi 4-Vektor Bertentangan dengan Fakta Alam!
+Bayangkan kamu memegang muatan listrik yang diam. Di kerangkamu ($K$), hanya ada medan listrik $\mathbf{E} = (E_x, E_y, E_z)$ dan **tidak ada medan magnet** ($\mathbf{B} = 0$). Sekarang temanmu ($K'$) berlari sejajar sumbu-$x$ dengan kecepatan $v$.
+
+- **Apa kata aturan 4-vektor (jika $E^\alpha$ dipaksa jadi 4-vektor)?**
+  Menurut matriks $\Lambda$ (Bagian 2), hanya komponen arah gerak ($0$ dan $1$) yang dikali $\gamma$, sedangkan komponen tegak lurus ($y$ dan $z$) **tidak berubah**:
+  $$E'_x = \gamma(E_x - \beta E_0), \qquad E'_y = E_y, \qquad E'_z = E_z$$
+- **Apa yang sebenarnya terjadi di alam (dari Hukum Coulomb & Biot–Savart / Maxwell)?**
+  1. Komponen yang **sejajar gerak** justru **tetap**: $E'_x = E_x$ (bukan $\gamma E_x$!).
+  2. Komponen yang **tegak lurus gerak** justru **menguat $\gamma$ kali**: $E'_y = \gamma E_y$ (bukan tetap $E_y$!).
+  3. Temanmu melihat muatan itu bergerak, artinya ada arus listrik, sehingga **tiba-tiba muncul medan magnet** $B'_z = -\gamma\beta E_y$, padahal di tempatmu $\mathbf{B} = 0$!
+
+Terbukti bahwa $\mathbf{E}$ dan $\mathbf{B}$ **bukan** 4-vektor! Saat kita bergerak, $\mathbf{E}$ bisa berubah menjadi $\mathbf{B}$ dan sebaliknya, dan faktor $\gamma$ muncul di komponen tegak lurus, bukan komponen sejajar.
+
+### Alasan 3: Objek Matematika Apa yang Cocok? Tensor Antisimetris $4\times 4$ ($F^{\alpha\beta}$)!
+Lihat matriks $4\times 4$ yang antisimetris ($F^{\alpha\beta} = -F^{\beta\alpha}$):
+- Diagonalnya nol ($0$), sehingga di atas diagonal hanya ada **6 slot bebas**: tepat untuk $E_x, E_y, E_z$ dan $B_x, B_y, B_z$!
+- Bagaimana cara mengisinya dari $A^\alpha = (\Phi, \mathbf{A})$? Kita definisikan:
+  $$F^{\alpha\beta} \equiv \partial^\alpha A^\beta - \partial^\beta A^\alpha$$
+  Mari kita hitung isinya satu per satu:
+  - Untuk baris $i$ ($1,2,3$) dan kolom $0$:
+    $$F^{i0} = \partial^i A^0 - \partial^0 A^i = (-\nabla_i)\Phi - \frac{1}{c}\partial_t A_i = -\frac{\partial\Phi}{\partial x_i} - \frac{1}{c}\frac{\partial A_i}{\partial t} = E_i$$
+    Karena antisimetris, $F^{0i} = -E_i$.
+  - Untuk baris $1$, kolom $2$:
+    $$F^{12} = \partial^1 A^2 - \partial^2 A^1 = -\frac{\partial A_y}{\partial x} + \frac{\partial A_x}{\partial y} = -(\nabla\times\mathbf{A})_z = -B_z$$
+    Secara umum $F^{ij} = -\epsilon_{ijk} B_k$.
+
+Hasilnya adalah dua matriks (biasa $F^{\alpha\beta}$ dan dual $\tilde{F}^{\alpha\beta}$ dengan menukar $\mathbf{E}\to\mathbf{B}, \mathbf{B}\to-\mathbf{E}$):
+$$F^{\alpha\beta} = \begin{pmatrix} 0 & -E_x & -E_y & -E_z \\ E_x & 0 & -B_z & B_y \\ E_y & B_z & 0 & -B_x \\ E_z & -B_y & B_x & 0 \end{pmatrix}, \qquad \tilde{F}^{\alpha\beta} = \begin{pmatrix} 0 & -B_x & -B_y & -B_z \\ B_x & 0 & E_z & -E_y \\ B_y & -E_z & 0 & E_x \\ B_z & E_y & -E_x & 0 \end{pmatrix}$$
+Nanti di Bagian 7 kamu akan melihat bahwa saat $F^{\alpha\beta}$ ditransformasikan sebagai tensor ($F' = \Lambda F \Lambda^T$), hasilnya **100% cocok dengan fakta alam**: $E'_x = E_x$ dan $E'_y = \gamma(E_y - \beta B_z)$!
+
+---
+
+## 6. Kenapa Ada $F$ dan $\tilde{F}$? (Identitas Bianchi, Maxwell Kovarian, & Gaya Lorentz)
+
+**Pertanyaan Kritis:** Semua informasi $\mathbf{E}$ dan $\mathbf{B}$ sudah ada di dalam $F^{\alpha\beta}$. Kenapa kita repot-repot membuat $\tilde{F}^{\alpha\beta}$ lagi?
+
+### 1. Pembuktian Bahwa $F$ Saja Sebenarnya Cukup (Identitas Bianchi)
+Dua persamaan Maxwell homogen ($\nabla\cdot\mathbf{B}=0$ dan $\nabla\times\mathbf{E} + \frac{1}{c}\partial_t\mathbf{B} = 0$) bisa ditulis **hanya pakai $F_{\alpha\beta}$** melalui penjumlahan siklik 3 indeks:
+$$\partial_\alpha F_{\beta\gamma} + \partial_\beta F_{\gamma\alpha} + \partial_\gamma F_{\alpha\beta} = 0$$
+Coba cek dengan memasukkan indeks konkret (ingat $F_{\alpha\beta}$ membalik tanda $\mathbf{E} \to -\mathbf{E}$ karena $g_{00}=+1, g_{ii}=-1$, sedangkan $\mathbf{B}$ tetap: $F_{23}=-B_x, F_{31}=-B_y, F_{12}=-B_z$, dan $F_{i0} = -E_i, F_{0i} = +E_i$):
+- **Ambil $(\alpha,\beta,\gamma) = (1,2,3)$:**
+  $$\partial_1 F_{23} + \partial_2 F_{31} + \partial_3 F_{12} = -\frac{\partial B_x}{\partial x} - \frac{\partial B_y}{\partial y} - \frac{\partial B_z}{\partial z} = -\nabla\cdot\mathbf{B} = 0$$
+- **Ambil $(\alpha,\beta,\gamma) = (0,1,2)$:**
+  $$\partial_0 F_{12} + \partial_1 F_{20} + \partial_2 F_{01} = \frac{1}{c}\frac{\partial(-B_z)}{\partial t} + \frac{\partial(-E_y)}{\partial x} + \frac{\partial(E_x)}{\partial y} = -\left[\frac{1}{c}\frac{\partial B_z}{\partial t} + (\nabla\times\mathbf{E})_z\right] = 0$$
+
+### 2. Lalu Kenapa Tetap Pakai $\tilde{F}^{\alpha\beta}$?
+Karena menulis 3 suku $\partial_\alpha F_{\beta\gamma} + \partial_\beta F_{\gamma\alpha} + \partial_\gamma F_{\alpha\beta} = 0$ itu panjang dan tidak mirip dengan persamaan inhomogen $\partial_\alpha F^{\alpha\beta} = \frac{4\pi}{c}J^\beta$. Dengan mengalikan identitas 3 suku itu memakai tensor Levi-Civita $\frac{1}{2}\epsilon^{\delta\alpha\beta\gamma}$, ketiga suku itu langsung menyusut menjadi **satu suku saja**:
+$$\partial_\alpha \tilde{F}^{\alpha\beta} = 0$$
+Jadi fungsi $\tilde{F}^{\alpha\beta}$ adalah: (1) membuat pasangan persamaan Maxwell terlihat sangat simetris ($\partial_\alpha F^{\alpha\beta} = \frac{4\pi}{c}J^\beta$ dan $\partial_\alpha \tilde{F}^{\alpha\beta} = 0$), (2) menampakkan simetri pertukaran $\mathbf{E} \leftrightarrow \mathbf{B}$, dan (3) mempermudah menulis invarian kedua $F_{\alpha\beta}\tilde{F}^{\alpha\beta}$.
+
+### 3. Gaya Lorentz Kovarian
+Persamaan gerak partikel bermuatan $q$ adalah:
+$$\frac{dp^\alpha}{d\tau} = \frac{q}{c} F^{\alpha\beta} U_\beta$$
+Dengan $U_\beta = \gamma(c, -\mathbf{v})$ dan $d\tau = dt/\gamma$:
+- Untuk $\alpha = 0$ (energi $p^0 = E/c$): $\gamma \frac{d(E/c)}{dt} = \frac{q}{c} F^{0i} U_i = \frac{q}{c}(-E_i)(-\gamma v_i) \implies \frac{dE}{dt} = q\,\mathbf{v}\cdot\mathbf{E}$.
+- Untuk $\alpha = i$ (momentum): $\gamma \frac{dp_i}{dt} = \frac{q}{c}\big(F^{i0}U_0 + F^{ij}U_j\big) = \frac{q}{c}\big(E_i(\gamma c) + (-\epsilon_{ijk}B_k)(-\gamma v_j)\big) \implies \frac{d\mathbf{p}}{dt} = q\left(\mathbf{E} + \frac{\mathbf{v}}{c}\times\mathbf{B}\right)$.
+
+---
+
+## 7. Menghitung Transformasi Medan $\mathbf{E}$ dan $\mathbf{B}$
+
+Karena $F^{\alpha\beta}$ punya dua indeks atas, maka saat pindah kerangka, ia dikalikan matriks $\Lambda$ **dua kali**: $F'^{\alpha\beta} = \Lambda^\alpha{}_\gamma \Lambda^\beta{}_\delta F^{\gamma\delta}$, atau dalam perkalian matriks: $F' = \Lambda F \Lambda^T$ (di mana $\Lambda^T = \Lambda$ untuk *boost* sumbu-$x_1$).
+
+Mari kita hitung dua komponen kunci untuk melihat bagaimana **aturan alam dari Bagian 5** muncul otomatis:
+1. **Hitung $E'_1 = F'^{10}$:**
+   Baris 1 dari $\Lambda$ adalah $(-\gamma\beta, \gamma, 0, 0)$ dan kolom 0 dari $\Lambda$ adalah $(\gamma, -\gamma\beta, 0, 0)^T$. Maka:
+   $$F'^{10} = \Lambda^1{}_\gamma \Lambda^0{}_\delta F^{\gamma\delta} = \Lambda^1{}_1 \Lambda^0{}_0 F^{10} + \Lambda^1{}_0 \Lambda^0{}_1 F^{01} = \gamma^2 E_1 + (-\gamma\beta)(-\gamma\beta)(-E_1) = \gamma^2(1 - \beta^2)E_1 = E_1$$
+   *(Karena $\gamma^2(1-\beta^2) = 1$, maka $E'_1 = E_1$!)*
+
+2. **Hitung $E'_2 = F'^{20}$:**
+   Baris 2 dari $\Lambda$ adalah $(0, 0, 1, 0)$, jadi $\gamma$ hanya boleh bernilai $2$:
+   $$F'^{20} = \Lambda^2{}_2 \left(\Lambda^0{}_0 F^{20} + \Lambda^0{}_1 F^{21}\right) = 1 \cdot \big(\gamma E_2 + (-\gamma\beta) B_3\big) = \gamma(E_2 - \beta B_3)$$
+
+Dengan cara yang persis sama untuk komponen lainnya, kita dapat rumus lengkap *boost* sumbu-$x_1$:
+$$E'_1 = E_1, \quad E'_2 = \gamma(E_2 - \beta B_3), \quad E'_3 = \gamma(E_3 + \beta B_2)$$
+$$B'_1 = B_1, \quad B'_2 = \gamma(B_2 + \beta E_3), \quad B'_3 = \gamma(B_3 - \beta E_2)$$
+Jika arah kecepatan $\boldsymbol{\beta} = \mathbf{v}/c$ sembarang, kita pisahkan komponen sejajar ($\parallel$) dan tegak lurus ($\perp$) terhadap $\boldsymbol{\beta}$, lalu gabungkan menjadi:
+$$\mathbf{E}' = \gamma(\mathbf{E} + \boldsymbol{\beta} \times \mathbf{B}) - \frac{\gamma^2}{\gamma+1}\boldsymbol{\beta}(\boldsymbol{\beta} \cdot \mathbf{E}), \qquad \mathbf{B}' = \gamma(\mathbf{B} - \boldsymbol{\beta} \times \mathbf{E}) - \frac{\gamma^2}{\gamma+1}\boldsymbol{\beta}(\boldsymbol{\beta} \cdot \mathbf{B})$$
+
+---
+
+## 8. Aplikasi 1: Medan Muatan Titik yang Bergerak Cepat
+
+Misalkan muatan $q$ **diam** di kerangka $K'$ ($\mathbf{B}'=0$, $\mathbf{E}' = \frac{q\mathbf{r}'}{r'^3}$). Kamu di $K$ melihatnya bergerak dengan kecepatan $v$ sepanjang sumbu-$x_1$, melewati titik pengamatanmu yang berjarak tegak lurus $b$ ($x_2 = b, x_3 = 0$).
+
+1. **Ubah posisi ke koordinat $K'$:** $x'_1 = \gamma(x_1 - vt) = -\gamma vt$ (saat pengamat di $x_1=0$), dan $x'_2 = b$. Jadi jaraknya di $K'$ adalah $r' = \sqrt{b^2 + \gamma^2 v^2 t^2}$.
+2. **Medan di $K'$:** $E'_1 = \frac{q x'_1}{r'^3} = -\frac{q\gamma vt}{(b^2 + \gamma^2 v^2 t^2)^{3/2}}$ dan $E'_2 = \frac{q b}{(b^2 + \gamma^2 v^2 t^2)^{3/2}}$.
+3. **Transformasi balik ke $K$** (ganti $\beta \to -\beta$ dan $\mathbf{B}'=0$):
+   $$E_1 = E'_1 = -\frac{q\gamma vt}{(b^2 + \gamma^2 v^2 t^2)^{3/2}}, \qquad E_2 = \gamma E'_2 = \frac{\gamma q b}{(b^2 + \gamma^2 v^2 t^2)^{3/2}}, \qquad B_3 = \gamma\beta E'_2 = \beta E_2$$
+
+Jika ditulis dalam jarak $r$ dan sudut $\psi$ antara $\mathbf{v}$ dan $\mathbf{r}$ pada $t=0$, kita dapat $\mathbf{E}(\mathbf{r},\psi) = \frac{q\mathbf{r}}{r^3 \gamma^2 (1 - \beta^2 \sin^2\psi)^{3/2}}$. Saat kecepatan mendekati cahaya ($\beta \to 1$), medan listrik di arah depan/belakang melemah ($1/\gamma^2$), sedangkan di arah samping ($\psi = \pi/2$) menguat $\gamma$ kali dan menyempit seperti cakram tipis (menyerupai pulsa gelombang cahaya).
+
+---
+
+## 9. Aplikasi 2: Presesi Thomas & Persamaan BMT
+
+1. **Presesi Thomas:** Di ruang 3D biasa, dua rotasi tidak komutatif. Di ruang-waktu 4D, dua *Lorentz boost* pada arah berbeda juga tidak komutatif: gabungan dua *boost* menghasilkan *boost* + rotasi ruang kecil (Rotasi Wigner). Akibatnya, partikel yang berbelok (mengalami percepatan $\mathbf{a}$ dengan kecepatan $\mathbf{v}$) tampak berputar dengan laju sudut:
+   $$\boldsymbol{\omega}_T = \frac{\gamma^2}{\gamma+1}\frac{\mathbf{a}\times\mathbf{v}}{c^2} \approx \frac{1}{2c^2}(\mathbf{a}\times\mathbf{v})$$
+   Efek ini memotong energi interaksi *spin-orbit* elektron di atom hidrogen tepat setengahnya (faktor $\frac{1}{2}$).
+
+2. **Persamaan BMT:** Mengatur bagaimana 4-vektor spin $S^\alpha$ (yang di kerangka diam partikel memenuhi $S^\alpha U_\alpha = 0$) berpresesi di dalam medan EM luar:
+   $$\frac{dS^\alpha}{d\tau} = \frac{e}{mc} \left[ \frac{g}{2} F^{\alpha\beta} S_\beta + \frac{1}{c^2} \left(\frac{g}{2} - 1\right) U^\alpha \left(S_\lambda F^{\lambda\mu} U_\mu\right) \right]$$
+   Jika $g = 2$, suku kedua hilang. Penyimpangan $(g/2 - 1)$ inilah yang diukur pada eksperimen presisi $g-2$.
+
+---
+
+## 10. Invarian Lorentz Medan Elektromagnetik
+
+Jika semua indeks $F^{\alpha\beta}$ dikontraksikan (atas ketemu bawah), hasilnya adalah skalar yang nilainya **mutlak sama** di semua kerangka inersia:
+1. $F_{\alpha\beta}F^{\alpha\beta} = 2F_{0i}F^{0i} + F_{ij}F^{ij} = 2(-E_i)(E_i) + 2(B_k)(B_k) = 2(\mathbf{B}^2 - \mathbf{E}^2)$.
+   *Artinya:* Jika $|\mathbf{E}| > |\mathbf{B}|$ di satu kerangka, di kerangka mana pun $|\mathbf{E}'| > |\mathbf{B}'|$. Untuk gelombang cahaya ($|\mathbf{E}| = |\mathbf{B}|$), nilainya selalu $0$.
+2. $F_{\alpha\beta}\tilde{F}^{\alpha\beta} = -4(\mathbf{E}\cdot\mathbf{B})$.
+   *Artinya:* Jika $\mathbf{E}$ dan $\mathbf{B}$ saling tegak lurus ($\mathbf{E}\cdot\mathbf{B}=0$) di satu kerangka, mereka selalu tegak lurus di semua kerangka.
+
+---
+
+# Bagian II: Spinor Dirac pada Ruangwaktu Melengkung (Slide 11 – 17)
+
+Bagian ini membahas **bagaimana persamaan Dirac (persamaan gelombang elektron relativistik) ditulis jika ruangwaktunya melengkung (ada gravitasi)**.
+
+**Peta Konsep Sederhana:**
+- Di **ruangwaktu datar**, kita punya matriks $\gamma^a$ ($a = 0,1,2,3$) yang konstan dan spinor $\Psi$ yang bertransformasi secara global: $\Psi' = \hat{S}(\Lambda)\Psi$.
+- Di **ruangwaktu melengkung**, arah sumbu koordinat berubah dari titik ke titik, jadi Transformasi Lorentz $\Lambda(x)$ bersifat **lokal** (bergantung posisi $x$). Kita memakai dua jenis indeks:
+  - **Indeks Latin ($a, b, c$):** Frame datar lokal (*tetrad*, menempel di tiap titik).
+  - **Indeks Yunani ($\mu, \nu$):** Koordinat ruangwaktu melengkung umum.
+  Keduanya dihubungkan oleh **tetrad** $\mathrm{e}_a{}^\mu(x)$.
+
+---
+
+## 11. Generator Grup Lorentz $\Sigma_{ab}$ & Aljabar Lie $\mathfrak{so}(1,3)$
+
+### 1. Bentuk Infinitesimal $\hat{S}(\Lambda)$
+Matriks gamma Dirac memenuhi aljabar Clifford $\{\gamma^a, \gamma^b\} = \gamma^a\gamma^b + \gamma^b\gamma^a = 2\eta^{ab}\mathbb{I}$, dengan $\eta^{ab} = \operatorname{diag}(1,-1,-1,-1)$.
+
+Untuk transformasi Lorentz yang sangat kecil (infinitesimal) dengan parameter $\delta\varepsilon^{ab} = -\delta\varepsilon^{ba}$, matriks transformasi spinor $\hat{S}(\Lambda) = \exp(i\delta\varepsilon^{ab}\Sigma_{ab})$ dapat diekspansi Taylor (buang orde kuadrat $\delta\varepsilon^2$ ke atas):
+$$\hat{S}(\Lambda) \cong \mathbb{I} + i\,\delta\varepsilon_{ab}\Sigma^{ab}, \qquad \hat{S}^{-1}(\Lambda) \cong \mathbb{I} - i\,\delta\varepsilon_{ab}\Sigma^{ab}$$
+Matriks $4\times 4$ $\Sigma^{ab} = -\Sigma^{ba}$ inilah yang disebut **generator grup Lorentz** (ada 6 generator bebas).
+
+### 2. Menurunkan Aturan Transformasi $\Sigma_{ab}$ (Persamaan 5.260)
+Setiap representasi grup harus mematuhi perkalian berurutan:
+$$\hat{S}(\Lambda)\hat{S}(\Lambda')\hat{S}(\Lambda^{-1}) = \hat{S}(\Lambda\Lambda'\Lambda^{-1})$$
+Ambil $\Lambda'$ infinitesimal: $\Lambda'^c{}_d = \delta^c{}_d + \delta\varepsilon^c{}_d$, sehingga $\hat{S}(\Lambda') = \mathbb{I} + i\,\delta\varepsilon_{ab}\Sigma^{ab}$.
+- **Ruas kiri:**
+  $$\hat{S}(\Lambda)\big(\mathbb{I} + i\,\delta\varepsilon_{ab}\Sigma^{ab}\big)\hat{S}(\Lambda^{-1}) = \mathbb{I} + i\,\delta\varepsilon_{ab}\hat{S}(\Lambda)\Sigma^{ab}\hat{S}(\Lambda^{-1})$$
+- **Ruas kanan:**
+  Hitung matriks $\Lambda\Lambda'\Lambda^{-1}$ pakai sifat $(\Lambda^{-1})^b{}_d = \Lambda_d{}^b$:
+  $$(\Lambda\Lambda'\Lambda^{-1})^c{}_d = \Lambda^c{}_a(\delta^a{}_b + \delta\varepsilon^a{}_b)\Lambda_d{}^b = \delta^c{}_d + \Lambda^c{}_a \delta\varepsilon^a{}_b \Lambda_d{}^b$$
+  Artinya, parameter infinitesimal baru di ruas kanan adalah $\delta\varepsilon'^{cd} = \Lambda^c{}_a \Lambda_b{}^d \delta\varepsilon^{ab}$, sehingga:
+  $$\hat{S}(\Lambda\Lambda'\Lambda^{-1}) = \mathbb{I} + i\left(\Lambda^c{}_a \Lambda_b{}^d \delta\varepsilon^{ab}\right)\Sigma_{cd}$$
+
+Samakan koefisien $\delta\varepsilon^{ab}$ di kiri dan kanan. Karena $\delta\varepsilon^{ab}$ antisimetris ($\delta\varepsilon^{ab} = -\delta\varepsilon^{ba}$), kita harus mengantisimetrisasi ruas kanan terhadap $a$ dan $b$ (ambil setengah selisih $ab - ba$):
+$$\hat{S}(\Lambda)\Sigma_{ab}\hat{S}(\Lambda^{-1}) = \frac{1}{2}\left[\Lambda^c{}_a \Lambda_b{}^d - \Lambda^c{}_b \Lambda_a{}^d\right]\Sigma_{cd}$$
+
+### 3. Menurunkan Aljabar Lie $\mathfrak{so}(1,3)$ (Persamaan 5.261)
+Sekarang ambil $\Lambda$ juga infinitesimal: $\Lambda^c{}_a = \delta^c{}_a + \delta\varepsilon^c{}_a$ dan $\hat{S}(\Lambda) = \mathbb{I} + i\delta\varepsilon_{ef}\Sigma^{ef}$.
+
+- **Hitung ruas kiri** (kalikan lalu buang suku $\delta\varepsilon^2$):
+  $$\begin{aligned}
+  \big(\mathbb{I} + i\delta\varepsilon_{ef}\Sigma^{ef}\big)\Sigma_{ab}\big(\mathbb{I} - i\delta\varepsilon_{gh}\Sigma^{gh}\big) &\approx \Sigma_{ab} + i\delta\varepsilon_{ef}\Sigma^{ef}\Sigma_{ab} - i\delta\varepsilon_{ef}\Sigma_{ab}\Sigma^{ef} \\
+  &= \Sigma_{ab} + i\delta\varepsilon_{ef}\left[\Sigma^{ef}, \Sigma_{ab}\right]
+  \end{aligned}$$
+- **Hitung ruas kanan** (masukkan $\Lambda^c{}_a = \delta^c{}_a + \delta\varepsilon^c{}_a$ dan $\Lambda_b{}^d = \delta_b{}^d + \delta\varepsilon_b{}^d$, buang $\delta\varepsilon^2$):
+  $$\begin{aligned}
+  \frac{1}{2}\left[(\delta^c{}_a + \delta\varepsilon^c{}_a)(\delta_b{}^d + \delta\varepsilon_b{}^d) - (a \leftrightarrow b)\right]\Sigma_{cd} &\approx \frac{1}{2}\big(\delta^c{}_a\delta_b{}^d - \delta^c{}_b\delta_a{}^d\big)\Sigma_{cd} + \frac{1}{2}\big(\delta^c{}_a\delta\varepsilon_b{}^d + \delta\varepsilon^c{}_a\delta_b{}^d - \delta^c{}_b\delta\varepsilon_a{}^d - \delta\varepsilon^c{}_b\delta_a{}^d\big)\Sigma_{cd} \\
+  &= \Sigma_{ab} + \frac{1}{2}\big(\eta_{ac}\Sigma_{bd} - \eta_{ad}\Sigma_{bc} - \eta_{bc}\Sigma_{ad} + \eta_{bd}\Sigma_{ac}\big)\delta\varepsilon^{cd}
+  \end{aligned}$$
+  *(Di sini indeks $\delta\varepsilon$ disamakan menjadi $\delta\varepsilon^{cd}$ memakai $\eta$ dan sifat antisimetri $\delta\varepsilon^{cd} = -\delta\varepsilon^{dc}$).*
+
+Coret $\Sigma_{ab}$ di kedua sisi, ganti nama indeks di kiri menjadi $cd$, lalu hilangkan $\delta\varepsilon_{cd}$ dan bagi dengan $i$ (ingat $\frac{1}{i} = -i$, atau kalikan $-i$ dan atur urutan komutator $[\Sigma_{ab}, \Sigma_{cd}] = -[\Sigma_{cd}, \Sigma_{ab}]$):
+$$[\Sigma_{ab}, \Sigma_{cd}] = \frac{i}{2}\left(\eta_{ac}\Sigma_{bd} - \eta_{ad}\Sigma_{bc} - \eta_{bc}\Sigma_{ad} + \eta_{bd}\Sigma_{ac}\right)$$
+
+---
+
+## 12. Turunan Kovarian Spinor & *Spin Connection*
+
+**Masalahnya:** Jika $\Lambda(x)$ bergantung posisi $x$, maka saat kita menurunkan $\Psi'(x) = \hat{S}(\Lambda(x))\Psi(x)$ dengan turunan biasa $\partial_\mu$:
+$$\partial_\mu \Psi' = \hat{S}(\partial_\mu \Psi) + (\partial_\mu \hat{S})\Psi$$
+Suku ekstra $(\partial_\mu \hat{S})\Psi$ membuat $\partial_\mu \Psi$ **tidak kovarian**.
+
+**Solusinya:** Tambahkan medan pengimbang $D_\mu(x)$ sehingga kita punya **turunan kovarian spinor**:
+$$\nabla_\mu \Psi = \partial_\mu \Psi + D_\mu \Psi$$
+Supaya $\nabla'_\mu \Psi' = \hat{S}\nabla_\mu\Psi$, suku ekstra dari $D'_\mu$ harus membatalkan $(\partial_\mu \hat{S})\Psi$, yang menuntut:
+$$D'_\mu = \hat{S} D_\mu \hat{S}^{-1} - (\partial_\mu \hat{S})\hat{S}^{-1}$$
+Masukkan ekspansi infinitesimal $\hat{S} = \mathbb{I} + i\delta\varepsilon^{ab}\Sigma_{ab}$:
+- $\hat{S} D_\mu \hat{S}^{-1} \approx D_\mu + i\delta\varepsilon^{ab}[\Sigma_{ab}, D_\mu]$
+- $(\partial_\mu \hat{S})\hat{S}^{-1} \approx i(\partial_\mu\delta\varepsilon^{ab})\Sigma_{ab}$
+
+Maka $D'_\mu = D_\mu + i\delta\varepsilon^{ab}[\Sigma_{ab}, D_\mu] - i(\partial_\mu\delta\varepsilon^{ab})\Sigma_{ab}$. Jika dibandingkan dengan transformasi koneksi *affine* standar $\omega_\mu{}'^{ab} = \omega_\mu{}^{ab} + \omega_\mu{}^b{}_c\delta\varepsilon^{ca} - \omega_\mu{}^a{}_c\delta\varepsilon^{cb} - \partial_\mu\delta\varepsilon^{ab}$, terlihat bahwa $D_\mu{}^{ab} = i\omega_\mu{}^{ab}$. Sehingga:
+$$\nabla_\mu \Psi = \partial_\mu \Psi + i\,\omega_\mu{}^{ab}\Sigma_{ab}\Psi$$
+
+*(Cek pada vektor biasa $\Psi^a$: dengan mengganti generator spinor menjadi generator vektor $(\Sigma_{cd})^a{}_b = -\frac{i}{2}(\delta^a{}_c\eta_{bd} - \delta^a{}_d\eta_{bc})$, perkalian $i\omega_\mu{}^{cd}(\Sigma_{cd})^a{}_b\Psi^b$ tepat menghasilkan $+\omega_\mu{}^a{}_b\Psi^b$, memulihkan turunan kovarian vektor biasa!)*
+
+---
+
+## 13. Persamaan Dirac pada Ruangwaktu Melengkung
+
+Di ruangwaktu datar, persamaan Dirac ditulis dengan basis ortonormal $\boldsymbol{e}_a = \mathrm{e}_a{}^\mu\partial_\mu$:
+$$\left[i\hbar\gamma^a \boldsymbol{e}_a - m_0 c\right]\Psi(x) = 0$$
+Di ruangwaktu melengkung, kita cukup mengganti turunan parsial $\partial_\mu$ dengan turunan kovarian spinor $\nabla_\mu$:
+$$\left[i\hbar\gamma^a \mathrm{e}_a{}^\mu \nabla_\mu - m_0 c\right]\Psi(x) = 0$$
+Jika matriks $\gamma^a$ digabungkan dengan tetrad menjadi matriks gamma melengkung $\gamma^\mu(x) \equiv \mathrm{e}_a{}^\mu\gamma^a$, maka antikomutatornya mengikuti metrik ruangwaktu $g^{\mu\nu}(x)$:
+$$\{\gamma^\mu, \gamma^\nu\} = \mathrm{e}_a{}^\mu \mathrm{e}_b{}^\nu \{\gamma^a, \gamma^b\} = 2\mathrm{e}_a{}^\mu \mathrm{e}_b{}^\nu \eta^{ab} = 2g^{\mu\nu}(x)$$
+dan persamaan Dirac menjadi $[i\hbar\gamma^\mu \nabla_\mu - m_0 c]\Psi(x) = 0$.
+
+---
+
+## 14. Menemukan Rumus Eksplisit $\Sigma^{cd} = -\frac{i}{8}[\gamma^c, \gamma^d]$
+
+Kita tahu bahwa $\Sigma^{cd}$ harus memenuhi syarat agar persamaan Dirac kovarian:
+$$\hat{S}(\Lambda)\gamma^b\hat{S}^{-1}(\Lambda) = \Lambda_a{}^b\gamma^a$$
+Masukkan $\hat{S} = \mathbb{I} + i\delta\varepsilon_{cd}\Sigma^{cd}$ dan $\Lambda_a{}^b = \delta_a{}^b + \delta\varepsilon_a{}^b$ (dengan $\delta\varepsilon_a{}^b = -\delta\varepsilon^b{}_a$):
+$$\gamma^b + i\delta\varepsilon_{cd}[\Sigma^{cd}, \gamma^b] = \gamma^b + \delta\varepsilon_a{}^b\gamma^a \implies \delta\varepsilon^a{}_b\gamma^b + i\delta\varepsilon_{cd}[\Sigma^{cd}, \gamma^a] = 0$$
+
+### Pembuktian Bahwa $\Sigma^{cd} = -\frac{i}{8}[\gamma^c, \gamma^d]$ Memenuhi Syarat Ini
+1. Hitung dulu $[[\gamma^c,\gamma^d], \gamma^a]$. Karena $\gamma^d\gamma^c = 2\eta^{cd} - \gamma^c\gamma^d$, maka $[\gamma^c,\gamma^d] = 2\gamma^c\gamma^d - 2\eta^{cd}$. Konstanta $2\eta^{cd}$ komutatif dengan $\gamma^a$, jadi hilang saat masuk komutator:
+   $$[[\gamma^c,\gamma^d], \gamma^a] = 2[\gamma^c\gamma^d, \gamma^a]$$
+2. Gunakan identitas $[AB, C] = A\{B,C\} - \{A,C\}B$ (bisa dicek: $A(BC+CB) - (AC+CA)B = ABC - CAB = [AB,C]$):
+   $$2[\gamma^c\gamma^d, \gamma^a] = 2\big(\gamma^c\{\gamma^d,\gamma^a\} - \{\gamma^c,\gamma^a\}\gamma^d\big) = 2\big(\gamma^c(2\eta^{da}) - (2\eta^{ca})\gamma^d\big) = 4(\eta^{da}\gamma^c - \eta^{ca}\gamma^d)$$
+3. Kalikan dengan $-\frac{i}{8}$:
+   $$[\Sigma^{cd}, \gamma^a] = -\frac{i}{2}(\eta^{da}\gamma^c - \eta^{ca}\gamma^d)$$
+4. Masukkan ke suku $i\delta\varepsilon_{cd}[\Sigma^{cd}, \gamma^a]$:
+   $$i\delta\varepsilon_{cd}\left(-\frac{i}{2}\right)(\eta^{da}\gamma^c - \eta^{ca}\gamma^d) = \frac{1}{2}\left(\delta\varepsilon_c{}^a\gamma^c - \delta\varepsilon^a{}_d\gamma^d\right)$$
+   Ganti indeks dummy $c\to b$ di suku pertama dan $d\to b$ di suku kedua. Karena $\delta\varepsilon_b{}^a = -\delta\varepsilon^a{}_b$, maka:
+   $$= \frac{1}{2}\big(-\delta\varepsilon^a{}_b\gamma^b - \delta\varepsilon^a{}_b\gamma^b\big) = -\delta\varepsilon^a{}_b\gamma^b$$
+5. Jumlahkan dengan suku pertama: $\delta\varepsilon^a{}_b\gamma^b - \delta\varepsilon^a{}_b\gamma^b = 0$. **Terbukti!**
+
+---
+
+## 15. Koefisien Rotasi Ricci & Koneksi Fock–Ivanenko
+
+Sekarang kita masukkan $\Sigma^{ab} = -\frac{i}{8}[\gamma^a, \gamma^b]$ ke rumus turunan kovarian spinor $\nabla_\mu \Psi = \partial_\mu \Psi + i\omega_\mu{}^{ab}\Sigma_{ab}\Psi$:
+$$\nabla_\mu \Psi = \partial_\mu \Psi + i\omega_{\mu ab}\left(-\frac{i}{8}[\gamma^a, \gamma^b]\right)\Psi = \partial_\mu \Psi + \frac{1}{8}\omega_{\mu ab}[\gamma^a, \gamma^b]\Psi$$
+*(Ingat $i \times (-i) = +1$).*
+
+Kalikan kedua sisi dengan tetrad $\mathrm{e}_c{}^\mu$ untuk pindah ke turunan sepanjang frame lokal ($\nabla_c = \mathrm{e}_c{}^\mu\nabla_\mu$, $\boldsymbol{e}_c = \mathrm{e}_c{}^\mu\partial_\mu$), dan definisikan **koefisien rotasi Ricci** $\gamma_{abc} \equiv \mathrm{e}_c{}^\mu\omega_{\mu ab}$:
+$$\nabla_c \Psi = \left(\boldsymbol{e}_c + \frac{1}{8}\gamma_{abc}[\gamma^a, \gamma^b]\right)\Psi = (\boldsymbol{e}_c - \Gamma_c)\Psi$$
+Di mana $\Gamma_c = -\frac{1}{8}\gamma_{abc}[\gamma^a, \gamma^b]$ disebut **koneksi Fock–Ivanenko**.
+
+---
+
+## 16. Bentuk Matriks $4\times 4$ untuk Rotasi ($J^i$) & *Boost* ($K^i$)
+
+Dengan konvensi normalisasi $\Sigma^{ab} = \frac{i}{4}[\gamma^a, \gamma^b]$ dan basis blok $2\times 2$ Dirac:
+$$\gamma^0 = \begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix}, \qquad \gamma^i = \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0 \end{pmatrix}$$
+kita bisa menghitung langsung matriks $4\times 4$ keenam generatornya:
+
+1. **Tiga Generator Rotasi ($J^i = \frac{1}{2}\epsilon^{ijk}\Sigma^{jk}$):**
+   Hitung dulu $\gamma^j\gamma^k = \begin{pmatrix} 0 & \sigma^j \\ -\sigma^j & 0 \end{pmatrix}\begin{pmatrix} 0 & \sigma^k \\ -\sigma^k & 0 \end{pmatrix} = \begin{pmatrix} -\sigma^j\sigma^k & 0 \\ 0 & -\sigma^j\sigma^k \end{pmatrix}$.
+   Jadi $[\gamma^j, \gamma^k] = \begin{pmatrix} -[\sigma^j,\sigma^k] & 0 \\ 0 & -[\sigma^j,\sigma^k] \end{pmatrix}$. Karena $[\sigma^j,\sigma^k] = 2i\epsilon^{jkl}\sigma^l$, maka:
+   $$\Sigma^{jk} = \frac{i}{4}\left(-2i\epsilon^{jkl}\right)\begin{pmatrix} \sigma^l & 0 \\ 0 & \sigma^l \end{pmatrix} = \frac{1}{2}\epsilon^{jkl}\begin{pmatrix} \sigma^l & 0 \\ 0 & \sigma^l \end{pmatrix}$$
+   Masukkan ke $J^i = \frac{1}{2}\epsilon^{ijk}\Sigma^{jk}$ (pakai $\epsilon^{ijk}\epsilon^{jkl} = 2\delta^i_l$):
+   $$J^i = \frac{1}{2}\begin{pmatrix} \sigma^i & 0 \\ 0 & \sigma^i \end{pmatrix}$$
+   Karena $\sigma^{i\dagger} = \sigma^i$, maka $(J^i)^\dagger = J^i$ (**Hermitian** $\implies$ membangkitkan rotasi uniter).
+
+2. **Tiga Generator *Boost* ($K^i = \Sigma^{0i}$):**
+   Hitung $\gamma^0\gamma^i = \begin{pmatrix} 0 & \sigma^i \\ \sigma^i & 0 \end{pmatrix}$ dan $\gamma^i\gamma^0 = \begin{pmatrix} 0 & -\sigma^i \\ -\sigma^i & 0 \end{pmatrix}$, sehingga $[\gamma^0,\gamma^i] = 2\begin{pmatrix} 0 & \sigma^i \\ \sigma^i & 0 \end{pmatrix}$. Maka:
+   $$K^i = \frac{i}{4}[\gamma^0, \gamma^i] = \frac{i}{2}\begin{pmatrix} 0 & \sigma^i \\ \sigma^i & 0 \end{pmatrix}$$
+   Karena ada $i$ di depan matriks Hermitian, maka $(K^i)^\dagger = -K^i$ (**anti-Hermitian** $\implies$ *boost* tidak periodik/non-kompak).
+
+---
+
+## 17. Verifikasi Relasi Komutasi Aljabar Lorentz
+
+Sekarang kita tinggal mengalikan matriks blok $2\times 2$ untuk mengecek komutatornya (pakai $[\sigma^i,\sigma^j] = 2i\epsilon^{ijk}\sigma^k$):
+
+1. **Rotasi – Rotasi:**
+   $$[J^i, J^j] = \frac{1}{4}\begin{pmatrix} [\sigma^i,\sigma^j] & 0 \\ 0 & [\sigma^i,\sigma^j] \end{pmatrix} = \frac{1}{4}(2i\epsilon^{ijk})\begin{pmatrix} \sigma^k & 0 \\ 0 & \sigma^k \end{pmatrix} = i\epsilon^{ijk} J^k$$
+
+2. **Rotasi – *Boost*:**
+   $$[J^i, K^j] = \frac{i}{4}\begin{pmatrix} 0 & [\sigma^i,\sigma^j] \\ [\sigma^i,\sigma^j] & 0 \end{pmatrix} = \frac{i}{4}(2i\epsilon^{ijk})\begin{pmatrix} 0 & \sigma^k \\ \sigma^k & 0 \end{pmatrix} = i\epsilon^{ijk} K^k$$
+
+3. ***Boost* – *Boost*:**
+   Karena $\left(\frac{i}{2}\right)\left(\frac{i}{2}\right) = -\frac{1}{4}$:
+   $$[K^i, K^j] = -\frac{1}{4}\begin{pmatrix} [\sigma^i,\sigma^j] & 0 \\ 0 & [\sigma^i,\sigma^j] \end{pmatrix} = -\frac{1}{4}(2i\epsilon^{ijk})\begin{pmatrix} \sigma^k & 0 \\ 0 & \sigma^k \end{pmatrix} = -i\epsilon^{ijk} J^k$$
+
+**Penutup yang Menyatukan Semuanya:** Lihat hasil ke-3 ($[K^i, K^j] = -i\epsilon^{ijk}J^k$). Komutator dua generator *boost* menghasilkan **generator rotasi $J^k$**! Itulah alasan aljabar paling mendasar mengapa dua *Lorentz boost* pada arah berbeda menghasilkan rotasi tambahan (Presesi Thomas) pada Bagian 9.

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 680 220" width="680" height="220" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#184e77"/>
+    </marker>
+    <marker id="arrow-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5a646e"/>
+    </marker>
+  </defs>
+
+  <!-- Panel Kiri: Simple Roots alpha_1 dan alpha_2 -->
+  <text x="165" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#184e77">Geometri Simple Roots SU(3)</text>
+
+  <!-- Titik asal (185, 165), panjang vektor = 95 -->
+  <!-- Sudut 120 deg busur -->
+  <path d="M 213 165 A 28 28 0 0 0 171 140.7" fill="none" stroke="#b53737" stroke-width="1.6"/>
+  <text x="195" y="135" font-size="12" font-weight="600" fill="#b53737">120°</text>
+
+  <!-- Garis bantu penjumlahan ke V+ -->
+  <line x1="280" y1="165" x2="232.5" y2="82.7" stroke="#95a5a6" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="137.5" y1="82.7" x2="232.5" y2="82.7" stroke="#95a5a6" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- V+ = alpha_1 + alpha_2 (bukan simple root) -->
+  <line x1="185" y1="165" x2="231" y2="85.3" stroke="#5a646e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-m)"/>
+  <text x="242" y="76" font-size="12.5" font-weight="600" fill="#5a646e">V₊ = α₁ + α₂</text>
+
+  <!-- alpha_1 = T+ -->
+  <line x1="185" y1="165" x2="278" y2="165" stroke="#184e77" stroke-width="2.8" marker-end="url(#arrow-p)"/>
+  <text x="265" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#184e77">α₁ (T₊)</text>
+
+  <!-- alpha_2 = U+ -->
+  <line x1="185" y1="165" x2="139" y2="85.3" stroke="#184e77" stroke-width="2.8" marker-end="url(#arrow-p)"/>
+  <text x="115" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#184e77">α₂ (U₊)</text>
+
+  <!-- Pemisah vertikal -->
+  <line x1="355" y1="20" x2="355" y2="200" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Panel Kanan: Diagram Dynkin A2 -->
+  <text x="518" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#184e77">Diagram Dynkin SU(3) (Tipe A₂)</text>
+
+  <!-- Garis tunggal penghubung (n_12 = A_12 * A_21 = 1) -->
+  <line x1="448" y1="115" x2="588" y2="115" stroke="#184e77" stroke-width="3"/>
+  <text x="518" y="102" text-anchor="middle" font-size="12" fill="#b53737" font-weight="600">A₁₂ · A₂₁ = 1 garis</text>
+
+  <!-- Simpul alpha_1 -->
+  <circle cx="435" cy="115" r="13" fill="#ffffff" stroke="#184e77" stroke-width="3"/>
+  <text x="435" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#184e77">α₁</text>
+  <text x="435" y="166" text-anchor="middle" font-size="11.5" fill="#5a646e">(T₊)</text>
+
+  <!-- Simpul alpha_2 -->
+  <circle cx="601" cy="115" r="13" fill="#ffffff" stroke="#184e77" stroke-width="3"/>
+  <text x="601" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#184e77">α₂</text>
+  <text x="601" y="166" text-anchor="middle" font-size="11.5" fill="#5a646e">(U₊)</text>
+
+  <!-- Keterangan bawah -->
+  <text x="518" y="196" text-anchor="middle" font-size="12" fill="#5a646e">‖α₁‖ = ‖α₂‖ (simpul identik, tanpa panah)</text>
+</svg>

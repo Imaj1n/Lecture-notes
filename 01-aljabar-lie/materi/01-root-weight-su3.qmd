@@ -1,0 +1,212 @@
+---
+title: "Root and Weight dalam Aljabar Lie SU(3)"
+author: "Catatan Perkuliahan Fisika Matematika / Teori Grup"
+format:
+  pdf:
+    toc: true
+    number-sections: true
+    colorlinks: true
+    header-includes:
+      - \usepackage{amsmath,amssymb}
+      - \usepackage{tikz}
+  html:
+    toc: true
+    html-math-method: mathjax
+---
+
+# Pendahuluan & Definisi Dasar
+
+Dalam aljabar Lie, persamaan eigen didefinisikan sebagai berikut:
+
+* **Representasi Standar:**
+  $$H |x\rangle = \lambda |x\rangle$$
+  dengan $\lambda$ disebut sebagai **weight** (bobot).
+
+* **Representasi Adjoint (Komutator):**
+  $$\text{adj}_H X \equiv [H, X]$$
+  $$[H, E_\alpha] = \alpha E_\alpha$$
+  dengan $\alpha$ disebut sebagai **root** (akar).
+
+---
+
+# Generator $SU(3)$ dan Matriks Gell-Mann
+
+Generator aljabar $SU(3)$ dinyatakan dalam bentuk matriks Gell-Mann $\lambda_i$ ($i = 1, 2, \dots, 8$):
+
+$$\lambda_1 = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \quad 
+\lambda_2 = \begin{pmatrix} 0 & -i & 0 \\ i & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \quad 
+\lambda_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$$
+
+## Redefinisi dan Sifat Jejak (*Trace*)
+
+Redefinisi generator:
+$$T_j = \frac{1}{2} \lambda_j$$
+
+Antikomutator dari $T_i$ dan $T_j$:
+$$\{T_i, T_j\} = T_i T_j + T_j T_i$$
+
+Sifat Jejak (*Trace*):
+$$\text{Tr}(\{T_i, T_j\}) = \text{Tr}(T_i T_j) + \text{Tr}(T_j T_i) = 2 \text{Tr}(T_i T_j) = \delta_{ij}$$
+
+Sehingga diperoleh relasi ortonormalitas:
+$$\text{Tr}(T_i T_j) = \frac{1}{2} \delta_{ij}$$
+
+---
+
+# Operator Cartan dan Hypercharge $Y$
+
+Didefinisikan Sub-aljabar Cartan $H_1$ dan $H_2$:
+$$H_1 = T_3, \quad H_2 = Y$$
+
+Di mana operator Hypercharge $Y$ didefinisikan sebagai:
+$$Y = \frac{1}{\sqrt{3}} \lambda_8$$
+
+Catatan: Untuk konvensi $\text{Tr}(Y^2) = \frac{2}{3}$, kadang didefinisikan $Y = \frac{1}{2\sqrt{3}} \lambda_8$. Namun pada pembahasan ini digunakan $Y = \frac{1}{\sqrt{3}} \lambda_8$.
+
+## Definisi Ladder Operators (Operator Tangga)
+
+$$T_\pm = T_1 \pm i T_2$$
+$$V_\pm = T_4 \pm i T_5$$
+$$U_\pm = T_6 \pm i T_7$$
+
+---
+
+# Evaluasi Vektor Keadaan dan Weight (Bobot)
+
+Vektor basis standar:
+$$|1\rangle = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad 
+|2\rangle = \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}, \quad 
+|3\rangle = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$$
+
+## Aksi Operator $T_3$
+$$T_3 |1\rangle = \frac{1}{2} |1\rangle$$
+$$T_3 |2\rangle = -\frac{1}{2} |2\rangle$$
+$$T_3 |3\rangle = 0$$
+
+## Aksi Operator $Y$
+$$Y |1\rangle = \frac{1}{3} |1\rangle$$
+$$Y |2\rangle = \frac{1}{3} |2\rangle$$
+$$Y |3\rangle = -\frac{2}{3} |3\rangle$$
+
+## Vektor Bobot (*Weight Vectors*) $w_i = (T_3, Y)$
+
+Berdasarkan nilai eigen di atas, diperoleh pasangan bobot $w_i$:
+$$w_1 = \left( \frac{1}{2}, \frac{1}{3} \right)$$
+$$w_2 = \left( -\frac{1}{2}, \frac{1}{3} \right)$$
+$$w_3 = \left( 0, -\frac{2}{3} \right)$$
+
+Perbedaan antar bobot menghasilkan root (akar):
+$$w_1 - w_2 = (1, 0) = T_+$$
+$$w_1 - w_3 = \left( \frac{1}{2}, 1 \right) = V_+$$
+$$w_2 - w_1 = (-1, 0) = T_-$$
+$$w_3 - w_1 = \left( -\frac{1}{2}, -1 \right) = V_-$$
+$$w_3 - w_2 = \left( \frac{1}{2}, -1 \right) = U_-$$
+$$w_2 - w_3 = \left( -\frac{1}{2}, 1 \right) = U_+$$
+
+## Formalisme Operator pada Eigenstate
+
+Persamaan komutator pada eigenstate $|x_i\rangle$:
+$$[H, E_\alpha] |x_i\rangle = (H E_\alpha - E_\alpha H) |x_i\rangle = \alpha E_\alpha |x_i\rangle$$
+$$H E_\alpha |x_i\rangle = (E_\alpha H + \alpha E_\alpha) |x_i\rangle = (\lambda + \alpha) E_\alpha |x_i\rangle$$
+
+Sehingga:
+$$H (E_\alpha |x_i\rangle) = (\lambda + \alpha) (E_\alpha |x_i\rangle)$$
+
+Contoh penerapan:
+$$w_2 = w_1 + T_-$$
+
+---
+
+# Komutator dan Root (Akar)
+
+Pasangan Root untuk operator ladder didefinisikan sebagai $E(\alpha_1, \alpha_2)$:
+
+$$T_+ = E(1, 0), \quad V_+ = E\left(\frac{1}{2}, 1\right), \quad U_+ = E\left(-\frac{1}{2}, 1\right)$$
+$$T_- = E(-1, 0), \quad V_- = E\left(-\frac{1}{2}, -1\right), \quad U_- = E\left(\frac{1}{2}, -1\right)$$
+
+## Relasi Komutasi Utama
+
+$$[H_1, T_\pm] = \pm T_\pm, \quad [H_2, T_\pm] = 0$$
+$$[H_1, V_\pm] = \pm \frac{1}{2} V_\pm, \quad [H_2, V_\pm] = \pm V_\pm$$
+$$[H_1, U_\pm] = \mp \frac{1}{2} U_\pm, \quad [H_2, U_\pm] = \pm U_\pm$$
+
+## Contoh Perhitungan Komutator Pasangan Akar
+
+1. **Komutasi $[T_+, U_+]$:**
+   $$[T_+, U_+] = \left[ E(1,0), E\left(-\frac{1}{2}, 1\right) \right] = E\left(1 - \frac{1}{2}, 0 + 1\right) = E\left(\frac{1}{2}, 1\right) = V_+$$
+
+2. **Komutasi $[T_+, U_-]$:**
+   $$[T_+, U_-] = \left[ E(1,0), E\left(\frac{1}{2}, -1\right) \right] = E\left(1 + \frac{1}{2}, 0 - 1\right) = E\left(\frac{3}{2}, -1\right) = 0$$
+   *(karena $\left(\frac{3}{2}, -1\right)$ bukan merupakan akar dari $SU(3)$)*.
+
+3. **Komutasi $[T_+, T_-]$:**
+   $$[T_+, T_-] = [E(1,0), E(-1,0)] = E(1-1, 0+0) = E(0,0) = 2T_3$$
+
+4. **Komutasi $[U_+, V_+]$:**
+   $$[U_+, V_+] = \left[ E\left(-\frac{1}{2}, 1\right), E\left(\frac{1}{2}, 1\right) \right] = E\left(-\frac{1}{2}+\frac{1}{2}, 1+1\right) = 0$$
+
+## Ringkasan Komutator Penting
+
+$$[T_+, T_-] = 2T_3$$
+$$[V_+, V_-] = \frac{3}{2}Y + T_3$$
+$$[U_+, U_-] = -\frac{3}{2}Y + T_3$$
+
+---
+
+# Diagram Root dan Weight
+
+## Diagram Weight (Bobot)
+
+```tikz
+\begin{tikzpicture}[scale=3, >=stealth]
+    % Sumbu
+    \draw[->, thick] (-0.8,0) -- (0.8,0) node[right] {$H_1$};
+    \draw[->, thick] (0,-0.8) -- (0,0.8) node[above] {$H_2$};
+    
+    % Titik-titik Weight
+    \coordinate (W1) at (0.5, 0.333);
+    \coordinate (W2) at (-0.5, 0.333);
+    \coordinate (W3) at (0, -0.666);
+    
+    % Segitiga Weight
+    \draw[line width=1pt, blue] (W1) -- (W2) -- (W3) -- cycle;
+    
+    % Vektor dari asal
+    \draw[->, red, thick] (0,0) -- (W1) node[above right] {$w_1 = (\frac{1}{2}, \frac{1}{3})$};
+    \draw[->, red, thick] (0,0) -- (W2) node[above left] {$w_2 = (-\frac{1}{2}, \frac{1}{3})$};
+    \draw[->, red, thick] (0,0) -- (W3) node[below right] {$w_3 = (0, -\frac{2}{3})$};
+\end{tikzpicture}
+```
+
+## Diagram Root (Akar)
+
+```{.tikz}
+%%| filename: stick-figure
+%%| caption: A Stick Figure
+
+\begin{tikzpicture}[scale=2.5, >=stealth]
+    % Sumbu
+    \draw[->, thick] (-1.5,0) -- (1.5,0) node[right] {$H_1$};
+    \draw[->, thick] (0,-1.5) -- (0,1.5) node[above] {$H_2$};
+    
+    % Heksagon Akar
+    \coordinate (T+) at (1, 0);
+    \coordinate (T-) at (-1, 0);
+    \coordinate (V+) at (0.5, 1);
+    \coordinate (V-) at (-0.5, -1);
+    \coordinate (U+) at (-0.5, 1);
+    \coordinate (U-) at (0.5, -1);
+    
+    % Lingkaran dan Heksagon
+    \draw[dashed, gray] (0,0) circle (1.118);
+    \draw[line width=0.8pt, green!50!black] (T+) -- (V+) -- (U+) -- (T-) -- (V-) -- (U-) -- cycle;
+    
+    % Vektor Akar
+    \draw[->, thick, green!60!black] (0,0) -- (T+) node[right] {$T_+$};
+    \draw[->, thick, green!60!black] (0,0) -- (T-) node[left] {$T_-$};
+    \draw[->, thick, green!60!black] (0,0) -- (V+) node[above right] {$V_+$};
+    \draw[->, thick, green!60!black] (0,0) -- (V-) node[below left] {$V_-$};
+    \draw[->, thick, green!60!black] (0,0) -- (U+) node[above left] {$U_+$};
+    \draw[->, thick, green!60!black] (0,0) -- (U-) node[below right] {$U_-$};
+\end{tikzpicture}
+```

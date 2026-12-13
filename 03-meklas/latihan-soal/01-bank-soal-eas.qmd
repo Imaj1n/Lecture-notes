@@ -1,0 +1,410 @@
+---
+title: "Bank Soal Latihan EAS & Pembahasan Lengkap"
+subtitle: "14 Soal Mekanika Klasik (Goldstein Bab 6, 8, 9 & Lim Yung-Kuo)"
+format:
+  html:
+    default-image-extension: svg
+  pdf:
+    default-image-extension: pdf
+---
+
+Paket **14 soal latihan EAS** yang diadaptasi dari **Goldstein (*Classical Mechanics*, Bab 6, 8, 9)** serta **Lim Yung-Kuo (*Problems and Solutions on Mechanics*)**, lengkap dengan pembahasannya.
+
+# Bagian A: Osilasi Kecil (Goldstein Bab 6 & Lim Yung-Kuo)
+
+## Soal 1: Molekul Triatomik Simetris Linear
+
+Tiga atom bermassa $m$, $M$, dan $m$ tersusun segaris di sumbu-$x$ dan dihubungkan oleh dua pegas identik berkonstanta $k$ (tanpa gaya luar).
+
+![Skema molekul triatomik simetris linear $m - M - m$.](../assets/figures/fig_soal1_triatomik){fig-align="center"}
+
+* Susun energi kinetik $T$ dan potensial $V$ dalam simpangan dari kesetimbangan $(x_1, x_2, x_3)$, lalu tulis matriks $[T]$ dan $[V]$.
+* Cari ketiga frekuensi normalnya (salah satunya harus $\omega_1 = 0$, jelaskan arti fisisnya).
+* Tentukan vektor eigen masing-masing mode.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 1"}
+1. **Matriks $[T]$ dan $[V]$:**
+   $$T = \frac{1}{2}m\dot{x}_1^2 + \frac{1}{2}M\dot{x}_2^2 + \frac{1}{2}m\dot{x}_3^2 \implies [T] = \begin{pmatrix} m & 0 & 0 \\ 0 & M & 0 \\ 0 & 0 & m \end{pmatrix}$$
+   $$V = \frac{1}{2}k(x_2 - x_1)^2 + \frac{1}{2}k(x_3 - x_2)^2 = \frac{1}{2}k\left(x_1^2 + 2x_2^2 + x_3^2 - 2x_1 x_2 - 2x_2 x_3\right)$$
+   $$\implies [V] = \begin{pmatrix} k & -k & 0 \\ -k & 2k & -k \\ 0 & -k & k \end{pmatrix}$$
+
+2. **Frekuensi Normal ($\det([V] - \omega^2[T]) = 0$):**
+   $$\begin{vmatrix} k - m\omega^2 & -k & 0 \\ -k & 2k - M\omega^2 & -k \\ 0 & -k & k - m\omega^2 \end{vmatrix} = 0$$
+   Ekspansi kofaktor baris pertama menghasilkan:
+   $$(k - m\omega^2)\left[(2k - M\omega^2)(k - m\omega^2) - 2k^2\right] = 0 \implies \omega^2(k - m\omega^2)\left[mM\omega^2 - k(M + 2m)\right] = 0$$
+   Diperoleh tiga frekuensi normal:
+   * $\omega_1 = 0$: **mode translasi kaku** seluruh molekul bergerak bersama dengan kecepatan seragam tanpa pegas teregang/tertekan.
+   * $\omega_2 = \sqrt{\dfrac{k}{m}}$: atom tengah $M$ diam, kedua atom ujung bergerak simetris berlawanan arah.
+   * $\omega_3 = \sqrt{\dfrac{k(M + 2m)}{mM}} = \sqrt{k\left(\dfrac{1}{m} + \dfrac{2}{M}\right)}$: kedua atom ujung bergerak sefase, sedangkan atom tengah $M$ bergerak berlawanan arah menjaga pusat massa tetap.
+
+3. **Vektor Eigen Ternormalisasi ($[a_l]^t[T][a_l] = 1$):**
+   * Untuk $\omega_1 = 0$: $a_{11} = a_{21} = a_{31} \implies [a_1] = \dfrac{1}{\sqrt{M + 2m}}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$.
+   * Untuk $\omega_2 = \sqrt{k/m}$: $a_{22} = 0$, $a_{12} = -a_{32} \implies [a_2] = \dfrac{1}{\sqrt{2m}}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$.
+   * Untuk $\omega_3$: dari baris pertama $(k - m\omega_3^2)a_{13} - ka_{23} = 0 \implies a_{23} = -\frac{2m}{M}a_{13}$ dan $a_{33} = a_{13}$:
+     $$[a_3] = \frac{1}{\sqrt{2m(1 + 2m/M)}}\begin{pmatrix} 1 \\ -2m/M \\ 1 \end{pmatrix}$$
+:::
+
+---
+
+## Soal 2: Batang Kaku Tergantung Dua Pegas
+
+Sebuah batang seragam bermassa $m$ dan panjang $L = 2\ell$ digantung secara horizontal oleh dua pegas identik berkonstanta $k$ pada kedua ujungnya (momen inersia terhadap pusat massa $I_{\text{cm}} = \frac{1}{3}m\ell^2$). Gunakan koordinat simpangan vertikal pusat massa $y$ dan sudut kemiringan kecil $\theta$ ($\theta \ll 1$).
+
+![Batang kaku bermassa $m$ tergantung pada dua pegas identik.](../assets/figures/fig_soal2_batang_pegas){fig-align="center"}
+
+* Susun $[T]$ dan $[V]$ untuk osilasi kecil di sekitar kesetimbangan.
+* Tentukan kedua frekuensi normal dan jelaskan arah gerak tiap modenya.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 2"}
+1. **Matriks $[T]$ dan $[V]$:**
+   * Energi kinetik (translasi pusat massa + rotasi terhadap CM):
+     $$T = \frac{1}{2}m\dot{y}^2 + \frac{1}{2}I_{\text{cm}}\dot{\theta}^2 = \frac{1}{2}m\dot{y}^2 + \frac{1}{6}m\ell^2\dot{\theta}^2 \implies [T] = \begin{pmatrix} m & 0 \\ 0 & \frac{1}{3}m\ell^2 \end{pmatrix}$$
+   * Simpangan pegas kiri dan kanan untuk $\theta \ll 1$ adalah $y_1 \approx y - \ell\theta$ dan $y_2 \approx y + \ell\theta$:
+     $$V = \frac{1}{2}k(y - \ell\theta)^2 + \frac{1}{2}k(y + \ell\theta)^2 = ky^2 + k\ell^2\theta^2 \implies [V] = \begin{pmatrix} 2k & 0 \\ 0 & 2k\ell^2 \end{pmatrix}$$
+
+2. **Frekuensi Normal & Mode Gerak:**
+   Karena $[T]$ dan $[V]$ sudah diagonal, kedua koordinat $y$ dan $\theta$ sudah terdekoupel:
+   * $\omega_1 = \sqrt{\dfrac{2k}{m}}$: **mode translasi vertikal murni** ($\theta = 0$, batang naik-turun tetap horizontal).
+   * $\omega_2 = \sqrt{\dfrac{2k\ell^2}{\frac{1}{3}m\ell^2}} = \sqrt{\dfrac{6k}{m}}$: **mode rotasi/ayunan murni** ($y = 0$, pusat massa diam dan batang berayun mengitari pusat massanya).
+:::
+
+---
+
+## Soal 3: Bandul Ganda (*Double Pendulum*)
+
+Dua bandul dengan panjang tali sama $l$ dan massa sama $m$ digantung secara seri (massa kedua digantungkan di bawah massa pertama).
+
+![Skema bandul ganda (*double pendulum*).](../assets/figures/fig_soal3_bandul_ganda){fig-align="center"}
+
+* Dalam aproksimasi sudut kecil ($\theta_1, \theta_2 \ll 1$), turunkan Lagrangian $L$ dan tunjukkan matriks $[T]$ (perhatikan munculnya elemen luar diagonal $T_{12} \neq 0$) serta matriks $[V]$.
+* Hitung kedua frekuensi normal $\omega_1, \omega_2$ dan rasio amplitudo $a_1 / a_2$ pada tiap mode.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 3"}
+1. **Lagrangian, $[T]$, dan $[V]$ ($\theta_1, \theta_2 \ll 1$):**
+   Posisi kedua massa:
+   $$x_1 = l\sin\theta_1, \quad y_1 = -l\cos\theta_1 \qquad\text{dan}\qquad x_2 = l(\sin\theta_1 + \sin\theta_2), \quad y_2 = -l(\cos\theta_1 + \cos\theta_2)$$
+   Dengan $v_1^2 = l^2\dot{\theta}_1^2$ dan $v_2^2 = l^2\left(\dot{\theta}_1^2 + \dot{\theta}_2^2 + 2\cos(\theta_1 - \theta_2)\dot{\theta}_1\dot{\theta}_2\right)$, untuk $\theta_1, \theta_2 \ll 1$ ($\cos(\theta_1-\theta_2) \approx 1$):
+   $$T \approx ml^2\dot{\theta}_1^2 + ml^2\dot{\theta}_1\dot{\theta}_2 + \frac{1}{2}ml^2\dot{\theta}_2^2, \qquad V \approx mgl\theta_1^2 + \frac{1}{2}mgl\theta_2^2$$
+   Sehingga $L = T - V$ memberikan:
+   $$[T] = \begin{pmatrix} 2ml^2 & ml^2 \\ ml^2 & ml^2 \end{pmatrix}, \qquad [V] = \begin{pmatrix} 2mgl & 0 \\ 0 & mgl \end{pmatrix}$$
+
+2. **Frekuensi Normal & Rasio Amplitudo:**
+   Misalkan $\lambda = \dfrac{\omega^2 l}{g}$. Persamaan sekuler $\det([V] - \omega^2[T]) = 0$:
+   $$\begin{vmatrix} 2(1 - \lambda) & -\lambda \\ -\lambda & 1 - \lambda \end{vmatrix} = 0 \implies 2(1 - \lambda)^2 - \lambda^2 = 0 \implies \lambda^2 - 4\lambda + 2 = 0$$
+   Diperoleh $\lambda_{\pm} = 2 \pm \sqrt{2}$, sehingga:
+   $$\omega_1 = \sqrt{(2 - \sqrt{2})\frac{g}{l}}, \qquad \omega_2 = \sqrt{(2 + \sqrt{2})\frac{g}{l}}$$
+   Dari baris kedua $([V] - \omega^2[T])[a] = 0$, berlaku $-\lambda a_1 + (1 - \lambda)a_2 = 0 \implies \dfrac{a_1}{a_2} = \dfrac{1 - \lambda}{\lambda}$:
+   * Mode 1 ($\lambda_1 = 2 - \sqrt{2}$): $\dfrac{a_1}{a_2} = \dfrac{\sqrt{2} - 1}{2 - \sqrt{2}} = +\dfrac{1}{\sqrt{2}}$ (kedua bandul berayun sefase).
+   * Mode 2 ($\lambda_2 = 2 + \sqrt{2}$): $\dfrac{a_1}{a_2} = \dfrac{-1 - \sqrt{2}}{2 + \sqrt{2}} = -\dfrac{1}{\sqrt{2}}$ (berayun berlawanan fase).
+:::
+
+---
+
+## Soal 4: Dua Manik-Manik Tergandeng pada Kawat Melingkar
+
+Dua manik-manik identik bermassa $m$ meluncur tanpa gesekan pada sebuah kawat lingkaran vertikal berjari-jari $R$. Keduanya dihubungkan oleh sebuah pegas tak bermassa berkonstanta $k$ dengan energi pegas $V_{\text{pegas}} = \frac{1}{2}kR^2(\theta_1 - \theta_2)^2$.
+
+![Dua manik-manik tergandeng pegas $k$ pada kawat lingkaran vertikal.](../assets/figures/fig_soal4_manik_kawat){fig-align="center"}
+
+* Tentukan $[T]$, $[V]$, dan frekuensi normal untuk osilasi kecil di sekitar $\theta_1 = \theta_2 = 0$.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 4"}
+1. **Matriks $[T]$ dan $[V]$:**
+   $$T = \frac{1}{2}mR^2\dot{\theta}_1^2 + \frac{1}{2}mR^2\dot{\theta}_2^2 \implies [T] = \begin{pmatrix} mR^2 & 0 \\ 0 & mR^2 \end{pmatrix}$$
+   $$V = mgR(1 - \cos\theta_1) + mgR(1 - \cos\theta_2) + \frac{1}{2}kR^2(\theta_1 - \theta_2)^2 \approx \frac{1}{2}(mgR + kR^2)(\theta_1^2 + \theta_2^2) - kR^2\theta_1\theta_2$$
+   $$\implies [V] = \begin{pmatrix} mgR + kR^2 & -kR^2 \\ -kR^2 & mgR + kR^2 \end{pmatrix}$$
+
+2. **Frekuensi Normal:**
+   Dari $(mgR + kR^2 - mR^2\omega^2)^2 - k^2 R^4 = 0$:
+   $$\omega_1 = \sqrt{\frac{g}{R}} \quad \text{(mode sefase, pegas tak teregang)}, \qquad \omega_2 = \sqrt{\frac{g}{R} + \frac{2k}{m}} \quad \text{(mode berlawanan fase)}$$
+:::
+
+---
+
+## Soal 5: Partikel 2D dalam Medan Potensial Terkopel
+
+Sebuah partikel bermassa $m$ bergerak pada bidang horizontal $(x, y)$ di dalam medan potensial:
+
+$$
+V(x, y) = \frac{1}{2}k\left(5x^2 - 6xy + 5y^2\right) \qquad (k > 0)
+$$
+
+1. Tentukan titik kesetimbangan stabil $(x_0, y_0)$.
+2. Susun matriks energi kinetik $[T]$ dan matriks energi potensial $[V]$.
+3. Cari frekuensi-frekuensi normal $\omega_1$ dan $\omega_2$ melalui persamaan karakteristik $\det([V] - \omega^2[T]) = 0$.
+4. Tentukan vektor eigen ternormalisasi $[a_1]$ dan $[a_2]$ yang memenuhi $[a_l]^t[T][a_{l'}] = \delta_{ll'}$.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 5"}
+1. **Titik Kesetimbangan Stabil $(x_0, y_0)$:**
+   Syarat stasioner $\dfrac{\partial V}{\partial x} = 0$ dan $\dfrac{\partial V}{\partial y} = 0$:
+   $$\frac{\partial V}{\partial x} = k(5x - 3y) = 0, \qquad \frac{\partial V}{\partial y} = k(-3x + 5y) = 0 \implies (x_0, y_0) = (0, 0)$$
+   Uji kestabilan (matriks Hessian $[V]$):
+   $$V_{xx} = 5k > 0, \qquad \det([V]) = (5k)(5k) - (-3k)^2 = 16k^2 > 0$$
+   Karena $V_{xx} > 0$ dan $\det([V]) > 0$, titik $(0, 0)$ adalah **titik kesetimbangan stabil** (minimum lokal).
+
+2. **Matriks $[T]$ dan $[V]$:**
+   $$T = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}m\dot{y}^2 \implies [T] = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$$
+   $$V = \frac{1}{2}k\left(5x^2 - 3xy - 3yx + 5y^2\right) \implies [V] = \begin{pmatrix} 5k & -3k \\ -3k & 5k \end{pmatrix}$$
+
+3. **Frekuensi Normal ($\det([V] - \omega^2[T]) = 0$):**
+   $$\begin{vmatrix} 5k - m\omega^2 & -3k \\ -3k & 5k - m\omega^2 \end{vmatrix} = 0 \implies (5k - m\omega^2)^2 - 9k^2 = 0 \implies 5k - m\omega^2 = \pm 3k$$
+   * $m\omega_1^2 = 5k - 3k = 2k \implies \omega_1 = \sqrt{\dfrac{2k}{m}}$
+   * $m\omega_2^2 = 5k + 3k = 8k \implies \omega_2 = \sqrt{\dfrac{8k}{m}} = 2\sqrt{\dfrac{2k}{m}}$
+
+4. **Vektor Eigen Ternormalisasi ($[a_l]^t[T][a_{l'}] = \delta_{ll'}$):**
+   * Untuk $\omega_1^2 = 2k/m$: $\begin{pmatrix} 3k & -3k \\ -3k & 3k \end{pmatrix}\begin{pmatrix} a_{11} \\ a_{21} \end{pmatrix} = 0 \implies a_{11} = a_{21} = c$.
+     Dari $m(c^2 + c^2) = 1 \implies c = \dfrac{1}{\sqrt{2m}}$, sehingga $[a_1] = \dfrac{1}{\sqrt{2m}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$.
+   * Untuk $\omega_2^2 = 8k/m$: $\begin{pmatrix} -3k & -3k \\ -3k & -3k \end{pmatrix}\begin{pmatrix} a_{12} \\ a_{22} \end{pmatrix} = 0 \implies a_{22} = -a_{12}$.
+     Dari $2ma_{12}^2 = 1 \implies a_{12} = \dfrac{1}{\sqrt{2m}}$, sehingga $[a_2] = \dfrac{1}{\sqrt{2m}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+   * Cek ortogonalitas: $[a_1]^t[T][a_2] = \dfrac{1}{2m}(m - m) = 0$.
+:::
+
+---
+
+# Bagian B: Formalisme Hamiltonian & Integral Jacobi
+
+## Soal 6: Manik-Manik pada Kawat Lingkaran yang Berputar
+
+Sebuah manik-manik bermassa $m$ meluncur licin pada kawat lingkaran vertikal berjari-jari $R$ yang diputar dengan kecepatan sudut konstan $\Omega$ mengelilingi sumbu vertikal diameternya.
+
+![Manik-manik pada kawat lingkaran vertikal yang berputar dengan kecepatan sudut $\Omega$.](../assets/figures/fig_soal5_kawat_berputar){fig-align="center"}
+
+* Tulis Lagrangian $L(\theta, \dot{\theta})$, dengan $\theta$ adalah sudut terhadap vertikal ke bawah.
+* Tentukan momentum konjugat $p_\theta$ dan susun Hamiltonian $H(\theta, p_\theta)$.
+* Apakah $H$ kekal ($\frac{dH}{dt} = 0$)? Apakah $H$ sama dengan energi mekanik total $T + V$? Jelaskan alasannya.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 6"}
+1. **Lagrangian $L(\theta, \dot{\theta})$:**
+   Dalam koordinat bola dengan $\dot{\phi} = \Omega$:
+   $$T = \frac{1}{2}mR^2\left(\dot{\theta}^2 + \Omega^2\sin^2\theta\right), \qquad V = -mgR\cos\theta$$
+   $$L(\theta, \dot{\theta}) = \frac{1}{2}mR^2\dot{\theta}^2 + \frac{1}{2}mR^2\Omega^2\sin^2\theta + mgR\cos\theta$$
+
+2. **Momentum Konjugat & Hamiltonian:**
+   $$p_\theta = \frac{\partial L}{\partial \dot{\theta}} = mR^2\dot{\theta} \implies \dot{\theta} = \frac{p_\theta}{mR^2}$$
+   $$H(\theta, p_\theta) = p_\theta\dot{\theta} - L = \frac{p_\theta^2}{2mR^2} - \frac{1}{2}mR^2\Omega^2\sin^2\theta - mgR\cos\theta$$
+
+3. **Kekekalan $H$ dan Perbandingan dengan $T + V$:**
+   * **Apakah $H$ kekal?** **Ya**, karena $L$ tidak bergantung waktu secara eksplisit ($\frac{\partial L}{\partial t} = 0$), sehingga $\frac{dH}{dt} = -\frac{\partial L}{\partial t} = 0$.
+   * **Apakah $H = T + V$?** **Tidak!** Karena kendala kawat yang berputar bergantung waktu ($\phi = \Omega t$, bersifat *rheonomic*), sehingga energi kinetik $T$ memuat suku $T_0 = \frac{1}{2}mR^2\Omega^2\sin^2\theta$ yang tidak bergantung pada $\dot{\theta}$ (tidak kuadratik murni dalam $\dot{\theta}$). Akibatnya $T + V = \frac{p_\theta^2}{2mR^2} + \frac{1}{2}mR^2\Omega^2\sin^2\theta - mgR\cos\theta \neq H$.
+:::
+
+---
+
+## Soal 7: Bandul Sferis
+
+Sebuah partikel bermassa $m$ bergerak bebas di permukaan dalam bola licin berjari-jari $R$ di bawah pengaruh gravitasi $g$ (koordinat bola $\theta$ dan $\phi$).
+
+* Tentukan Lagrangian $L$ dan kedua momentum konjugat $p_\theta, p_\phi$.
+* Susun Hamiltonian $H(\theta, \phi, p_\theta, p_\phi)$ dan turunkan keempat Persamaan Kanonik Hamiltonnya.
+* Identifikasi koordinat siklik dan besaran fisis apa yang kekal.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 7"}
+1. **Lagrangian dan Momentum Konjugat:**
+   $$L = \frac{1}{2}mR^2\left(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2\right) + mgR\cos\theta$$
+   $$p_\theta = \frac{\partial L}{\partial \dot{\theta}} = mR^2\dot{\theta}, \qquad p_\phi = \frac{\partial L}{\partial \dot{\phi}} = mR^2\sin^2\theta\,\dot{\phi}$$
+
+2. **Hamiltonian dan 4 Persamaan Kanonik Hamilton:**
+   $$H = \frac{p_\theta^2}{2mR^2} + \frac{p_\phi^2}{2mR^2\sin^2\theta} - mgR\cos\theta$$
+   * $\dot{\theta} = \dfrac{\partial H}{\partial p_\theta} = \dfrac{p_\theta}{mR^2}$
+   * $\dot{\phi} = \dfrac{\partial H}{\partial p_\phi} = \dfrac{p_\phi}{mR^2\sin^2\theta}$
+   * $\dot{p}_\theta = -\dfrac{\partial H}{\partial \theta} = \dfrac{p_\phi^2\cos\theta}{mR^2\sin^3\theta} - mgR\sin\theta$
+   * $\dot{p}_\phi = -\dfrac{\partial H}{\partial \phi} = 0$
+
+3. **Koordinat Siklik & Besaran Kekal:**
+   $\phi$ adalah **koordinat siklik**, sehingga $p_\phi = mR^2\sin^2\theta\,\dot{\phi} = L_z$ (momentum sudut terhadap sumbu vertikal) **kekal**. Selain itu, $\frac{\partial H}{\partial t} = 0$ sehingga energi mekanik total $H = E$ juga kekal.
+:::
+
+---
+
+## Soal 8: Partikel Bermuatan dalam Medan Magnetik Seragam
+
+Partikel bermassa $m$ dan muatan $q$ bergerak dalam medan magnetik seragam $\vec{B} = B_0\hat{k}$ dengan potensial vektor $\vec{A} = \frac{1}{2}B_0(-y\hat{i} + x\hat{j})$ dan Lagrangian $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) + q\vec{v}\cdot\vec{A}$.
+
+* Tentukan momentum kanonik $p_x, p_y, p_z$ (perhatikan $p_i \neq m\dot{x}_i$).
+* Lakukan Transformasi Legendre untuk membuktikan Hamiltoniannya berbentuk:
+  $$H = \frac{1}{2m}\left[\left(p_x + \frac{1}{2}qB_0 y\right)^2 + \left(p_y - \frac{1}{2}qB_0 x\right)^2 + p_z^2\right]$$
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 8"}
+1. **Momentum Kanonik:**
+   $$L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) + \frac{1}{2}qB_0(-y\dot{x} + x\dot{y})$$
+   $$p_x = \frac{\partial L}{\partial \dot{x}} = m\dot{x} - \frac{1}{2}qB_0 y \implies \dot{x} = \frac{1}{m}\left(p_x + \frac{1}{2}qB_0 y\right)$$
+   $$p_y = \frac{\partial L}{\partial \dot{y}} = m\dot{y} + \frac{1}{2}qB_0 x \implies \dot{y} = \frac{1}{m}\left(p_y - \frac{1}{2}qB_0 x\right)$$
+   $$p_z = \frac{\partial L}{\partial \dot{z}} = m\dot{z} \implies \dot{z} = \frac{p_z}{m}$$
+
+2. **Transformasi Legendre:**
+   $$
+   \begin{aligned}
+   H &= p_x\dot{x} + p_y\dot{y} + p_z\dot{z} - L \\
+     &= \left(m\dot{x} - \frac{1}{2}qB_0 y\right)\dot{x} + \left(m\dot{y} + \frac{1}{2}qB_0 x\right)\dot{y} + m\dot{z}^2 - \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) - \frac{1}{2}qB_0(-y\dot{x} + x\dot{y}) \\
+     &= \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2)
+   \end{aligned}
+   $$
+   Substitusikan $\dot{x}, \dot{y}, \dot{z}$ dalam $p_x, p_y, p_z$:
+   $$H = \frac{1}{2m}\left[\left(p_x + \frac{1}{2}qB_0 y\right)^2 + \left(p_y - \frac{1}{2}qB_0 x\right)^2 + p_z^2\right]$$
+:::
+
+---
+
+## Soal 9: Mengubah Lagrangian ke Hamiltonian — Osilator Harmonik Sederhana (Massa & Pegas)
+
+Sebuah balok bermassa $m$ terhubung pada pegas berkonstanta $k$ dan bergerak di atas bidang horizontal licin dengan simpangan $x$ dari titik setimbang. Lagrangian sistem adalah:
+
+$$
+L(x, \dot{x}) = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2
+$$
+
+Tentukan momentum konjugat $p$, Hamiltonian $H(x, p)$, serta persamaan gerak Hamiltonnya.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 9"}
+1. **Cari momentum konjugat $p$ dan nyatakan $\dot{x}$ dalam $p$:**
+   $$p = \frac{\partial L}{\partial \dot{x}} = m\dot{x} \implies \dot{x} = \frac{p}{m}$$
+
+2. **Transformasi Legendre ($H = p\dot{x} - L$):**
+   $$H(x, p) = p\left(\frac{p}{m}\right) - \left[\frac{1}{2}m\left(\frac{p}{m}\right)^2 - \frac{1}{2}kx^2\right] = \frac{p^2}{2m} + \frac{1}{2}kx^2$$
+
+3. **Persamaan Kanonik Hamilton:**
+   $$\dot{x} = \frac{\partial H}{\partial p} = \frac{p}{m}, \qquad \dot{p} = -\frac{\partial H}{\partial x} = -kx$$
+:::
+
+---
+
+## Soal 10: Mengubah Lagrangian ke Hamiltonian — Partikel dalam Medan Gaya Sentral (Koordinat Polar)
+
+Sebuah partikel bermassa $m$ bergerak pada bidang datar dalam koordinat polar $(r, \theta)$ di bawah pengaruh potensial sentral $V(r)$:
+
+$$
+L(r, \theta, \dot{r}, \dot{\theta}) = \frac{1}{2}m\left(\dot{r}^2 + r^2\dot{\theta}^2\right) - V(r)
+$$
+
+1. Turunkan Hamiltonian $H(r, \theta, p_r, p_\theta)$ dan identifikasi koordinat sikliknya.
+2. Carilah bentuk fungsi pembangkit $F_2(r, \theta, p_x, p_y)$ untuk transformasi titik $(r, \theta) \to (x, y) = (r\cos\theta, r\sin\theta)$, lalu gunakan $F_2$ tersebut untuk menyederhanakan suku energi kinetik $\frac{p_\theta^2}{2mr^2}$ pada $H$.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 10"}
+1. **Hamiltonian $H(r, \theta, p_r, p_\theta)$ & Koordinat Siklik:**
+   $$p_r = \frac{\partial L}{\partial \dot{r}} = m\dot{r} \implies \dot{r} = \frac{p_r}{m}, \qquad p_\theta = \frac{\partial L}{\partial \dot{\theta}} = mr^2\dot{\theta} \implies \dot{\theta} = \frac{p_\theta}{mr^2}$$
+   Dengan Transformasi Legendre ($H = p_r\dot{r} + p_\theta\dot{\theta} - L$):
+   $$H(r, \theta, p_r, p_\theta) = \frac{p_r^2}{2m} + \frac{p_\theta^2}{2mr^2} + V(r)$$
+   Karena $\theta$ tidak muncul dalam $H$, maka $\theta$ adalah **koordinat siklik** sehingga momentum sudut $p_\theta = \ell = mr^2\dot{\theta}$ bernilai konstan.
+
+2. **Mencari Bentuk $F_2(r, \theta, p_x, p_y)$ & Penyederhanaan $H$:**
+   Untuk transformasi titik $x = r\cos\theta$ dan $y = r\sin\theta$ (tidak bergantung pada $p_x, p_y$), gunakan aturan Tipe 2 $x = \dfrac{\partial F_2}{\partial p_x}$ dan $y = \dfrac{\partial F_2}{\partial p_y}$, lalu **integralkan langsung** terhadap $p_x$ dan $p_y$:
+   $$F_2(r, \theta, p_x, p_y) = p_x(r\cos\theta) + p_y(r\sin\theta) + g(r, \theta)$$
+   Dengan memilih $g(r, \theta) = 0$ (agar saat $p_x = p_y = 0$, momentum $p_r = p_\theta = 0$), diperoleh:
+   $$F_2(r, \theta, p_x, p_y) = p_x r\cos\theta + p_y r\sin\theta$$
+   Selanjutnya, turunkan momentum lama dari $F_2$:
+   $$p_r = \frac{\partial F_2}{\partial r} = p_x\cos\theta + p_y\sin\theta, \qquad p_\theta = \frac{\partial F_2}{\partial \theta} = -p_x r\sin\theta + p_y r\cos\theta$$
+   Substitusikan ke suku energi kinetik:
+   $$p_r^2 + \frac{p_\theta^2}{r^2} = (p_x\cos\theta + p_y\sin\theta)^2 + (-p_x\sin\theta + p_y\cos\theta)^2 = p_x^2 + p_y^2$$
+   Sehingga Hamiltonian baru $K = H$ bebas dari faktor $\frac{1}{r^2}$:
+   $$K(x, y, p_x, p_y) = \frac{p_x^2 + p_y^2}{2m} + V\left(\sqrt{x^2 + y^2}\right)$$
+:::
+
+---
+
+## Soal 11: Mengubah Lagrangian ke Hamiltonian — Sistem dengan Suku Kecepatan Silang (Kereta–Pegas–Bandul)
+
+Untuk osilasi kecil sistem kereta bermassa $M$ (terikat pegas $k$) dengan bandul $(m, l)$ tergantung di bawahnya, Lagrangiannya berbentuk:
+
+$$
+L(x, \theta, \dot{x}, \dot{\theta}) = \frac{1}{2}(M+m)\dot{x}^2 + ml\dot{x}\dot{\theta} + \frac{1}{2}ml^2\dot{\theta}^2 - \frac{1}{2}kx^2 - \frac{1}{2}mgl\theta^2
+$$
+
+Ubahlah $L$ menjadi Hamiltonian $H(x, \theta, p_x, p_\theta)$. *(Petunjuk: $p_x$ dan $p_\theta$ saling terkopel, sehingga $\dot{x}, \dot{\theta}$ diselesaikan melalui invers matriks $[T]$.)*
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 11"}
+1. **Momentum konjugat dalam bentuk matriks $\bar{p} = [T]\dot{\bar{q}}$:**
+   $$p_x = \frac{\partial L}{\partial \dot{x}} = (M+m)\dot{x} + ml\dot{\theta}, \qquad p_\theta = \frac{\partial L}{\partial \dot{\theta}} = ml\dot{x} + ml^2\dot{\theta}$$
+   $$\begin{pmatrix} p_x \\ p_\theta \end{pmatrix} = \begin{pmatrix} M+m & ml \\ ml & ml^2 \end{pmatrix}\begin{pmatrix} \dot{x} \\ \dot{\theta} \end{pmatrix}$$
+
+2. **Invers matriks $[T]$ ($\det([T]) = Mml^2$):**
+   $$[T]^{-1} = \frac{1}{Mml^2}\begin{pmatrix} ml^2 & -ml \\ -ml & M+m \end{pmatrix} = \begin{pmatrix} \dfrac{1}{M} & -\dfrac{1}{Ml} \\[6pt] -\dfrac{1}{Ml} & \dfrac{M+m}{Mml^2} \end{pmatrix}$$
+
+3. **Hamiltonian ($H = \frac{1}{2}\bar{p}^t[T]^{-1}\bar{p} + V$):**
+   $$H(x, \theta, p_x, p_\theta) = \frac{p_x^2}{2M} - \frac{p_x p_\theta}{Ml} + \frac{(M+m)p_\theta^2}{2Mml^2} + \frac{1}{2}kx^2 + \frac{1}{2}mgl\theta^2$$
+:::
+
+---
+
+# Bagian C: Transformasi Kanonik & Kurung Poisson
+
+## Soal 12: Uji Kanonik & Mencari $F_1$
+
+Diberikan transformasi 1 derajat kebebasan:
+
+$$
+Q = \ln\left(\frac{\sin p}{q}\right), \qquad P = q\cot p
+$$
+
+* Buktikan melalui Kurung Poisson $\{Q, P\}_{q,p}$ bahwa transformasi tersebut kanonik.
+* Turunkan fungsi pembangkit $F_1(q, Q)$ yang menghasilkan transformasi tersebut.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 12"}
+1. **Uji Kurung Poisson $\{Q, P\}_{q,p} = 1$:**
+   $$\frac{\partial Q}{\partial q} = -\frac{1}{q}, \quad \frac{\partial Q}{\partial p} = \cot p, \qquad \frac{\partial P}{\partial q} = \cot p, \quad \frac{\partial P}{\partial p} = -\frac{q}{\sin^2 p}$$
+   $$\{Q, P\}_{q,p} = \left(-\frac{1}{q}\right)\left(-\frac{q}{\sin^2 p}\right) - (\cot p)(\cot p) = \frac{1}{\sin^2 p} - \frac{\cos^2 p}{\sin^2 p} = \frac{1 - \cos^2 p}{\sin^2 p} = 1$$
+   Terbukti kanonik.
+
+2. **Menurunkan $F_1(q, Q)$:**
+   Dari $Q = \ln\left(\frac{\sin p}{q}\right) \implies \sin p = q e^Q \implies p = \arcsin(q e^Q)$.
+   Gunakan aturan $p = \dfrac{\partial F_1}{\partial q}$, lalu integralkan terhadap $q$ (dengan substitusi $u = q e^Q$, $\int \arcsin u\,du = u\arcsin u + \sqrt{1-u^2}$):
+   $$F_1(q, Q) = \int \arcsin(q e^Q)\,dq = q\arcsin(q e^Q) + e^{-Q}\sqrt{1 - q^2 e^{2Q}}$$
+   *(Verifikasi: $-\dfrac{\partial F_1}{\partial Q} = e^{-Q}\sqrt{1 - q^2 e^{2Q}} = \dfrac{\cos p}{e^Q} = q\cot p = P$.)*
+:::
+
+---
+
+## Soal 13: Variabel Kompleks pada Osilator Harmonik
+
+Pertimbangkan transformasi $Q = \mu(q + ip)$ dan $P = \nu(q - ip)$, dengan $\mu$ dan $\nu$ konstanta.
+
+* Tentukan syarat pada $\mu$ dan $\nu$ agar transformasi ini bersifat kanonik (gunakan $\{Q, P\}_{q,p} = 1$).
+* Untuk $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$, tentukan nilai $\mu$ dan $\nu$ pada transformasi $Q = \mu\left(\sqrt{m\omega}\,q + i\frac{p}{\sqrt{m\omega}}\right)$ dan $P = \nu\left(\sqrt{m\omega}\,q - i\frac{p}{\sqrt{m\omega}}\right)$ agar $K(Q, P)$ berbentuk konstanta kali $QP$ dan memenuhi $\{Q,P\} = 1$.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 13"}
+1. **Syarat Kanonik pada $\mu$ dan $\nu$:**
+   $$\{Q, P\}_{q,p} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = \mu(-i\nu) - (i\mu)\nu = -2i\mu\nu = 1 \implies \mu\nu = \frac{i}{2}$$
+
+2. **Aplikasi ke Osilator Harmonik:**
+   Untuk $Q = \mu\left(\sqrt{m\omega}\,q + i\frac{p}{\sqrt{m\omega}}\right)$ dan $P = \nu\left(\sqrt{m\omega}\,q - i\frac{p}{\sqrt{m\omega}}\right)$, Kurung Poisson tetap memberikan:
+   $$\{Q, P\}_{q,p} = -2i\mu\nu = 1 \implies \mu\nu = \frac{i}{2}$$
+   Misalnya dipilih $\mu = \dfrac{1}{\sqrt{2}}$ dan $\nu = \dfrac{i}{\sqrt{2}}$ (atau $\mu = \nu = \sqrt{\frac{i}{2}}$). Kalikan $Q$ dan $P$:
+   $$QP = \mu\nu\left(m\omega q^2 + \frac{p^2}{m\omega}\right) = \frac{i}{2}\cdot\frac{2}{\omega}\left(\frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2\right) = \frac{i}{\omega}H$$
+   Sehingga Hamiltonian baru menjadi:
+   $$K(Q, P) = H = -i\omega QP$$
+:::
+
+---
+
+## Soal 14: Transformasi Kanonik Bergantung Waktu $F_2(q, P, t)$
+
+Sebuah benda bermassa $m$ jatuh bebas vertikal dengan $H(q, p) = \frac{p^2}{2m} + mgq$. Diberikan:
+
+$$
+F_2(q, P, t) = \left(q + \frac{1}{2}gt^2\right)P - mgtq
+$$
+
+* Tentukan hubungan $(q, p) \leftrightarrow (Q, P)$.
+* Hitung Hamiltonian baru $K(Q, P, t) = H + \frac{\partial F_2}{\partial t}$ dan tunjukkan bahwa $Q$ menjadi koordinat siklik.
+* Gunakan Persamaan Kanonik Hamilton untuk $K$ guna menemukan $q(t)$.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 14"}
+1. **Hubungan $(q, p) \leftrightarrow (Q, P)$:**
+   $$p = \frac{\partial F_2}{\partial q} = P - mgt \implies P = p + mgt$$
+   $$Q = \frac{\partial F_2}{\partial P} = q + \frac{1}{2}gt^2 \implies q = Q - \frac{1}{2}gt^2$$
+
+2. **Hamiltonian Baru $K(Q, P, t)$:**
+   $$\frac{\partial F_2}{\partial t} = gtP - mgq$$
+   $$
+   \begin{aligned}
+   K(Q, P, t) &= \frac{(P - mgt)^2}{2m} + mgq + gtP - mgq \\
+              &= \frac{P^2 - 2mgtP + m^2g^2t^2}{2m} + gtP = \frac{P^2}{2m} + \frac{1}{2}mg^2t^2
+   \end{aligned}
+   $$
+   Variabel $Q$ hilang sepenuhnya dari $K$, sehingga $Q$ menjadi **koordinat siklik**.
+
+3. **Solusi Gerak $q(t)$:**
+   * $\dot{P} = -\dfrac{\partial K}{\partial Q} = 0 \implies P = P_0 = p_0$ (konstan, sama dengan momentum awal saat $t=0$).
+   * $\dot{Q} = \dfrac{\partial K}{\partial P} = \dfrac{P}{m} = \dfrac{p_0}{m} = v_0 \implies Q(t) = q_0 + v_0 t$.
+   Kembalikan ke $q(t)$:
+   $$q(t) = Q(t) - \frac{1}{2}gt^2 = q_0 + v_0 t - \frac{1}{2}gt^2$$
+:::

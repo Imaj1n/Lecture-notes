@@ -1,0 +1,89 @@
+---
+title: "Catatan Fisika Teori & Matematika"
+subtitle: "Kumpulan Ringkasan Kuliah, dan Slide Presentasi"
+author: "Alief Hisyam"
+lang: id
+pagetitle: "Catatan Fisika Teori & Matematika"
+title-block-style: none
+toc: true
+---
+
+::: {.oreilly-cover}
+::: {.oreilly-topbar}
+<span>FISIKA TEORI & MATEMATIKA</span>
+<span>EDISI BUKU WEB</span>
+:::
+
+::: {.oreilly-body}
+<div>
+<div class="oreilly-kicker">Seri Catatan Perkuliahan</div>
+<h1 class="oreilly-title">Catatan Fisika Teori &amp; Matematika</h1>
+<div class="oreilly-subtitle">
+Aljabar Lie, Elektrodinamika Relativistik, Mekanika Klasik, Teori Medan Kuantum, dan sebagainya.
+</div>
+<div class="oreilly-meta">
+<strong>Penulis:</strong> Alief Hisyam<br>
+<strong>Format:</strong> Buku Web Interaktif &bull; Mode Terang/Gelap &bull; Ekspor PDF 1-Halaman
+</div>
+</div>
+
+<div class="oreilly-art">
+<img src="cover.png" alt="Ilustrasi sampul buku bergaya O'Reilly">
+</div>
+:::
+
+::: {.oreilly-bottombar}
+<span>ALIEF HISYAM</span>
+<span>GITHUB PAGES</span>
+:::
+:::
+
+## Tentang Buku Web Ini {#tentang}
+
+Selamat datang di arsip catatan perkuliahan **Fisika Teori & Matematika**. Seluruh materi di dalam repositori ini dirangkai menjadi satu buku web terpadu agar mudah dibaca, ditelusuri, dan dicetak.
+
+Tata letak buku ini mengadopsi **gaya tipografi Edward Tufte**: teks utama memakai font serif klasik (*EB Garamond*) dengan lebar kolom baca yang nyaman, catatan pinggir (*margin notes*), serta tabel bergaya *booktabs*. Halaman ini dilengkapi:
+
+- **Dua Sidebar Navigasi**: sidebar kiri untuk berpindah antar mata kuliah dan materi, serta sidebar kanan (*Daftar Isi*) untuk melompat ke sub-bab di halaman yang sedang dibuka.
+- **Mode Gelap (*Dark Mode*)**: gunakan tombol tema di pojok kanan atas untuk beralih antara nuansa kertas gading klasik dan mode gelap yang nyaman di mata.
+- **Ekspor PDF Bergaya Tufte**: gunakan tautan **Format Lain &rarr; PDF** di sidebar kanan untuk mengunduh versi PDF setiap bab.
+
+## Peta Materi & Mata Kuliah {#peta-materi}
+
+::: {.course-grid}
+
+::: {.course-card}
+### 1. Aljabar Lie
+Konsep *root*, *weight*, matriks Cartan, diagram Dynkin, serta representasi tak-tereduksi ($\mathrm{SU}(2)$, $\mathrm{SU}(3)$, $\mathrm{SU}(4)$) dan aplikasi *qutrit*.
+
+[Mulai Membaca &rarr;](01-aljabar-lie/materi/02-root-weight-su2-su4.qmd)
+:::
+
+::: {.course-card}
+### 2. Elektrodinamika (Eldin)
+Transformasi medan elektromagnetik kovarian (Jackson Bab 11), grup Lorentz $SO(1,3)$, dan generator aljabar Lorentz untuk spinor Dirac.
+
+[Mulai Membaca &rarr;](02-eldin/materi/01-pembahasan-kovarian.qmd)
+:::
+
+::: {.course-card}
+### 3. Mekanika Klasik (Meklas)
+Osilasi kecil multi-dimensi, transformasi kanonik osilator tergandeng, osilator teredam Caldirola–Kanai, serta bank soal latihan EAS.
+
+[Mulai Membaca &rarr;](03-meklas/materi/01-osilasi-dan-transformasi-kanonik.qmd)
+:::
+
+::: {.course-card}
+### 4. Teori Medan Kuantum (QFT)
+Solusi persamaan Dirac (ansatz gelombang datar &amp; Fourier), dua jalur penurunan operator tangga fermion, hingga distribusi Fermi–Dirac.
+
+[Mulai Membaca &rarr;](04-qft/01-fondasi-dirac/01-persamaan-dirac-ansatz.qmd)
+:::
+
+:::
+
+## Cara Menggunakan & Mencetak PDF {#cara-pakai}
+
+1. **Navigasi Materi**: Pilih bab atau catatan pada **sidebar kiri**. Materi dengan label *Slide* akan membuka dek presentasi interaktif (RevealJS).
+2. **Daftar Isi Halaman**: Gunakan **sidebar kanan** untuk melihat struktur sub-judul pada halaman aktif.
+3. **Mengunduh PDF**: Klik **PDF** pada bagian **Format Lain** di sidebar kanan untuk mengunduh versi PDF bergaya Tufte dari bab yang sedang dibuka.

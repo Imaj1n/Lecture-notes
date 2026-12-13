@@ -1,0 +1,678 @@
+---
+title: "Aljabar Lie: Root, Weight, Matriks Cartan, dan *Irrep* $\\mathrm{SU}(2)$, $\\mathrm{SU}(3)$, $\\mathrm{SU}(4)$"
+subtitle: "Konsep Dasar, Diagram Root, Penurunan Matriks Cartan, Diagram Dynkin, dan Qutrit"
+author: "Catatan Fisika Matematika"
+lang: id
+format:
+  html:
+    default-image-extension: svg
+  pdf:
+    default-image-extension: pdf
+---
+
+## Konsep Dasar Weight dan Root
+
+Misalkan $|x_n\rangle$ adalah keadaan eigen ke-$n$ dari operator Cartan $H$ dan $T$ adalah operator tangga (*ladder operator*) yang memetakan $|x_n\rangle$ ke keadaan $|x_n'\rangle$:
+
+$$
+\begin{align}
+  H|x_n\rangle &= \lambda_n |x_n\rangle \quad (\text{keadaan ke-}n), \\
+  T|x_n\rangle &= c|x_n'\rangle, \\
+  H|x_n'\rangle &= \lambda_n'|x_n'\rangle.
+\end{align}
+$$
+
+Dengan menggunakan definisi komutator $[H, T] = HT - TH$, aksi $[H, T]$ pada keadaan $|x_n\rangle$ adalah:
+
+$$
+\begin{align}
+  [H, T]|x_n\rangle
+  &= H\underbrace{T|x_n\rangle}_{=c|x_n'\rangle} - T\underbrace{H|x_n\rangle}_{=\lambda_n|x_n\rangle} \nonumber \\
+  &= c\underbrace{H|x_n'\rangle}_{=\lambda_n'|x_n'\rangle} - \lambda_n\underbrace{T|x_n\rangle}_{=c|x_n'\rangle} \nonumber \\
+  &= (\lambda_n' - \lambda_n)\underbrace{c|x_n'\rangle}_{=T|x_n\rangle} \nonumber \\
+  &= (\lambda_n' - \lambda_n)T|x_n\rangle.
+\end{align}
+$$
+
+Dalam bentuk umum (*notasi lain*), operator $T_\alpha$ yang mengubah *weight* sebesar vektor *root* $\alpha$ memenuhi:
+
+::: {.math-box}
+$$
+[H, T_\alpha] = \alpha T_\alpha
+$$
+:::
+
+Untuk kombinasi linear operator Cartan $H_\alpha = \alpha_1 H_1 + \alpha_2 H_2 + \dots = \sum_j \alpha_j H_j$:
+
+$$
+\begin{align}
+  H_\alpha|x_n\rangle
+  &= (\alpha_1 H_1 + \alpha_2 H_2 + \dots)|x_n\rangle \nonumber \\
+  &= \alpha_1\underbrace{(H_1|x_n\rangle)}_{=\mu_1|x_n\rangle} + \alpha_2\underbrace{(H_2|x_n\rangle)}_{=\mu_2|x_n\rangle} + \dots \nonumber \\
+  &= (\alpha_1\mu_1 + \alpha_2\mu_2 + \dots)|x_n\rangle \nonumber \\
+  &= (\vec{\alpha}\cdot\vec{\mu})|x_n\rangle = \lambda_n^\alpha|x_n\rangle.
+\end{align}
+$$
+
+Relasi komutasi umum dengan produk skalar $\langle \alpha, \beta \rangle$ dan definisi operator $E_\alpha$ diberikan oleh:
+
+$$
+\begin{align}
+  [H_\alpha, T_\beta] &= \langle \alpha, \beta \rangle T_\beta = \left(\sum_k \alpha_k \mu_k^{n'} - \sum_j \alpha_j \mu_j^n\right) T_\beta, \\
+  [E_\alpha, E_{-\alpha}] &= H_\alpha.
+\end{align}
+$$
+
+Aksi $H_\alpha$ pada keadaan tergeser $E_\beta|x_i\rangle$ menjadi:
+
+$$
+\begin{align}
+  H_\alpha(E_\beta|x_i\rangle)
+  &= \bigl([H_\alpha, E_\beta] + E_\beta H_\alpha\bigr)|x_i\rangle \nonumber \\
+  &= [H_\alpha, E_\beta]|x_i\rangle + E_\beta\underbrace{H_\alpha|x_i\rangle}_{=\sum_j \alpha_j\mu_j^i|x_i\rangle} \nonumber \\
+  &= \left(\sum_k \beta_k\mu_k^{i'} - \sum_i \alpha_i\mu_i^i + \sum_j \alpha_j\mu_j^i\right) E_\beta|x_i\rangle.
+\end{align}
+$$
+
+Secara ringkas, untuk bentuk $H$:
+
+$$
+H(E_\beta|x_i\rangle) = [H, E_\beta]|x_i\rangle + E_\beta\underbrace{H|x_i\rangle}_{=\mu^i|x_i\rangle}
+\quad\Longrightarrow\quad
+\boxed{H(E_\beta|x_i\rangle) = (\beta + \mu^i)E_\beta|x_i\rangle.}
+$$
+
+Jika masing-masing $H_k|x_k\rangle = \mu_k|x_k\rangle$ untuk $k = 1, 2, \dots, n$, maka **vektor weight** $\vec{\mu}$ dan **vektor root** $\vec{\alpha}_{ij}$ didefinisikan sebagai:
+
+$$
+\vec{\mu} = \begin{pmatrix} \mu_1 \\ \mu_2 \\ \vdots \\ \mu_n \end{pmatrix},
+\qquad
+\vec{\alpha}_{ij} = \vec{\mu}_i - \vec{\mu}_j.
+$$
+
+---
+
+## Aljabar $\mathrm{SU}(3)$: Root dan Weight
+
+Dengan generator $T_j = \frac{1}{2}\lambda_j$ (matriks Gell-Mann $\lambda_j$), operator tangga dan subaljabar Cartan $\mathrm{SU}(3)$ didefinisikan sebagai:
+
+$$
+\begin{align}
+  T_\pm &= T_1 \pm iT_2, & V_\pm &= T_4 \pm iT_5, & U_\pm &= T_6 \pm iT_7, \\
+  H_1 &= T_3, & H_2 &= Y. & &
+\end{align}
+$$
+
+### Relasi Komutasi Operator Tangga
+
+$$
+\begin{align*}
+  [T_+, T_-] &= 2T_3, & [U_+, T_-] &= 0, & [V_+, T_-] &= U_+, \\
+  [T_+, V_+] &= 0, & [U_+, V_+] &= 0, & [V_+, V_-] &= \frac{3}{2}Y + T_3, \\
+  [T_+, V_-] &= -U_-, & [U_+, V_-] &= T_-, & [V_+, U_+] &= 0, \\
+  [T_+, U_+] &= V_+, & [U_+, U_+] &= 0, & [V_+, U_-] &= -T_+, \\
+  [T_+, U_-] &= 0, & [U_+, U_-] &= \frac{3}{2}Y - T_3. & &
+\end{align*}
+$$
+
+### Komutasi dengan Operator Cartan dan Vektor Root
+
+Dari relasi komutasi dengan $H_1 = T_3$ dan $H_2 = Y$, diperoleh pasangan koordinat vektor root $E(\alpha_1, \alpha_2)$:
+
+$$
+\begin{align}
+  [H_1, T_\pm] &= \pm T_\pm, & [H_2, T_\pm] &= 0
+  &\Longrightarrow&\quad T_+ = E(1, 0), \quad T_- = E(-1, 0), \\
+  [H_1, V_\pm] &= \pm\frac{1}{2}V_\pm, & [H_2, V_\pm] &= \pm V_\pm
+  &\Longrightarrow&\quad V_+ = E\!\left(\frac{1}{2}, 1\right), \quad V_- = E\!\left(-\frac{1}{2}, -1\right), \\
+  [H_1, U_\pm] &= \mp\frac{1}{2}U_\pm, & [H_2, U_\pm] &= \pm U_\pm
+  &\Longrightarrow&\quad U_+ = E\!\left(-\frac{1}{2}, 1\right), \quad U_- = E\!\left(\frac{1}{2}, -1\right).
+\end{align}
+$$
+
+### Contoh Perhitungan Komutator dari Penjumlahan Vektor Root
+
+$$
+\begin{align}
+  [T_+, U_+] &= \left[E(1,0),\, E\!\left(-\frac{1}{2}, 1\right)\right] = E\!\left(1 - \frac{1}{2},\, 0 + 1\right) = E\!\left(\frac{1}{2}, 1\right) = V_+, \\
+  [U_+, T_-] &= \left[E\!\left(-\frac{1}{2}, 1\right),\, E(-1,0)\right] \quad (\text{tidak menghasilkan root baru, } = 0), \\
+  [U_+, V_-] &= \left[E\!\left(-\frac{1}{2}, 1\right),\, E\!\left(-\frac{1}{2}, -1\right)\right] = E\!\left(-\frac{1}{2}-\frac{1}{2},\, 1-1\right) = E(-1, 0) = T_-, \\
+  [U_+, U_-] &= \left[E\!\left(-\frac{1}{2}, 1\right),\, E\!\left(\frac{1}{2}, -1\right)\right] = E(0, 0) = \frac{3}{2}Y - T_3, \\
+  [V_+, T_-] &= \left[E\!\left(\frac{1}{2}, 1\right),\, E(-1,0)\right] = E\!\left(\frac{1}{2}-1,\, 1+0\right) = E\!\left(-\frac{1}{2}, 1\right) = U_+, \\
+  [V_+, U_-] &= \left[E\!\left(\frac{1}{2}, 1\right),\, E\!\left(\frac{1}{2}, -1\right)\right] = -E\!\left(\frac{1}{2}+\frac{1}{2},\, 1-1\right) = -E(1, 0) = -T_+.
+\end{align}
+$$
+
+---
+
+## Diagram Vektor Root $\mathrm{SU}(3)$
+
+::: {#fig-su3-roots}
+::: {.figure-container}
+![](../assets/figures/fig_lie_1){fig-align="center"}
+:::
+
+Diagram vektor *root* $\mathrm{SU}(3)$ pada bidang $(T_3, Y)$ beserta aksi komutator antar operator tangga.
+:::
+
+Untuk komponen Cartan sepanjang sumbu diagonal:
+
+$$
+\begin{cases}
+  [T_+, T_-] = 2T_3, \\
+  [V_+, V_-] = 2V_3 = \dfrac{3}{2}Y + T_3, \\
+  [U_+, U_-] = 2U_3 = \dfrac{3}{2}Y - T_3,
+\end{cases}
+\qquad\Longrightarrow\qquad
+[V_+, V_-] - [U_+, U_-] = \left(\frac{3}{2}Y + T_3\right) - \left(\frac{3}{2}Y - T_3\right) = 2T_3.
+$$
+
+---
+
+## Representasi Matriks $3\times 3$, Matriks Cartan, dan Diagram Dynkin $\mathrm{SU}(3)$
+
+### Representasi Fundamental $3 \times 3$
+
+Dalam representasi fundamental $3\times 3$, operator tangga $\mathrm{SU}(3)$ berbentuk:
+
+$$
+\begin{align}
+  T_+ &= \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, &
+  T_- &= \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \\
+  V_+ &= \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, &
+  V_- &= \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 1 & 0 & 0 \end{pmatrix}, \\
+  U_+ &= \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, &
+  U_- &= \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}.
+\end{align}
+$$
+
+Tiga matriks diagonal yang dihasilkan dari komutator pasangan operator tangga adalah:
+
+$$
+\begin{align}
+  [T_+, T_-] &= 2H_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \tilde{H}_a, \\
+  [V_+, V_-] &= H_3 + \sqrt{3}H_8 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix} = \tilde{H}_b, \\
+  [U_+, U_-] &= -H_3 + \sqrt{3}H_8 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix} = \tilde{H}_c.
+\end{align}
+$$
+
+Tabel komutasi $\tilde{H}_a, \tilde{H}_b, \tilde{H}_c$ terhadap keenam operator tangga:
+
+$$
+\begin{align*}
+  [\tilde{H}_a, T_+] &= 2T_+, & [\tilde{H}_b, T_+] &= T_+, & [\tilde{H}_c, T_+] &= -T_+, \\
+  [\tilde{H}_a, T_-] &= -2T_-, & [\tilde{H}_b, T_-] &= -T_-, & [\tilde{H}_c, T_-] &= T_-, \\
+  [\tilde{H}_a, V_+] &= V_+, & [\tilde{H}_b, V_+] &= 2V_+, & [\tilde{H}_c, V_+] &= V_+, \\
+  [\tilde{H}_a, V_-] &= -V_-, & [\tilde{H}_b, V_-] &= -2V_-, & [\tilde{H}_c, V_-] &= -V_-, \\
+  [\tilde{H}_a, U_+] &= -U_+, & [\tilde{H}_b, U_+] &= U_+, & [\tilde{H}_c, U_+] &= 2U_+, \\
+  [\tilde{H}_a, U_-] &= U_-, & [\tilde{H}_b, U_-] &= -U_-, & [\tilde{H}_c, U_-] &= -2U_-.
+\end{align*}
+$$
+
+### Langkah Lengkap Menentukan Matriks Cartan $\mathrm{SU}(3)$
+
+Untuk memperoleh matriks Cartan dari aljabar Lie $\mathrm{SU}(3)$ (yang memiliki *rank* $r = 2$), langkah-langkah sistematisnya adalah sebagai berikut:
+
+#### Langkah 1: Memisahkan Akar Positif dan Negatif serta Memilih *Simple Roots*
+
+Keenam vektor root $\mathrm{SU}(3)$ pada ruang Cartan $(T_3, Y)$ dibagi menjadi himpunan **akar positif** ($\Phi^+$) dan **akar negatif** ($\Phi^-$). Dengan konvensi urutan leksikografis (komponen $Y > 0$, atau jika $Y = 0$ maka $T_3 > 0$), diperoleh:
+
+- **Akar positif ($\Phi^+$):**
+  $$T_+ = (1, 0), \qquad V_+ = \left(\frac{1}{2}, 1\right), \qquad U_+ = \left(-\frac{1}{2}, 1\right).$$
+- **Akar negatif ($\Phi^-$):** $T_- = (-1,0)$, $V_- = (-\frac{1}{2},-1)$, dan $U_- = (\frac{1}{2},-1)$.
+
+Suatu akar positif disebut **simple root** jika akar tersebut **tidak dapat** ditulis sebagai penjumlahan dua akar positif lainnya. Dari diagram root maupun hasil komutator $[T_+, U_+] = V_+$, tampak bahwa:
+
+$$
+V_+ = T_+ + U_+.
+$$
+
+Karena $V_+$ dapat dibentuk dari penjumlahan dua akar positif ($T_+$ dan $U_+$), maka $V_+$ **bukan** *simple root*. Sebaliknya, $T_+$ dan $U_+$ tidak dapat dipecah lagi menjadi penjumlahan akar positif lainnya. Oleh karena itu, pasangan *simple roots* $\mathrm{SU}(3)$ adalah:
+
+$$
+\alpha_1 \longleftrightarrow T_+, \qquad \alpha_2 \longleftrightarrow U_+.
+$$
+
+#### Langkah 2: Memilih Basis Cartan yang Bersesuaian (Basis Chevalley)
+
+Karena *simple roots* yang terpilih adalah $T_+$ dan $U_+$, maka dua generator subaljabar Cartan yang bersesuaian dengannya adalah komutator dari masing-masing pasangan operator tangga tersebut:
+
+$$
+\tilde{H}_1 \equiv \tilde{H}_a = [T_+, T_-] = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix},
+\qquad
+\tilde{H}_2 \equiv \tilde{H}_c = [U_+, U_-] = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}.
+$$
+
+*(Catatan: $\tilde{H}_b = \tilde{H}_a + \tilde{H}_c$ bergantung linear pada $\tilde{H}_a$ dan $\tilde{H}_c$, sehingga hanya dibutuhkan dua generator bebas untuk merentang subaljabar Cartan berdimensi $r = 2$.)*
+
+#### Langkah 3: Menghitung Elemen Matriks Cartan dari Komutator
+
+Dalam basis Chevalley, elemen matriks Cartan $A_{ij}$ ($i, j \in \{1, 2\}$) didefinisikan sebagai nilai eigen dari aksi adjoin $\tilde{H}_i$ terhadap operator tangga *simple root* $E_{\alpha_j}$:
+
+$$
+[\tilde{H}_i, E_{\alpha_j}] = A_{ij} E_{\alpha_j}.
+$$
+
+Berdasarkan tabel komutasi pada bagian sebelumnya:
+
+$$
+\begin{align}
+  [\tilde{H}_a, T_+] &= +2\, T_+ \quad\Longrightarrow\quad A_{11} = 2, \\
+  [\tilde{H}_a, U_+] &= -1\, U_+ \quad\Longrightarrow\quad A_{12} = -1, \\
+  [\tilde{H}_c, T_+] &= -1\, T_+ \quad\Longrightarrow\quad A_{21} = -1, \\
+  [\tilde{H}_c, U_+] &= +2\, U_+ \quad\Longrightarrow\quad A_{22} = 2.
+\end{align}
+$$
+
+Dengan menyusun keempat nilai eigen tersebut ke dalam bentuk matriks $2 \times 2$, diperoleh **matriks Cartan $\mathrm{SU}(3)$**:
+
+::: {.math-box}
+$$
+A = \begin{pmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix} = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}
+$$
+:::
+
+#### Langkah 4: Penurunan Rumus Produk Skalar $A_{ij} = \frac{2\langle \alpha_i, \alpha_j \rangle}{\langle \alpha_i, \alpha_i \rangle}$ dari Konsep Dasar
+
+Rumus geometris matriks Cartan dapat **diturunkan langsung** dari relasi komutasi umum yang telah dirumuskan pada Bagian 1:
+
+$$
+[H_\alpha, E_\beta] = \langle \alpha, \beta \rangle E_\beta, \qquad [E_\alpha, E_{-\alpha}] = H_\alpha.
+$$
+
+Untuk suatu *simple root* $\alpha_i$, kita pilih $\alpha = \alpha_i$ dan $\beta = \alpha_i$:
+
+$$
+[H_{\alpha_i}, E_{\alpha_i}] = \langle \alpha_i, \alpha_i \rangle E_{\alpha_i}.
+$$
+
+Agar diperoleh normalisasi standar $\mathfrak{su}(2)$ pada basis Chevalley (yaitu $[\tilde{H}_i, E_{\alpha_i}] = 2 E_{\alpha_i}$, seperti halnya $[\tilde{H}_a, T_+] = 2T_+$), kita definisikan generator Cartan ternormalisasi $\tilde{H}_i$ dengan membagi $H_{\alpha_i}$ oleh faktor $\frac{1}{2}\langle \alpha_i, \alpha_i \rangle$:
+
+$$
+\tilde{H}_i \equiv \frac{2}{\langle \alpha_i, \alpha_i \rangle} H_{\alpha_i} = \frac{2}{\langle \alpha_i, \alpha_i \rangle} [E_{\alpha_i}, E_{-\alpha_i}].
+$$
+
+Sekarang, substitusikan $\tilde{H}_i$ ke relasi komutasi $[H_{\alpha_i}, E_{\alpha_j}] = \langle \alpha_i, \alpha_j \rangle E_{\alpha_j}$ untuk sembarang *simple root* $\alpha_j$:
+
+$$
+[\tilde{H}_i, E_{\alpha_j}]
+= \left[\frac{2}{\langle \alpha_i, \alpha_i \rangle} H_{\alpha_i},\, E_{\alpha_j}\right]
+= \frac{2}{\langle \alpha_i, \alpha_i \rangle} [H_{\alpha_i}, E_{\alpha_j}]
+= \frac{2\langle \alpha_i, \alpha_j \rangle}{\langle \alpha_i, \alpha_i \rangle} E_{\alpha_j}.
+$$
+
+Dengan membandingkan langsung hasil di atas terhadap definisi elemen matriks Cartan $[\tilde{H}_i, E_{\alpha_j}] = A_{ij} E_{\alpha_j}$, diperoleh rumus umum matriks Cartan:
+
+::: {.math-box}
+$$
+A_{ij} = \frac{2\langle \alpha_i, \alpha_j \rangle}{\langle \alpha_i, \alpha_i \rangle} = 2\,\frac{\|\alpha_j\|}{\|\alpha_i\|}\cos\theta_{ij}
+$$
+:::
+
+Pada $\mathrm{SU}(3)$ dalam basis ortonormal $(H_3, H_8)$, koordinat kedua *simple roots* adalah $\alpha_1 = (1, 0)$ dan $\alpha_2 = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$, sehingga:
+
+$$
+\begin{align*}
+  \langle \alpha_1, \alpha_1 \rangle &= 1^2 + 0^2 = 1, \\
+  \langle \alpha_2, \alpha_2 \rangle &= \left(-\frac{1}{2}\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2 = \frac{1}{4} + \frac{3}{4} = 1, \\
+  \langle \alpha_1, \alpha_2 \rangle &= (1)\!\left(-\frac{1}{2}\right) + (0)\!\left(\frac{\sqrt{3}}{2}\right) = -\frac{1}{2}.
+\end{align*}
+$$
+
+Substitusi ke rumus hasil penurunan di atas menghasilkan:
+
+$$
+A_{11} = \frac{2(1)}{1} = 2, \qquad
+A_{22} = \frac{2(1)}{1} = 2, \qquad
+A_{12} = \frac{2(-1/2)}{1} = -1, \qquad
+A_{21} = \frac{2(-1/2)}{1} = -1,
+$$
+
+dengan sudut antara kedua *simple roots* $\cos\theta_{12} = -\frac{1}{2} \implies \theta_{12} = 120^\circ$.
+
+---
+
+### Konstruksi Diagram Dynkin $\mathrm{SU}(3)$ (Tipe $A_2$)
+
+Diagram Dynkin mengkodekan seluruh informasi geometris matriks Cartan ke dalam graf sederhana dengan aturan berikut:
+
+1. **Jumlah Simpul (*Node*):**
+   Banyaknya simpul sama dengan *rank* aljabar Lie (jumlah *simple roots*). Untuk $\mathrm{SU}(3)$, terdapat **2 simpul**, masing-masing merepresentasikan $\alpha_1$ ($T_+$) dan $\alpha_2$ ($U_+$).
+
+2. **Jumlah Garis Penghubung:**
+   Banyaknya garis yang menghubungkan simpul $i$ dan $j$ ($i \neq j$) diberikan oleh perkalian elemen *off-diagonal*:
+   $$n_{12} = A_{12} \times A_{21} = (-1) \times (-1) = 1.$$
+   (Secara geometris, $n_{12} = 4\cos^2\theta_{12} = 4\cos^2 120^\circ = 4 \cdot \frac{1}{4} = 1$.)
+   Jadi, simpul $\alpha_1$ dan $\alpha_2$ dihubungkan oleh **1 garis tunggal**.
+
+3. **Panjang Relatif Root (Arah Panah):**
+   Rasio kuadrat panjang kedua *simple roots* adalah:
+   $$\frac{\|\alpha_2\|^2}{\|\alpha_1\|^2} = \frac{A_{12}}{A_{21}} = \frac{-1}{-1} = 1.$$
+   Karena $\|\alpha_1\| = \|\alpha_2\|$ (kedua *root* sama panjang / *simply-laced*), garis penghubung **tidak diberi panah** dan kedua simpul digambar identik.
+
+::: {#fig-su3-dynkin}
+::: {.figure-container}
+![](../assets/figures/fig_lie_2){fig-align="center"}
+:::
+
+Kiri: Pemilihan *simple roots* $\alpha_1 = T_+$ dan $\alpha_2 = U_+$ yang membentuk sudut $120^\circ$ (sedangkan $V_+ = \alpha_1 + \alpha_2$). Kanan: Diagram Dynkin tipe $A_2$ untuk aljabar Lie $\mathrm{SU}(3)$.
+:::
+
+---
+
+## Perluasan ke Aljabar $\mathrm{SU}(4)$
+
+Pada $\mathrm{SU}(4)$ terdapat $15$ generator dengan $3$ generator Cartan ($H_3 = \frac{1}{2}\lambda_3$, $H_8 = \frac{1}{2}\lambda_8$, $H_{15} = \frac{1}{2}\lambda_{15}$) dan $6$ pasang operator tangga:
+
+$$
+\begin{align}
+  T_\pm^1 &= \frac{1}{2}(\lambda_1 \pm i\lambda_2), & T_\pm^2 &= \frac{1}{2}(\lambda_9 \pm i\lambda_{10}), \\
+  V_\pm^1 &= \frac{1}{2}(\lambda_4 \pm i\lambda_5), & V_\pm^2 &= \frac{1}{2}(\lambda_{11} \pm i\lambda_{12}), \\
+  U_\pm^1 &= \frac{1}{2}(\lambda_6 \pm i\lambda_7), & U_\pm^2 &= \frac{1}{2}(\lambda_{13} \pm i\lambda_{14}).
+\end{align}
+$$
+
+### Komutator dan Vektor Root 3D $(H_3, H_8, H_{15})$
+
+| Operator | $[H_3, \cdot]$ | $[H_8, \cdot]$ | $[H_{15}, \cdot]$ | Vektor Root |
+|:---|:---:|:---:|:---:|:---|
+| $T_\pm^1$ | $\pm 1$ | $0$ | $0$ | $T_+^1 = \alpha(1,\, 0,\, 0),\quad T_-^1 = \alpha(-1,\, 0,\, 0)$ |
+| $V_\pm^1$ | $\pm\frac{1}{2}$ | $\pm\frac{\sqrt{3}}{2}$ | $0$ | $V_+^1 = \alpha\!\left(\frac{1}{2},\, \frac{1}{2}\sqrt{3},\, 0\right),\quad V_-^1 = \alpha\!\left(-\frac{1}{2},\, -\frac{1}{2}\sqrt{3},\, 0\right)$ |
+| $U_\pm^1$ | $\mp\frac{1}{2}$ | $\pm\frac{\sqrt{3}}{2}$ | $0$ | $U_+^1 = \alpha\!\left(-\frac{1}{2},\, \frac{1}{2}\sqrt{3},\, 0\right),\quad U_-^1 = \alpha\!\left(\frac{1}{2},\, -\frac{1}{2}\sqrt{3},\, 0\right)$ |
+| $T_\pm^2$ | $\pm\frac{1}{2}$ | $\pm\frac{1}{2\sqrt{3}}$ | $\pm\frac{2}{\sqrt{6}}$ | $T_+^2 = \alpha\!\left(\frac{1}{2},\, \frac{1}{2\sqrt{3}},\, \frac{2}{\sqrt{6}}\right),\quad T_-^2 = \alpha\!\left(-\frac{1}{2},\, -\frac{1}{2\sqrt{3}},\, -\frac{2}{\sqrt{6}}\right)$ |
+| $V_\pm^2$ | $\mp\frac{1}{2}$ | $\pm\frac{1}{2\sqrt{3}}$ | $\pm\frac{2}{\sqrt{6}}$ | $V_+^2 = \alpha\!\left(-\frac{1}{2},\, \frac{1}{2\sqrt{3}},\, \frac{2}{\sqrt{6}}\right),\quad V_-^2 = \alpha\!\left(\frac{1}{2},\, -\frac{1}{2\sqrt{3}},\, -\frac{2}{\sqrt{6}}\right)$ |
+| $U_\pm^2$ | $0$ | $\mp\frac{1}{\sqrt{3}}$ | $\pm\frac{2}{\sqrt{6}}$ | $U_+^2 = \alpha\!\left(0,\, -\frac{1}{\sqrt{3}},\, \frac{2}{\sqrt{6}}\right),\quad U_-^2 = \alpha\!\left(0,\, \frac{1}{\sqrt{3}},\, -\frac{2}{\sqrt{6}}\right)$ |
+
+: Nilai eigen komutator $[H_k, X_\pm]$ dan vektor *root* $\mathrm{SU}(4)$ (dengan faktor skala $\alpha$). {#tbl-su4-roots}
+
+### Diagram Ruang Root 3D $(H_3, H_8, H_{15})$
+
+::: {#fig-su4-roots}
+::: {.figure-container}
+![](../assets/figures/fig_lie_3){fig-align="center"}
+:::
+
+Proyeksi vektor *root* subruang $\mathrm{SU}(3)$ ($T_\pm^1, V_\pm^1, U_\pm^1$) pada bidang $H_{15}=0$ di dalam ruang Cartan 3D $(H_3, H_8, H_{15})$ milik $\mathrm{SU}(4)$.
+:::
+
+### Representasi $4 \times 4$, Matriks Cartan, dan Diagram Dynkin $\mathrm{SU}(4)$
+
+Dengan cara yang persis sama seperti pada $\mathrm{SU}(3)$, kita dapat menurunkan matriks Cartan $\mathrm{SU}(4)$ (yang memiliki *rank* $r = 3$) langsung dari komutator matriks fundamental $4 \times 4$ maupun dari produk skalar vektor *root* 3D.
+
+#### Langkah 1: Memilih *Simple Roots* ($\alpha_1, \alpha_2, \alpha_3$)
+
+Keenam akar positif ($\Phi^+$) pada $\mathrm{SU}(4)$ adalah $T_+^1, V_+^1, U_+^1, T_+^2, V_+^2, U_+^2$ (dengan urutan leksikografis komponen $H_{15} > 0$, atau jika $H_{15}=0$ maka $H_8 > 0$, dan seterusnya). Dari penjumlahan vektor *root* pada @tbl-su4-roots, terlihat bahwa tiga akar positif dapat dibentuk dari penjumlahan akar positif lainnya:
+
+$$
+\begin{align}
+  V_+^1 &= T_+^1 + U_+^1, \\
+  V_+^2 &= U_+^1 + U_+^2, \\
+  T_+^2 &= T_+^1 + U_+^1 + U_+^2.
+\end{align}
+$$
+
+Oleh karena itu, $V_+^1$, $V_+^2$, dan $T_+^2$ **bukan** *simple roots*. Tiga akar positif yang tidak dapat diuraikan lagi menjadi penjumlahan akar positif lainnya—yakni pasangan **simple roots** $\mathrm{SU}(4)$—adalah:
+
+$$
+\alpha_1 \longleftrightarrow T_+^1, \qquad \alpha_2 \longleftrightarrow U_+^1, \qquad \alpha_3 \longleftrightarrow U_+^2.
+$$
+
+#### Langkah 2: Representasi Matriks $4 \times 4$ dan Basis Cartan Chevalley
+
+Dalam representasi fundamental $4 \times 4$, pasangan operator tangga untuk ketiga *simple roots* tersebut berbentuk:
+
+$$
+\begin{align}
+  T_+^1 &= \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, &
+  T_-^1 &= \begin{pmatrix} 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \\
+  U_+^1 &= \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, &
+  U_-^1 &= \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \\
+  U_+^2 &= \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}, &
+  U_-^2 &= \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{pmatrix}.
+\end{align}
+$$
+
+Komutator dari masing-masing pasangan menghasilkan tiga matriks diagonal bebas yang membentuk **basis Cartan Chevalley** ($\tilde{H}_1, \tilde{H}_2, \tilde{H}_3$):
+
+$$
+\begin{align}
+  \tilde{H}_1 &= [T_+^1, T_-^1] = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \\
+  \tilde{H}_2 &= [U_+^1, U_-^1] = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \\
+  \tilde{H}_3 &= [U_+^2, U_-^2] = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}.
+\end{align}
+$$
+
+#### Langkah 3: Menghitung Elemen Matriks Cartan dari Komutator
+
+Dengan menghitung $[\tilde{H}_i, E_{\alpha_j}] = A_{ij} E_{\alpha_j}$ untuk $i, j \in \{1, 2, 3\}$:
+
+$$
+\begin{align*}
+  [\tilde{H}_1, T_+^1] &= +2\, T_+^1, & [\tilde{H}_1, U_+^1] &= -1\, U_+^1, & [\tilde{H}_1, U_+^2] &= 0, \\
+  [\tilde{H}_2, T_+^1] &= -1\, T_+^1, & [\tilde{H}_2, U_+^1] &= +2\, U_+^1, & [\tilde{H}_2, U_+^2] &= -1\, U_+^2, \\
+  [\tilde{H}_3, T_+^1] &= 0, & [\tilde{H}_3, U_+^1] &= -1\, U_+^1, & [\tilde{H}_3, U_+^2] &= +2\, U_+^2.
+\end{align*}
+$$
+
+Menyusun seluruh koefisien nilai eigen tersebut ke dalam matriks $3 \times 3$ menghasilkan **matriks Cartan $\mathrm{SU}(4)$**:
+
+::: {.math-box}
+$$
+A = \begin{pmatrix}
+  2 & -1 & 0 \\
+  -1 & 2 & -1 \\
+  0 & -1 & 2
+\end{pmatrix}
+$$
+:::
+
+#### Langkah 4: Verifikasi Geometris via Produk Skalar 3D
+
+Dari @tbl-su4-roots (dengan skala $\alpha = 1$), ketiga vektor *simple roots* dalam ruang 3D $(H_3, H_8, H_{15})$ adalah:
+
+$$
+\alpha_1 = (1, 0, 0), \qquad
+\alpha_2 = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right), \qquad
+\alpha_3 = \left(0, -\frac{1}{\sqrt{3}}, \frac{2}{\sqrt{6}}\right).
+$$
+
+Panjang kuadrat masing-masing *simple root* bernilai sama:
+
+$$
+\langle \alpha_1, \alpha_1 \rangle = 1, \qquad
+\langle \alpha_2, \alpha_2 \rangle = \frac{1}{4} + \frac{3}{4} = 1, \qquad
+\langle \alpha_3, \alpha_3 \rangle = \frac{1}{3} + \frac{4}{6} = 1.
+$$
+
+Sedangkan produk skalar silangnya adalah:
+
+$$
+\begin{align*}
+  \langle \alpha_1, \alpha_2 \rangle &= -\frac{1}{2} \quad (\theta_{12} = 120^\circ), \\
+  \langle \alpha_2, \alpha_3 \rangle &= \left(\frac{\sqrt{3}}{2}\right)\!\left(-\frac{1}{\sqrt{3}}\right) = -\frac{1}{2} \quad (\theta_{23} = 120^\circ), \\
+  \langle \alpha_1, \alpha_3 \rangle &= 0 \quad (\theta_{13} = 90^\circ,\ \text{ortogonal}).
+\end{align*}
+$$
+
+Substitusi ke $A_{ij} = \frac{2\langle \alpha_i, \alpha_j \rangle}{\langle \alpha_i, \alpha_i \rangle}$ memberikan $A_{11}=A_{22}=A_{33}=2$, $A_{12}=A_{21}=A_{23}=A_{32}=-1$, dan $A_{13}=A_{31}=0$, yang identik dengan hasil komutator matriks.
+
+#### Diagram Dynkin $\mathrm{SU}(4)$ (Tipe $A_3$)
+
+Berdasarkan matriks Cartan $A$:
+
+- Terdapat **3 simpul** ($\alpha_1, \alpha_2, \alpha_3$) sesuai *rank* $\mathrm{SU}(4) = 3$.
+- Jumlah garis penghubung:
+  - $n_{12} = A_{12}A_{21} = (-1)(-1) = 1$ garis antara $\alpha_1$ dan $\alpha_2$.
+  - $n_{23} = A_{23}A_{32} = (-1)(-1) = 1$ garis antara $\alpha_2$ dan $\alpha_3$.
+  - $n_{13} = A_{13}A_{31} = 0$ (tidak terhubung langsung).
+- Karena $\|\alpha_1\| = \|\alpha_2\| = \|\alpha_3\|$, tidak ada panah pada garis penghubung.
+
+::: {#fig-su4-dynkin}
+::: {.figure-container}
+![](../assets/figures/fig_lie_4){fig-align="center"}
+:::
+
+Diagram Dynkin tipe $A_3$ untuk aljabar Lie $\mathrm{SU}(4)$ dengan tiga *simple roots* sama panjang.
+:::
+
+
+---
+
+## Aljabar Lie Sederhana, Ideal, dan Semi-Sederhana
+
+Misalkan $\mathfrak{g}$ adalah sebuah aljabar Lie yang dibentuk oleh himpunan generatornya. Sebuah subruang $\mathfrak{h} \subseteq \mathfrak{g}$ disebut **ideal** apabila komutator antara sembarang elemen aljabar $\mathfrak{g}$ dan elemen subruang $\mathfrak{h}$ selalu kembali berada di dalam $\mathfrak{h}$:
+
+$$
+[\mathfrak{g}, \mathfrak{h}] \subseteq \mathfrak{h}.
+$$
+
+Berdasarkan keberadaan idealnya, aljabar Lie non-Abelian diklasifikasikan sebagai berikut:
+
+- **Aljabar Sederhana (*Simple Algebra*):** Aljabar Lie non-Abelian yang *tidak memiliki ideal* selain ideal trivial $\{0\}$ dan aljabar itu sendiri.
+- **Aljabar Semi-Sederhana (*Semisimple Algebra*):** Aljabar Lie yang dapat dinyatakan sebagai penjumlahan langsung (*direct sum*) dari satu atau lebih aljabar sederhana:
+  $$
+  \mathfrak{g} = \mathfrak{g}_1 \oplus \mathfrak{g}_2 \oplus \dots \oplus \mathfrak{g}_k \qquad (k \ge 1).
+  $$
+  Setiap aljabar sederhana merupakan kasus khusus $k=1$, sehingga setiap aljabar sederhana otomatis bersifat semi-sederhana.
+
+### Contoh Uji Ideal pada $\mathrm{SU}(2)$
+
+Aljabar $\mathfrak{su}(2)$ memiliki tiga generator $J_x, J_y, J_z$ dengan relasi $[J_i, J_j] = i\epsilon_{ijk}J_k$. Jika kita mencoba memilih subruang nontrivial $\mathfrak{h} = \operatorname{span}\{J_z\}$, maka komutatornya dengan generator lain adalah:
+
+$$
+[J_x, J_z] = -iJ_y \notin \mathfrak{h}, \qquad [J_y, J_z] = iJ_x \notin \mathfrak{h}.
+$$
+
+Karena hasilnya keluar dari $\mathfrak{h}$, maka $\mathfrak{h}$ bukan ideal. Tidak ada subruang nontrivial di $\mathfrak{su}(2)$ yang tertutup terhadap komutator dengan seluruh $\mathfrak{su}(2)$, sehingga $\mathfrak{su}(2)$ adalah aljabar sederhana.
+
+### Klasifikasi $\mathrm{SU}(2)$, $\mathrm{SU}(3)$, $\mathrm{SO}(3)$, dan Dekomposisi $\mathrm{SO}(4)$
+
+@tbl-klasifikasi merangkum sifat sederhana dan semi-sederhana untuk empat aljabar matriks utama.
+
+| Grup / Aljabar | Struktur Aljabar | Sederhana | Semi-Sederhana |
+|:---|:---|:---:|:---:|
+| $\mathrm{SU}(2)$ | $\mathfrak{su}(2)$ ($1$ suku, $3$ generator) | Ya | Ya |
+| $\mathrm{SU}(3)$ | $\mathfrak{su}(3)$ ($1$ suku, $8$ generator) | Ya | Ya |
+| $\mathrm{SO}(3)$ | $\mathfrak{so}(3) \cong \mathfrak{su}(2)$ ($1$ suku, $3$ generator) | Ya | Ya |
+| $\mathrm{SO}(4)$ | $\mathfrak{so}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ ($2$ suku, $6$ generator) | Tidak | Ya |
+
+: Perbandingan sifat sederhana dan semi-sederhana beberapa aljabar Lie. {#tbl-klasifikasi}
+
+Untuk $\mathrm{SO}(n)$, jumlah generatornya adalah $\frac{1}{2}n(n-1)$. Pada $n=4$, terdapat $\frac{1}{2}(4)(3) = 6$ generator rotasi pada bidang dua sumbu, misalnya generator rotasi bidang $1\text{-}2$:
+
+$$
+M_{12} =
+\begin{pmatrix}
+0 & -i & 0 & 0 \\
+i & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}.
+$$
+
+Keenam generator tersebut dapat dikelompokkan menjadi generator rotasi subruang 3D $L_i = \frac{1}{2}\epsilon_{ijk}M_{jk}$ dan generator yang melibatkan sumbu ke-4 $K_i = M_{i4}$ ($i=1,2,3$), dengan relasi:
+
+$$
+[L_i, L_j] = i\epsilon_{ijk}L_k, \qquad [L_i, K_j] = i\epsilon_{ijk}K_k, \qquad [K_i, K_j] = i\epsilon_{ijk}L_k.
+$$
+
+Dengan membentuk kombinasi linear $A_i = \frac{1}{2}(L_i + K_i)$ dan $B_i = \frac{1}{2}(L_i - K_i)$, kedua himpunan generator terpisah menjadi dua ideal yang saling berkomutasi:
+
+$$
+[A_i, A_j] = i\epsilon_{ijk}A_k, \qquad [B_i, B_j] = i\epsilon_{ijk}B_k, \qquad [A_i, B_j] = 0.
+$$
+
+Oleh karena itu, $\mathfrak{so}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ bukan aljabar sederhana, melainkan semi-sederhana.
+
+---
+
+## Representasi Tak Tereduksi (*Irrep*) pada $\mathrm{SU}(2)$
+
+Suatu representasi pada ruang vektor $V$ disebut **tak tereduksi** (*irreducible representation* / *irrep*) apabila tidak terdapat subruang invarian $W \subseteq V$ selain subruang trivial $W = \{0\}$ dan $W = V$.
+
+Untuk $\mathrm{SU}(2)$, dimensi *irrep* diberikan oleh $d = 2j + 1$. Pada kasus fundamental $j = \frac{1}{2}$ ($d = 2$) dengan basis $|0\rangle = \binom{1}{0}$ dan $|1\rangle = \binom{0}{1}$, generator dan operator tangganya adalah:
+
+$$
+J_x = \frac{1}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+J_y = \frac{1}{2}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+J_z = \frac{1}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \quad
+J_+ = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad
+J_- = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}.
+$$
+
+Aksi operator tangga $J_+ |1\rangle = |0\rangle$, $J_- |0\rangle = |1\rangle$, serta $J_+|0\rangle = J_-|1\rangle = 0$ menghubungkan kedua basis secara langsung (@fig-su2-irrep), sehingga tidak ada subruang invarian nontrivial.
+
+::: {#fig-su2-irrep}
+::: {.figure-container}
+![](../assets/figures/fig_lie_5){fig-align="center"}
+:::
+
+Diagram transisi *irrep* $\mathrm{SU}(2)$ untuk $j = 1/2$ ($d = 2$).
+:::
+
+---
+
+## Sistem *Irrep* $\mathrm{SU}(3)$ pada Qutrit: $T, U, V$, $(p, q)$, dan Dimensi $d$
+
+Pada sistem qutrit berbasis $\{|0\rangle, |1\rangle, |2\rangle\}$, aljabar $\mathfrak{su}(3)$ memiliki tiga pasang operator tangga yang masing-masing membentuk subaljabar $\mathfrak{su}(2)$:
+
+- $T_-$ menurunkan $|0\rangle \to |1\rangle$ (dan memusnahkan $|1\rangle, |2\rangle$),
+- $U_-$ menurunkan $|1\rangle \to |2\rangle$ (dan memusnahkan $|0\rangle, |2\rangle$),
+- $V_-$ menurunkan $|0\rangle \to |2\rangle$ (yang secara aljabar terkait dengan $[T_-, U_-]$).
+
+Setiap *irrep* $\mathrm{SU}(3)$ dibangun dari satu **state bobot tertinggi** (*highest-weight state*, $|\psi_{\mathrm{hw}}\rangle$) di pojok kiri atas diagram, yaitu keadaan yang dimusnahkan oleh semua operator naik ($T_+ = U_+ = V_+ = 0$). Dari $|\psi_{\mathrm{hw}}\rangle$ tersebut:
+
+1. **$p$** adalah jumlah langkah maksimum yang dibangkitkan oleh generator $T_-$ sebelum menjadi nol ($T_-^{p+1}|\psi_{\mathrm{hw}}\rangle = 0$).
+2. **$q$** adalah jumlah langkah maksimum yang dibangkitkan oleh generator $U_-$ sebelum menjadi nol ($U_-^{q+1}|\psi_{\mathrm{hw}}\rangle = 0$).
+3. **$d$** adalah jumlah seluruh vektor basis independen yang dibangkitkan oleh aksi berulang operator tangga $T_-, U_-,$ dan $V_-$ dari $|\psi_{\mathrm{hw}}\rangle$.
+
+::: {.takeaway-box}
+**Rumus Dimensi Weyl $\mathrm{SU}(3)$:** Untuk setiap *irrep* berlabel $(p, q)$, total vektor yang dibangkitkan selalu memenuhi
+$$d(p, q) = \frac{1}{2}(p + 1)(q + 1)(p + q + 2).$$
+:::
+
+| Sistem | Sub-ruang / *Irrep* | HWS ($|\psi_{\mathrm{hw}}\rangle$) | $(p, q)$ | Dimensi ($d$) |
+|:---|:---|:---|:---:|:---:|
+| 1 Qutrit | Fundamental ($\mathbf{3}$) | $|0\rangle$ | $(1, 0)$ | $3$ |
+| 2 Qutrit | Simetris ($\mathbf{6}$) | $|00\rangle$ | $(2, 0)$ | $6$ |
+| 2 Qutrit | Antisimetris ($\mathbf{\bar{3}}$) | $\frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$ | $(0, 1)$ | $3$ |
+| 3 Qutrit | Simetris penuh / Decuplet ($\mathbf{10}$) | $|000\rangle$ | $(3, 0)$ | $10$ |
+| 3 Qutrit | Campuran / Octet pertama ($\mathbf{8}_A$) | $\frac{1}{\sqrt{2}}(|010\rangle - |100\rangle)$ | $(1, 1)$ | $8$ |
+| 3 Qutrit | Campuran / Octet kedua ($\mathbf{8}_S$) | $\frac{1}{\sqrt{6}}(2|001\rangle - |010\rangle - |100\rangle)$ | $(1, 1)$ | $8$ |
+| 3 Qutrit | Antisimetris penuh / Singlet ($\mathbf{1}$) | $\frac{1}{\sqrt{6}}\sum \epsilon_{ijk}|ijk\rangle$ | $(0, 0)$ | $1$ |
+
+: Daftar *irrep* $\mathrm{SU}(3)$ untuk sistem 1, 2, dan 3 qutrit. {#tbl-su3-irrep}
+
+### Diagram *Irrep* 1 Qutrit dan 2 Qutrit
+
+Pada 1 qutrit ($\mathbf{3}$), $T_-$ melangkah sekali ($|0\rangle \to |1\rangle$, $p=1$) sementara $U_-|0\rangle = 0$ ($q=0$), menghasilkan $d=3$. Pada 2 qutrit ($\mathbf{3} \otimes \mathbf{3} = \mathbf{6} \oplus \mathbf{\bar{3}}$), sub-ruang simetris memiliki $p=2, q=0, d=6$, sedangkan sub-ruang antisimetris memiliki $|\psi_{\mathrm{hw}}\rangle = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$ dengan $T_-|\psi_{\mathrm{hw}}\rangle = 0$ dan 1 langkah $U_-$, sehingga $(p,q) = (0,1)$ dan $d=3$ (@fig-1-2-qutrit).
+
+::: {#fig-1-2-qutrit}
+::: {.figure-container}
+![](../assets/figures/fig_lie_6){fig-align="center"}
+:::
+
+Diagram *irrep* $\mathrm{SU}(3)$ untuk sistem 1 qutrit dan 2 qutrit.
+:::
+
+### Diagram 3 Qutrit: Decuplet ($\mathbf{10}$) dan Dua Octet ($\mathbf{8}_A, \mathbf{8}_S$)
+
+Untuk sistem 3 qutrit, perkalian tensornya terurai menjadi $\mathbf{3} \otimes \mathbf{3} \otimes \mathbf{3} = \mathbf{10} \oplus \mathbf{8}_A \oplus \mathbf{8}_S \oplus \mathbf{1}$. Sub-ruang simetris penuh membentuk **Decuplet** ($\mathbf{10}$) dengan $(p,q)=(3,0)$ dan $d=10$ (@fig-decuplet).
+
+::: {#fig-decuplet}
+::: {.figure-container}
+![](../assets/figures/fig_lie_7){fig-align="center"}
+:::
+
+3 Qutrit — Sub-ruang Simetris Penuh (Decuplet $\mathbf{10}$) dengan $p=3, q=0, d=10$.
+:::
+
+Sementara itu, dua sub-ruang simetri campuran membentuk dua **Octet** ($\mathbf{8}_A$ dari $\mathbf{\bar{3}} \otimes \mathbf{3}$ yang antisimetris terhadap pertukaran qutrit $1 \leftrightarrow 2$, dan $\mathbf{8}_S$ dari $\mathbf{6} \otimes \mathbf{3}$ yang simetris terhadap pertukaran qutrit $1 \leftrightarrow 2$). Keduanya memiliki $p=1, q=1$, dan $d=8$ dengan pusat heksagon berdegenerasi dua dimensi (@fig-octets).
+
+::: {#fig-octets}
+::: {.figure-container}
+![](../assets/figures/fig_lie_8){fig-align="center"}
+:::
+
+3 Qutrit — Dua Octet ($\mathbf{8}_A$ dan $\mathbf{8}_S$) dengan $p=1, q=1, d=8$.
+:::

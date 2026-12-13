@@ -1,0 +1,432 @@
+---
+title: "Solusi Medan Dirac serta Operator Tangga"
+subtitle: "Alief Hisyam"
+lang: id
+format:
+  revealjs:
+    theme: simple
+    css: custom.css
+    width: 1280
+    height: 720
+    margin: 0.04
+    slide-number: true
+    transition: slide
+    embed-resources: true
+    html-math-method: mathjax
+    scrollable: true
+---
+
+## <span class="step-badge">1</span> Medan Klein-Gordon & Syarat Komutator
+
+Tinjau **Persamaan Klein-Gordon** untuk medan skalar kompleks $\phi(x)$ (boson spin-$0$):
+
+::: {.box-blue}
+$$
+(\Box + m^2)\phi(x) = (\partial_t^2 - \nabla^2 + m^2)\phi(x) = 0
+$$
+:::
+
+Pada kuantisasi kanonik, kita terapkan syarat **komutator waktu-sama**:
+
+::: {.box-purple}
+$$
+[\phi(t,\mathbf{x}), \dot{\phi}^\dagger(t,\mathbf{y})] = i\delta^{(3)}(\mathbf{x}-\mathbf{y})
+$$
+$$
+[\phi(t,\mathbf{x}), \phi(t,\mathbf{y})] = [\dot{\phi}^\dagger(t,\mathbf{x}), \dot{\phi}^\dagger(t,\mathbf{y})] = 0
+$$
+:::
+
+---
+
+## Hasil di Klein-Gordon: Operator Tangga Bosonik
+
+Dengan ekspansi gelombang datar ($E_{\mathbf{p}} = \sqrt{\mathbf{p}^2 + m^2}$):
+
+::: {.box-blue}
+$$
+\phi(t,\mathbf{x}) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}} \left( \hat{a}_{\mathbf{p}} e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} + \hat{c}_{\mathbf{p}}^\dagger e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+:::
+
+Syarat komutator $[\phi, \dot{\phi}^\dagger] = i\delta^{(3)}(\mathbf{x}-\mathbf{y})$ menghasilkan **operator tangga dengan aljabar komutator**:
+
+::: {.box-green}
+$$
+[\hat{a}_{\mathbf{p}}, \hat{a}_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})
+$$
+$$
+[\hat{c}_{\mathbf{p}}, \hat{c}_{\mathbf{q}}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})
+$$
+:::
+
+---
+
+## <span class="step-badge">2</span> Beralih ke Medan Dirac: Pertanyaan Pemicu
+
+Sekarang kita beralih ke **Persamaan Dirac** untuk partikel spin-$1/2$, di mana $\psi(x)$ adalah **spinor 4-komponen**:
+
+::: {.box-purple}
+$$
+(i\gamma^\mu \partial_\mu - m)\psi(x) = 0
+$$
+:::
+
+::: {.box-amber}
+::: {.box-title}
+Pertanyaan Kunci
+:::
+Jika pada medan Dirac kita terapkan syarat **komutator** yang serupa dengan Klein-Gordon:
+$$
+[\psi_\alpha(t,\mathbf{x}), \psi_\beta^\dagger(t,\mathbf{y})] \stackrel{?}{=} \delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})
+$$
+**Apa yang akan terjadi pada operator tangga dan energi sistemnya?**
+:::
+
+Untuk menjawabnya secara tuntas, kita cari terlebih dahulu solusi persamaan Dirac menggunakan **ansatz gelombang datar**.
+
+---
+
+## <span class="step-badge">3</span> Solusi Persamaan Dirac: Ansatz Gelombang Datar {.smaller}
+
+Dalam representasi Dirac-Pauli, matriks $\gamma^\mu$ berbentuk blok $2\times 2$:
+$$
+\gamma^0 = \begin{pmatrix} I_2 & 0 \\ 0 & -I_2 \end{pmatrix}, \qquad
+\gamma^i = \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0 \end{pmatrix} \quad (i = 1, 2, 3)
+$$
+
+Definisikan **notasi Feynman slash** untuk momentum 4-vektor $p^\mu = (p^0, \mathbf{p}) = (p^0, p^1, p^2, p^3)$:
+
+::: {.box-blue}
+$$
+\not{p} \equiv \gamma^\mu p_\mu = \gamma^0 p^0 - \gamma^1 p^1 - \gamma^2 p^2 - \gamma^3 p^3 = \gamma^0 p^0 - \boldsymbol{\gamma}\cdot\mathbf{p}
+$$
+:::
+
+Substitusikan **dua ansatz gelombang datar** ke $(i\gamma^\mu \partial_\mu - m)\psi(x) = 0$:
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.box-purple}
+::: {.box-title}
+1. Ansatz Frekuensi Positif
+:::
+$$\psi^{(+)}(x) = u(p)\,e^{-ip\cdot x}$$
+Hasil substitusi:
+$$(\not{p} - m)u(p) = 0$$
+:::
+:::
+::: {.column width="50%"}
+::: {.box-purple}
+::: {.box-title}
+2. Ansatz Frekuensi Negatif
+:::
+$$\psi^{(-)}(x) = v(p)\,e^{+ip\cdot x}$$
+Hasil substitusi:
+$$(-\not{p} - m)v(p) = 0$$
+atau ekivalen dengan:
+$$(\not{p} + m)v(p) = 0$$
+:::
+:::
+::::
+
+---
+
+## Mengapa Dikalikan $(\not{p} \pm m)$? (Tinjauan Matriks $4\times 4$) {.smaller}
+
+Selama masih memuat $\gamma^\mu$, $(\not{p} - m)$ adalah **matriks $4\times 4$** terkopel, bukan skalar.
+
+::: {.box-red}
+::: {.box-title}
+Sebelum dikali $(\not{p} + m)$ — Matriks Terkopel $4\times 4$
+:::
+$$
+\begin{pmatrix}
+p^0 - m & 0 & -p^3 & -p^1 + ip^2 \\
+0 & p^0 - m & -p^1 - ip^2 & p^3 \\
+p^3 & p^1 - ip^2 & -p^0 - m & 0 \\
+p^1 + ip^2 & -p^3 & 0 & -p^0 - m
+\end{pmatrix}
+\begin{pmatrix} u_1 \\ u_2 \\ u_3 \\ u_4 \end{pmatrix}
+=
+\begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+$$
+:::
+
+::: {.box-green}
+::: {.box-title}
+Sesudah dikali $(\not{p} + m)$ dari kiri — Matriks Diagonal Identitas
+:::
+Karena $\{\gamma^\mu,\gamma^\nu\} = 2g^{\mu\nu}I_4 \implies \not{p}^2 = p^2 I_4$, maka $(\not{p} + m)(\not{p} - m) = (p^2 - m^2)I_4$:
+$$
+\begin{pmatrix}
+p^2 - m^2 & 0 & 0 & 0 \\
+0 & p^2 - m^2 & 0 & 0 \\
+0 & 0 & p^2 - m^2 & 0 \\
+0 & 0 & 0 & p^2 - m^2
+\end{pmatrix}
+\begin{pmatrix} u_1 \\ u_2 \\ u_3 \\ u_4 \end{pmatrix}
+=
+\begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+$$
+Dari setiap baris diperoleh $(p^2 - m^2)u_a = 0$, sehingga:
+$$
+E_{\mathbf{p}} = \sqrt{\mathbf{p}^2 + m^2}
+$$
+:::
+
+---
+
+## Solusi Eksplisit Spinor $u_s(\mathbf{p})$ {.smaller}
+
+Setelah mendapat $p^0 = E_{\mathbf{p}}$, kita kembali ke persamaan matriks asli $(\not{p} - m)u_s(\mathbf{p}) = 0$ dalam blok $2\times 2$ dengan $u_s = \begin{pmatrix} \phi \\ \chi \end{pmatrix}$:
+
+::: {.box-blue}
+$$
+\begin{pmatrix}
+(E_{\mathbf{p}} - m)I_2 & -\boldsymbol{\sigma}\cdot\mathbf{p} \\
+\boldsymbol{\sigma}\cdot\mathbf{p} & -(E_{\mathbf{p}} + m)I_2
+\end{pmatrix}
+\begin{pmatrix} \phi \\ \chi \end{pmatrix} = 0
+$$
+Dari baris kedua diperoleh hubungan komponen bawah terhadap komponen atas:
+$$
+(\boldsymbol{\sigma}\cdot\mathbf{p})\phi - (E_{\mathbf{p}} + m)\chi = 0
+\implies
+\chi = \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\phi
+$$
+:::
+
+Pilih dua vektor basis spin-1/2 ortonormal $\xi_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ dan $\xi_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ ($\xi_s^\dagger\xi_r = \delta_{sr}$), serta normalisasi $\phi = \sqrt{E_{\mathbf{p}} + m}\,\xi_s$:
+
+::: {.box-purple}
+$$
+u_s(\mathbf{p}) = \sqrt{E_{\mathbf{p}} + m}
+\begin{pmatrix}
+\xi_s \\
+\dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\xi_s
+\end{pmatrix}
+\qquad (s = 1, 2)
+$$
+:::
+
+---
+
+## Solusi Eksplisit Spinor $v_s(\mathbf{p})$ {.smaller}
+
+Dengan cara yang sama, kita selesaikan persamaan matriks asli $(\not{p} + m)v_s(\mathbf{p}) = 0$ dalam blok $2\times 2$ dengan $v_s = \begin{pmatrix} \phi \\ \chi \end{pmatrix}$:
+
+::: {.box-blue}
+$$
+\begin{pmatrix}
+(E_{\mathbf{p}} + m)I_2 & -\boldsymbol{\sigma}\cdot\mathbf{p} \\
+\boldsymbol{\sigma}\cdot\mathbf{p} & -(E_{\mathbf{p}} - m)I_2
+\end{pmatrix}
+\begin{pmatrix} \phi \\ \chi \end{pmatrix} = 0
+$$
+Dari baris pertama diperoleh hubungan komponen atas terhadap komponen bawah:
+$$
+(E_{\mathbf{p}} + m)\phi - (\boldsymbol{\sigma}\cdot\mathbf{p})\chi = 0
+\implies
+\phi = \frac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\chi
+$$
+:::
+
+Pilih dua vektor basis spin-1/2 ortonormal $\eta_s$ ($\eta_s^\dagger\eta_r = \delta_{sr}$, misalnya $\eta_1 = \binom{1}{0}, \eta_2 = \binom{0}{1}$ atau konvensi konjugasi muatan $\eta_1 = \binom{0}{1}, \eta_2 = -\binom{1}{0}$) dan normalisasi $\chi = \sqrt{E_{\mathbf{p}} + m}\,\eta_s$:
+
+::: {.box-purple}
+$$
+v_s(\mathbf{p}) = \sqrt{E_{\mathbf{p}} + m}
+\begin{pmatrix}
+\dfrac{\boldsymbol{\sigma}\cdot\mathbf{p}}{E_{\mathbf{p}} + m}\eta_s \\
+\eta_s
+\end{pmatrix}
+\qquad (s = 1, 2)
+$$
+:::
+
+---
+
+## Ortogonalitas Spinor & Solusi Umum $\psi(t,\mathbf{x})$ {.smaller}
+
+Menggunakan $(\boldsymbol{\sigma}\cdot\mathbf{p})^2 = \mathbf{p}^2 I_2 = (E_{\mathbf{p}}^2 - m^2)I_2$, spinor $u_s(\mathbf{p})$ dan $v_s(\mathbf{p})$ memenuhi relasi ortogonalitas:
+
+::: {.box-blue}
+$$
+u_s^\dagger(\mathbf{p}) u_r(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{sr}
+$$
+$$
+v_s^\dagger(\mathbf{p}) v_r(\mathbf{p}) = 2E_{\mathbf{p}}\delta_{sr}
+$$
+$$
+u_s^\dagger(\mathbf{p}) v_r(-\mathbf{p}) = 0
+$$
+:::
+
+Superposisi umum persamaan Dirac atas seluruh momentum $\mathbf{p} \in \mathbb{R}^3$ dan spin $s = 1, 2$:
+
+::: {.box-purple}
+$$
+\psi(t, \mathbf{x}) = \int \frac{d^3p}{(2\pi)^3 \sqrt{2E_{\mathbf{p}}}} \sum_{s=1}^{2} \left( \hat{b}_{\mathbf{p},s} u_s(\mathbf{p}) e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} + \hat{d}_{\mathbf{p},s}^\dagger v_s(\mathbf{p}) e^{+i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} \right)
+$$
+:::
+
+---
+
+## <span class="step-badge">4</span> Kuantisasi Medan Dirac $\implies$ Relasi Antikomutator {.smaller}
+
+Terapkan aturan **antikomutator kanonik waktu-sama** pada medan spinor:
+$$
+\{\psi_\alpha(t,\mathbf{x}), \psi_\beta^\dagger(t,\mathbf{y})\} = \delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y}), \qquad
+\{\psi_\alpha, \psi_\beta\} = \{\psi_\alpha^\dagger, \psi_\beta^\dagger\} = 0
+$$
+
+Melalui inversi Fourier menggunakan ortogonalitas spinor:
+$$
+\hat{b}_{\mathbf{p},s} = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} u_s^\dagger(\mathbf{p})\psi(t,\mathbf{x}), \qquad
+\hat{d}_{\mathbf{p},s}^\dagger = \frac{1}{\sqrt{2E_{\mathbf{p}}}} \int d^3x \, e^{-i(E_{\mathbf{p}}t - \mathbf{p}\cdot\mathbf{x})} v_s^\dagger(\mathbf{p})\psi(t,\mathbf{x})
+$$
+
+Hitung $\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\}$ secara eksplisit:
+$$
+\begin{aligned}
+\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\}
+&= \frac{1}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \int d^3x \int d^3y \, e^{i(E_{\mathbf{p}}-E_{\mathbf{q}})t} e^{-i(\mathbf{p}\cdot\mathbf{x} - \mathbf{q}\cdot\mathbf{y})} \sum_{\alpha,\beta=1}^4 u_{s,\alpha}^\dagger(\mathbf{p}) \underbrace{\{\psi_\alpha(t,\mathbf{x}), \psi_\beta^\dagger(t,\mathbf{y})\}}_{\delta_{\alpha\beta}\delta^{(3)}(\mathbf{x}-\mathbf{y})} u_{r,\beta}(\mathbf{q}) \\
+&= \frac{1}{2E_{\mathbf{p}}} (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q}) \left(u_s^\dagger(\mathbf{p}) u_r(\mathbf{p})\right) = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\,\delta_{sr}
+\end{aligned}
+$$
+
+::: {.box-green}
+$$
+\{\hat{b}_{\mathbf{p},s}, \hat{b}_{\mathbf{q},r}^\dagger\} = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}
+$$
+$$
+\{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\} = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}
+$$
+:::
+*(Seluruh antikomutator lain seperti $\{\hat{b}, \hat{b}\}, \{\hat{d}, \hat{d}\}, \{\hat{b}, \hat{d}\}, \{\hat{b}, \hat{d}^\dagger\}$ bernilai $0$.)*
+
+---
+
+## <span class="step-badge">5</span> Menyatakan Hamiltonian $H$ dalam Operator Tangga {.smaller}
+
+Dari $i\partial_t \psi = h_D \psi$ (dengan $h_D = -i\boldsymbol{\alpha}\cdot\nabla + \beta m$), aksi $h_D$ pada kedua gelombang datar adalah:
+$$
+h_D \left(u_s(\mathbf{p})e^{-ip\cdot x}\right) = +E_{\mathbf{p}} u_s(\mathbf{p})e^{-ip\cdot x}, \qquad
+h_D \left(v_s(\mathbf{p})e^{+ip\cdot x}\right) = -E_{\mathbf{p}} v_s(\mathbf{p})e^{+ip\cdot x}
+$$
+
+Substitusikan $\psi^\dagger$ dan $h_D\psi$ ke dalam $H = \int d^3x \, \psi^\dagger \, h_D \psi$:
+$$
+\begin{aligned}
+H &= \int \frac{d^3p}{(2\pi)^3} \frac{d^3q}{(2\pi)^3} \sum_{r,s=1}^{2} \frac{E_{\mathbf{p}}}{\sqrt{4E_{\mathbf{p}}E_{\mathbf{q}}}} \Bigg[
+\hat{b}_{\mathbf{q},r}^\dagger \hat{b}_{\mathbf{p},s} \, u_r^\dagger(\mathbf{q}) u_s(\mathbf{p}) \, e^{i(E_{\mathbf{q}}-E_{\mathbf{p}})t} \int d^3x \, e^{i(\mathbf{p}-\mathbf{q})\cdot\mathbf{x}} \\
+&\qquad - \hat{d}_{\mathbf{q},r} \hat{d}_{\mathbf{p},s}^\dagger \, v_r^\dagger(\mathbf{q}) v_s(\mathbf{p}) \, e^{-i(E_{\mathbf{q}}-E_{\mathbf{p}})t} \int d^3x \, e^{-i(\mathbf{p}-\mathbf{q})\cdot\mathbf{x}} \\
+&\qquad - \hat{b}_{\mathbf{q},r}^\dagger \hat{d}_{\mathbf{p},s}^\dagger \, u_r^\dagger(\mathbf{q}) v_s(\mathbf{p}) \, e^{i(E_{\mathbf{q}}+E_{\mathbf{p}})t} \int d^3x \, e^{-i(\mathbf{p}+\mathbf{q})\cdot\mathbf{x}} \\
+&\qquad + \hat{d}_{\mathbf{q},r} \hat{b}_{\mathbf{p},s} \, v_r^\dagger(\mathbf{q}) u_s(\mathbf{p}) \, e^{-i(E_{\mathbf{q}}+E_{\mathbf{p}})t} \int d^3x \, e^{i(\mathbf{p}+\mathbf{q})\cdot\mathbf{x}} \Bigg]
+\end{aligned}
+$$
+
+- Dua suku silang ($\hat{b}^\dagger\hat{d}^\dagger, \hat{d}\hat{b}$) menghasilkan $\delta^{(3)}(\mathbf{p}+\mathbf{q}) \implies \mathbf{q}=-\mathbf{p}$, lalu $u_r^\dagger(-\mathbf{p})v_s(\mathbf{p}) = 0$ (**lenyap**).
+- Dua suku diagonal menghasilkan $\delta^{(3)}(\mathbf{p}-\mathbf{q}) \implies \mathbf{q}=\mathbf{p}$, dan $u_r^\dagger u_s = v_r^\dagger v_s = 2E_{\mathbf{p}}\delta_{rs}$:
+
+::: {.box-amber}
+$$
+H = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} \;\mathbf{-}\; \hat{d}_{\mathbf{p},s} \hat{d}_{\mathbf{p},s}^\dagger \right)
+$$
+:::
+
+---
+
+## Bukti Bahwa $\hat{b}^\dagger, \hat{d}^\dagger$ Benar-Benar Operator Tangga {.smaller}
+
+Balikkan urutan $-\hat{d}_{\mathbf{p},s}\hat{d}_{\mathbf{p},s}^\dagger$ menggunakan relasi antikomutator $\{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\} = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}$ pada $\mathbf{q} = \mathbf{p}, r = s$, yakni $-\hat{d}_{\mathbf{p},s}\hat{d}_{\mathbf{p},s}^\dagger = +\hat{d}_{\mathbf{p},s}^\dagger\hat{d}_{\mathbf{p},s} - (2\pi)^3\delta^{(3)}(0)$:
+
+::: {.box-green}
+$$
+H = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} + \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} \right) + E_0
+$$
+$$
+E_0 = -\sum_{s=1}^2 \int d^3p \, E_{\mathbf{p}} \delta^{(3)}(0)
+$$
+:::
+
+Hitung komutator $[H, \hat{b}_{\mathbf{p},s}^\dagger]$ menggunakan identitas $[AB, C] = A\{B, C\} - \{A, C\}B$:
+$$
+\begin{aligned}
+[H, \hat{b}_{\mathbf{p},s}^\dagger]
+&= \int \frac{d^3q}{(2\pi)^3} \sum_{r=1}^{2} E_{\mathbf{q}} \left( \hat{b}_{\mathbf{q},r}^\dagger \underbrace{\{\hat{b}_{\mathbf{q},r}, \hat{b}_{\mathbf{p},s}^\dagger\}}_{(2\pi)^3\delta^{(3)}(\mathbf{q}-\mathbf{p})\delta_{rs}} - \underbrace{\{\hat{b}_{\mathbf{q},r}^\dagger, \hat{b}_{\mathbf{p},s}^\dagger\}}_{0} \hat{b}_{\mathbf{q},r} \right) = +E_{\mathbf{p}} \hat{b}_{\mathbf{p},s}^\dagger
+\end{aligned}
+$$
+
+Dengan cara yang sama, untuk operator muatan $Q = \int \frac{d^3p}{(2\pi)^3}\sum_s (\hat{b}_{\mathbf{p},s}^\dagger\hat{b}_{\mathbf{p},s} - \hat{d}_{\mathbf{p},s}^\dagger\hat{d}_{\mathbf{p},s})$:
+$$
+[H, \hat{b}_{\mathbf{p},s}^\dagger] = +E_{\mathbf{p}}\hat{b}_{\mathbf{p},s}^\dagger, \quad
+[H, \hat{d}_{\mathbf{p},s}^\dagger] = +E_{\mathbf{p}}\hat{d}_{\mathbf{p},s}^\dagger, \qquad
+[Q, \hat{b}_{\mathbf{p},s}^\dagger] = +\hat{b}_{\mathbf{p},s}^\dagger, \quad
+[Q, \hat{d}_{\mathbf{p},s}^\dagger] = -\hat{d}_{\mathbf{p},s}^\dagger
+$$
+$\implies$ $\hat{b}_{\mathbf{p},s}^\dagger$ dan $\hat{d}_{\mathbf{p},s}^\dagger$ terbukti merupakan **operator tangga** yang menaikkan energi sistem sebesar $+E_{\mathbf{p}}$.
+
+---
+
+## <span class="step-badge">6</span> Implikasi: Mengapa Wajib Antikomutator? {.smaller}
+
+Dari penurunan Langkah 5, persamaan Dirac orde satu ($i\partial_t \psi = h_D\psi$) selalu menghasilkan tanda minus pada suku antipartikel:
+$$
+H = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} \;\mathbf{-}\; \hat{d}_{\mathbf{p},s} \hat{d}_{\mathbf{p},s}^\dagger \right)
+$$
+
+::: {.box-red}
+::: {.box-title}
+1. Jika Memaksakan KOMUTATOR: $[\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger] = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}$
+:::
+Maka $\hat{d}_{\mathbf{p},s}\hat{d}_{\mathbf{p},s}^\dagger = +\hat{d}_{\mathbf{p},s}^\dagger\hat{d}_{\mathbf{p},s} + (2\pi)^3\delta^{(3)}(0)$. Substitusi ke $H$ membuat tanda minus di depan antipartikel **tetap bertahan**:
+$$
+H_{\text{komutator}} = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} \;\mathbf{-}\; \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} \right) - \sum_{s=1}^2 \int d^3p \, E_{\mathbf{p}} \delta^{(3)}(0)
+$$
+Setiap penciptaan antipartikel oleh $\hat{d}_{\mathbf{p},s}^\dagger$ **menurunkan energi** sebesar $-E_{\mathbf{p}}$. Karena okupasi bosonik tidak terbatas, energi jatuh ke **$H_{\text{komutator}} \to -\infty$** (vakum runtuh!).
+:::
+
+::: {.box-green}
+::: {.box-title}
+2. Jika Menggunakan ANTIKOMUTATOR: $\{\hat{d}_{\mathbf{p},s}, \hat{d}_{\mathbf{q},r}^\dagger\} = (2\pi)^3\delta^{(3)}(\mathbf{p}-\mathbf{q})\delta_{sr}$
+:::
+Maka $-\hat{d}_{\mathbf{p},s}\hat{d}_{\mathbf{p},s}^\dagger = +\hat{d}_{\mathbf{p},s}^\dagger\hat{d}_{\mathbf{p},s} - (2\pi)^3\delta^{(3)}(0)$. Tanda minus **berbalik menjadi positif**:
+$$
+H_{\text{antikomutator}} = \int \frac{d^3p}{(2\pi)^3} \sum_{s=1}^{2} E_{\mathbf{p}} \left( \hat{b}_{\mathbf{p},s}^\dagger \hat{b}_{\mathbf{p},s} \;\mathbf{+}\; \hat{d}_{\mathbf{p},s}^\dagger \hat{d}_{\mathbf{p},s} \right) - \sum_{s=1}^2 \int d^3p \, E_{\mathbf{p}} \delta^{(3)}(0)
+$$
+Baik partikel maupun antipartikel membawa **energi positif** $+E_{\mathbf{p}}$, vakum $|0\rangle$ **stabil**, dan otomatis berlaku **Prinsip Larangan Pauli**: $\{\hat{b}_{\mathbf{p},s}^\dagger, \hat{b}_{\mathbf{p},s}^\dagger\} = 0 \implies (\hat{b}_{\mathbf{p},s}^\dagger)^2 = 0$.
+:::
+
+---
+
+## <span class="step-badge">7</span> Pembatasan Okupasi & Distribusi Fermi-Dirac {.smaller}
+
+Dari aljabar antikomutator $\{\hat{a}_i, \hat{a}_j^\dagger\} = \delta_{ij}$, operator bilangan partikel pada mode $i$ adalah $\hat{n}_i = \hat{a}_i^\dagger \hat{a}_i$.
+
+::: {.box-blue}
+::: {.box-title}
+1. Nilai Eigen Okupasi Terkunci di $\{0, 1\}$
+:::
+Kuadratkan $\hat{n}_i$ dan gunakan $\hat{a}_i \hat{a}_i^\dagger = 1 - \hat{a}_i^\dagger \hat{a}_i$:
+$$
+\hat{n}_i^2 = \hat{a}_i^\dagger (\hat{a}_i \hat{a}_i^\dagger) \hat{a}_i = \hat{a}_i^\dagger (1 - \hat{a}_i^\dagger \hat{a}_i) \hat{a}_i = \hat{a}_i^\dagger \hat{a}_i - \underbrace{(\hat{a}_i^\dagger)^2}_{0}\underbrace{(\hat{a}_i)^2}_{0} = \hat{n}_i
+$$
+$$
+\hat{n}_i(\hat{n}_i - 1) = 0 \implies n_i = 0 \text{ atau } n_i = 1
+$$
+:::
+
+::: {.box-purple}
+::: {.box-title}
+2. Penurunan Distribusi Statistik Fermi-Dirac
+:::
+Dalam ansambel kanonik agung (suhu $T$, $\beta = \frac{1}{k_B T}$, energi mode $\epsilon_i$, potensial kimia $\mu$), penjumlahan hanya berjalan dari $n_i = 0$ sampai $n_i = 1$:
+$$
+\mathcal{Z}_i = \operatorname{Tr}\left(e^{-\beta (\epsilon_i - \mu)\hat{n}_i}\right) = \sum_{n_i=0}^{1} e^{-\beta (\epsilon_i - \mu)n_i} = 1 + e^{-\beta (\epsilon_i - \mu)}
+$$
+$$
+\langle \hat{n}_i \rangle = \frac{1}{\mathcal{Z}_i} \sum_{n_i=0}^{1} n_i e^{-\beta (\epsilon_i - \mu)n_i} = \frac{e^{-\beta (\epsilon_i - \mu)}}{1 + e^{-\beta (\epsilon_i - \mu)}} = \frac{1}{e^{\beta (\epsilon_i - \mu)} + 1}
+$$
+:::
