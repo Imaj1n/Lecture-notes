@@ -1,0 +1,336 @@
+---
+title: "Aljabar Lie Sederhana, Ideal, Semi-Sederhana, *Irrep* Qutrit & *Young Tableaux*"
+subtitle: "Klasifikasi Aljabar, Representasi Tak Tereduksi SU(2)–SU(4), dan Pembacaan Diagram dengan Young Tableaux"
+format:
+  html:
+    default-image-extension: svg
+  pdf:
+    default-image-extension: pdf
+---
+
+## Aljabar Lie Sederhana, Ideal, dan Semi-Sederhana
+
+Misalkan $\mathfrak{g}$ adalah sebuah aljabar Lie yang dibentuk oleh himpunan generatornya. Sebuah subruang $\mathfrak{h} \subseteq \mathfrak{g}$ disebut **ideal** apabila komutator antara sembarang elemen aljabar $\mathfrak{g}$ dan elemen subruang $\mathfrak{h}$ selalu kembali berada di dalam $\mathfrak{h}$:
+
+$$
+[\mathfrak{g}, \mathfrak{h}] \subseteq \mathfrak{h}.
+$$
+
+Berdasarkan keberadaan idealnya, aljabar Lie non-Abelian diklasifikasikan sebagai berikut:
+
+- **Aljabar Sederhana (*Simple Algebra*):** Aljabar Lie non-Abelian yang *tidak memiliki ideal* selain ideal trivial $\{0\}$ dan aljabar itu sendiri.
+- **Aljabar Semi-Sederhana (*Semisimple Algebra*):** Aljabar Lie yang dapat dinyatakan sebagai penjumlahan langsung (*direct sum*) dari satu atau lebih aljabar sederhana:
+  $$
+  \mathfrak{g} = \mathfrak{g}_1 \oplus \mathfrak{g}_2 \oplus \dots \oplus \mathfrak{g}_k \qquad (k \ge 1).
+  $$
+  Setiap aljabar sederhana merupakan kasus khusus $k=1$, sehingga setiap aljabar sederhana otomatis bersifat semi-sederhana.
+
+### Contoh Uji Ideal pada $\mathrm{SU}(2)$
+
+Aljabar $\mathfrak{su}(2)$ memiliki tiga generator $J_x, J_y, J_z$ dengan relasi $[J_i, J_j] = i\epsilon_{ijk}J_k$. Jika kita mencoba memilih subruang nontrivial $\mathfrak{h} = \operatorname{span}\{J_z\}$, maka komutatornya dengan generator lain adalah:
+
+$$
+[J_x, J_z] = -iJ_y \notin \mathfrak{h}, \qquad [J_y, J_z] = iJ_x \notin \mathfrak{h}.
+$$
+
+Karena hasilnya keluar dari $\mathfrak{h}$, maka $\mathfrak{h}$ bukan ideal. Tidak ada subruang nontrivial di $\mathfrak{su}(2)$ yang tertutup terhadap komutator dengan seluruh $\mathfrak{su}(2)$, sehingga $\mathfrak{su}(2)$ adalah aljabar sederhana.
+
+### Klasifikasi $\mathrm{SU}(2)$, $\mathrm{SU}(3)$, $\mathrm{SO}(3)$, dan Dekomposisi $\mathrm{SO}(4)$
+
+@tbl-klasifikasi merangkum sifat sederhana dan semi-sederhana untuk empat aljabar matriks utama.
+
+| Grup / Aljabar | Struktur Aljabar | Sederhana | Semi-Sederhana |
+|:---|:---|:---:|:---:|
+| $\mathrm{SU}(2)$ | $\mathfrak{su}(2)$ ($1$ suku, $3$ generator) | Ya | Ya |
+| $\mathrm{SU}(3)$ | $\mathfrak{su}(3)$ ($1$ suku, $8$ generator) | Ya | Ya |
+| $\mathrm{SO}(3)$ | $\mathfrak{so}(3) \cong \mathfrak{su}(2)$ ($1$ suku, $3$ generator) | Ya | Ya |
+| $\mathrm{SO}(4)$ | $\mathfrak{so}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ ($2$ suku, $6$ generator) | Tidak | Ya |
+
+: Perbandingan sifat sederhana dan semi-sederhana beberapa aljabar Lie. {#tbl-klasifikasi}
+
+Untuk $\mathrm{SO}(n)$, jumlah generatornya adalah $\frac{1}{2}n(n-1)$. Pada $n=4$, terdapat $\frac{1}{2}(4)(3) = 6$ generator rotasi pada bidang dua sumbu, misalnya generator rotasi bidang $1\text{-}2$:
+
+$$
+M_{12} =
+\begin{pmatrix}
+0 & -i & 0 & 0 \\
+i & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}.
+$$
+
+Keenam generator tersebut dapat dikelompokkan menjadi generator rotasi subruang 3D $L_i = \frac{1}{2}\epsilon_{ijk}M_{jk}$ dan generator yang melibatkan sumbu ke-4 $K_i = M_{i4}$ ($i=1,2,3$), dengan relasi:
+
+$$
+[L_i, L_j] = i\epsilon_{ijk}L_k, \qquad [L_i, K_j] = i\epsilon_{ijk}K_k, \qquad [K_i, K_j] = i\epsilon_{ijk}L_k.
+$$
+
+Dengan membentuk kombinasi linear $A_i = \frac{1}{2}(L_i + K_i)$ dan $B_i = \frac{1}{2}(L_i - K_i)$, kedua himpunan generator terpisah menjadi dua ideal yang saling berkomutasi:
+
+$$
+[A_i, A_j] = i\epsilon_{ijk}A_k, \qquad [B_i, B_j] = i\epsilon_{ijk}B_k, \qquad [A_i, B_j] = 0.
+$$
+
+Oleh karena itu, $\mathfrak{so}(4) \cong \mathfrak{su}(2) \oplus \mathfrak{su}(2)$ bukan aljabar sederhana, melainkan semi-sederhana.
+
+---
+
+## Representasi Tak Tereduksi (*Irrep*) pada $\mathrm{SU}(2)$
+
+Suatu representasi pada ruang vektor $V$ disebut **tak tereduksi** (*irreducible representation* / *irrep*) apabila tidak terdapat subruang invarian $W \subseteq V$ selain subruang trivial $W = \{0\}$ dan $W = V$.
+
+Untuk $\mathrm{SU}(2)$, dimensi *irrep* diberikan oleh $d = 2j + 1$. Pada kasus fundamental $j = \frac{1}{2}$ ($d = 2$) dengan basis $|0\rangle = \binom{1}{0}$ dan $|1\rangle = \binom{0}{1}$, generator dan operator tangganya adalah:
+
+$$
+J_x = \frac{1}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+J_y = \frac{1}{2}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+J_z = \frac{1}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \quad
+J_+ = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad
+J_- = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}.
+$$
+
+Aksi operator tangga $J_+ |1\rangle = |0\rangle$, $J_- |0\rangle = |1\rangle$, serta $J_+|0\rangle = J_-|1\rangle = 0$ menghubungkan kedua basis secara langsung (@fig-su2-irrep), sehingga tidak ada subruang invarian nontrivial.
+
+::: {#fig-su2-irrep}
+::: {.figure-container}
+![](../assets/figures/fig_lie_5){fig-align="center"}
+:::
+
+Diagram transisi *irrep* $\mathrm{SU}(2)$ untuk $j = 1/2$ ($d = 2$).
+:::
+
+---
+
+## Sistem *Irrep* $\mathrm{SU}(3)$ pada Qutrit: $T, U, V$, $(p, q)$, dan Dimensi $d$
+
+Pada sistem qutrit berbasis $\{|0\rangle, |1\rangle, |2\rangle\}$, aljabar $\mathfrak{su}(3)$ memiliki tiga pasang operator tangga yang masing-masing membentuk subaljabar $\mathfrak{su}(2)$:
+
+- $T_-$ menurunkan $|0\rangle \to |1\rangle$ (dan memusnahkan $|1\rangle, |2\rangle$),
+- $U_-$ menurunkan $|1\rangle \to |2\rangle$ (dan memusnahkan $|0\rangle, |2\rangle$),
+- $V_-$ menurunkan $|0\rangle \to |2\rangle$ (yang secara aljabar terkait dengan $[T_-, U_-]$).
+
+Setiap *irrep* $\mathrm{SU}(3)$ dibangun dari satu **state bobot tertinggi** (*highest-weight state*, $|\psi_{\mathrm{hw}}\rangle$) di pojok kiri atas diagram, yaitu keadaan yang dimusnahkan oleh semua operator naik ($T_+ = U_+ = V_+ = 0$). Dari $|\psi_{\mathrm{hw}}\rangle$ tersebut:
+
+1. **$p$** adalah jumlah langkah maksimum yang dibangkitkan oleh generator $T_-$ sebelum menjadi nol ($T_-^{p+1}|\psi_{\mathrm{hw}}\rangle = 0$).
+2. **$q$** adalah jumlah langkah maksimum yang dibangkitkan oleh generator $U_-$ sebelum menjadi nol ($U_-^{q+1}|\psi_{\mathrm{hw}}\rangle = 0$).
+3. **$d$** adalah jumlah seluruh vektor basis independen yang dibangkitkan oleh aksi berulang operator tangga $T_-, U_-,$ dan $V_-$ dari $|\psi_{\mathrm{hw}}\rangle$.
+
+::: {.takeaway-box}
+**Rumus Dimensi Weyl $\mathrm{SU}(3)$:** Untuk setiap *irrep* berlabel $(p, q)$, total vektor yang dibangkitkan selalu memenuhi
+$$d(p, q) = \frac{1}{2}(p + 1)(q + 1)(p + q + 2).$$
+:::
+
+| Sistem | Sub-ruang / *Irrep* | HWS ($|\psi_{\mathrm{hw}}\rangle$) | $(p, q)$ | Dimensi ($d$) |
+|:---|:---|:---|:---:|:---:|
+| 1 Qutrit | Fundamental ($\mathbf{3}$) | $|0\rangle$ | $(1, 0)$ | $3$ |
+| 2 Qutrit | Simetris ($\mathbf{6}$) | $|00\rangle$ | $(2, 0)$ | $6$ |
+| 2 Qutrit | Antisimetris ($\mathbf{\bar{3}}$) | $\frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$ | $(0, 1)$ | $3$ |
+| 3 Qutrit | Simetris penuh / Decuplet ($\mathbf{10}$) | $|000\rangle$ | $(3, 0)$ | $10$ |
+| 3 Qutrit | Campuran / Octet pertama ($\mathbf{8}_A$) | $\frac{1}{\sqrt{2}}(|010\rangle - |100\rangle)$ | $(1, 1)$ | $8$ |
+| 3 Qutrit | Campuran / Octet kedua ($\mathbf{8}_S$) | $\frac{1}{\sqrt{6}}(2|001\rangle - |010\rangle - |100\rangle)$ | $(1, 1)$ | $8$ |
+| 3 Qutrit | Antisimetris penuh / Singlet ($\mathbf{1}$) | $\frac{1}{\sqrt{6}}\sum \epsilon_{ijk}|ijk\rangle$ | $(0, 0)$ | $1$ |
+
+: Daftar *irrep* $\mathrm{SU}(3)$ untuk sistem 1, 2, dan 3 qutrit. {#tbl-su3-irrep}
+
+### Diagram *Irrep* 1 Qutrit dan 2 Qutrit
+
+Pada 1 qutrit ($\mathbf{3}$), $T_-$ melangkah sekali ($|0\rangle \to |1\rangle$, $p=1$) sementara $U_-|0\rangle = 0$ ($q=0$), menghasilkan $d=3$. Pada 2 qutrit ($\mathbf{3} \otimes \mathbf{3} = \mathbf{6} \oplus \mathbf{\bar{3}}$), sub-ruang simetris memiliki $p=2, q=0, d=6$, sedangkan sub-ruang antisimetris memiliki $|\psi_{\mathrm{hw}}\rangle = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$ dengan $T_-|\psi_{\mathrm{hw}}\rangle = 0$ dan 1 langkah $U_-$, sehingga $(p,q) = (0,1)$ dan $d=3$ (@fig-1-2-qutrit).
+
+::: {#fig-1-2-qutrit}
+::: {.figure-container}
+![](../assets/figures/fig_lie_6){fig-align="center"}
+:::
+
+Diagram *irrep* $\mathrm{SU}(3)$ untuk sistem 1 qutrit dan 2 qutrit.
+:::
+
+### Diagram 3 Qutrit: Decuplet ($\mathbf{10}$) dan Dua Octet ($\mathbf{8}_A, \mathbf{8}_S$)
+
+Untuk sistem 3 qutrit, perkalian tensornya terurai menjadi $\mathbf{3} \otimes \mathbf{3} \otimes \mathbf{3} = \mathbf{10} \oplus \mathbf{8}_A \oplus \mathbf{8}_S \oplus \mathbf{1}$. Sub-ruang simetris penuh membentuk **Decuplet** ($\mathbf{10}$) dengan $(p,q)=(3,0)$ dan $d=10$ (@fig-decuplet).
+
+::: {#fig-decuplet}
+::: {.figure-container}
+![](../assets/figures/fig_lie_7){fig-align="center"}
+:::
+
+3 Qutrit — Sub-ruang Simetris Penuh (Decuplet $\mathbf{10}$) dengan $p=3, q=0, d=10$.
+:::
+
+Sementara itu, dua sub-ruang simetri campuran membentuk dua **Octet** ($\mathbf{8}_A$ dari $\mathbf{\bar{3}} \otimes \mathbf{3}$ yang antisimetris terhadap pertukaran qutrit $1 \leftrightarrow 2$, dan $\mathbf{8}_S$ dari $\mathbf{6} \otimes \mathbf{3}$ yang simetris terhadap pertukaran qutrit $1 \leftrightarrow 2$). Keduanya memiliki $p=1, q=1$, dan $d=8$ dengan pusat heksagon berdegenerasi dua dimensi (@fig-octets).
+
+::: {#fig-octets}
+::: {.figure-container}
+![](../assets/figures/fig_lie_8){fig-align="center"}
+:::
+
+3 Qutrit — Dua Octet ($\mathbf{8}_A$ dan $\mathbf{8}_S$) dengan $p=1, q=1, d=8$.
+:::
+
+---
+
+## Menyatakan *Irrep* Qutrit dengan *Young Tableaux*
+
+Diagram transisi operator tangga pada @fig-1-2-qutrit, @fig-decuplet, dan @fig-octets menunjukkan bagaimana setiap keadaan basis di dalam suatu *irrep* saling terhubung oleh $T_-, U_-,$ dan $V_-$. Metode **Young Diagram** (susunan kotak kosong) dan **Young Tableaux** (kotak yang diisi angka) menyediakan cara yang jauh lebih ringkas untuk:
+
+1. Menentukan **apa saja *irrep* yang muncul** saat menggabungkan $N$ qutrit ($\mathbf{3}^{\otimes N}$),
+2. Membaca langsung label **$(p, q)$** dan dimensi **$d$** tanpa menggambar seluruh jaringan transisi,
+3. Melihat **setiap titik keadaan** pada diagram 3.1 dan 3.2 sebagai pengisian kotak oleh angka $\{0, 1, 2\}$ (*Semistandard Young Tableaux* / SSYT).
+
+### Aturan Dasar & Perkalian Kotak ($\square \otimes \square$) untuk Qutrit ($\mathrm{SU}(3)$)
+
+Setiap qutrit diwakili oleh **1 kotak** ($\square$). Saat kita menggabungkan dua atau lebih sistem qutrit ($\mathbf{3} \otimes \mathbf{3}$, $\mathbf{6} \otimes \mathbf{3}$, dan seterusnya), kita melakukan **perkalian kotak** dengan menempelkan kotak partikel baru ke diagram yang sudah ada. Berikut aturan lengkapnya:
+
+1. **Aturan Menempelkan Kotak Baru ($\square \otimes \square$):**
+   Setiap kotak baru hanya boleh ditempelkan di **ujung kanan** sebuah baris atau di **ujung bawah** sebuah kolom, dengan dua syarat sah (*valid Young Diagram*):
+   - **Bentuk Tangga Menurun:** Panjang baris tidak boleh melebihi baris di atasnya ($\lambda_1 \ge \lambda_2 \ge \lambda_3$). Artinya, Anda tidak boleh menaruh kotak di baris ke-2 jika kolom di atasnya (baris ke-1) masih kosong.
+   - **Batas Tinggi Kolom Maksimal $3$:** Karena qutrit hanya memiliki **3** keadaan dasar ($|0\rangle, |1\rangle, |2\rangle$), tinggi satu kolom di $\mathrm{SU}(3)$ **maksimal 3 kotak** (Prinsip Lubang Merpati: mustahil mengantisimetriskan 4 partikel jika pilihan nilainya hanya 3).
+2. **Makna Fisika Baris vs Kolom:**
+   - **Baris (ke kanan) = Simetris ($+$):** Kotak yang berjejer mendatar dalam satu baris melambangkan pertukaran qutrit yang bersifat **simetris** (misalnya $\frac{1}{\sqrt{2}}(|01\rangle + |10\rangle)$). Saat diisi angka $\{0, 1, 2\}$, nilai ke kanan **tidak boleh turun** ($a \le b$), sehingga pengulangan seperti `0 | 0` diperbolehkan.
+   - **Kolom (ke bawah) = Antisimetris ($-$):** Kotak yang menumpuk vertikal dalam satu kolom melambangkan pertukaran qutrit yang bersifat **antisimetris** (misalnya $\frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$). Saat diisi angka $\{0, 1, 2\}$, nilai ke bawah **wajib naik tegas** ($a < b$), karena dua qutrit dalam state sama akan lenyap jika diantisimetriskan.
+3. **Perkalian Multi-Kotak (Menjaga Urutan Partikel):**
+   Jika kita menempelkan kotak ke-$3$ (`[3]`) ke diagram 2 kotak (`1, 2`), kita cukup menempelkan `[3]` di semua posisi sah yang menghasilkan bentuk tangga menurun dengan tinggi kolom $\le 3$. Posisi `[1]` dan `[2]` tetap dipertahankan agar terlihat apakah dua qutrit pertama simetris (berada di baris yang sama) atau antisimetris (berada di kolom yang sama).
+
+::: {.takeaway-box}
+**Cara Cepat Membaca $(p, q)$ dan Menghubungkan ke Diagram 3.1 & 3.2:**
+
+Misalkan panjang baris ke-1, ke-2, dan ke-3 adalah $(\lambda_1, \lambda_2, \lambda_3)$:
+
+- **$p = \lambda_1 - \lambda_2$** $\longrightarrow$ jumlah kolom yang tingginya tepat **1 kotak** (menyumbang langkah $T_-$).
+- **$q = \lambda_2 - \lambda_3$** $\longrightarrow$ jumlah kolom yang tingginya tepat **2 kotak** (menyumbang langkah $U_-$).
+- **Kolom setinggi 3 kotak** ($\lambda_3$) hanya bisa diisi tepat satu cara (`0 / 1 / 2`), menghasilkan **Singlet ($\mathbf{1}$)** yang invarian $\mathrm{SU}(3)$ sehingga boleh dicoret saat membaca $(p, q)$.
+:::
+
+### Hubungan dengan Diagram 3.1: 1 Qutrit ($\mathbf{3}$) dan 2 Qutrit ($\mathbf{6} \oplus \mathbf{\bar{3}}$)
+
+Pada @fig-1-2-qutrit (Sub-bagian 3.1), kita melihat segitiga untuk 1 qutrit ($\mathbf{3}$), segitiga besar untuk 2 qutrit simetris ($\mathbf{6}$), dan segitiga terbalik untuk 2 qutrit antisimetris ($\mathbf{\bar{3}}$). @fig-yt-1-2-qutrit memperlihatkan padanan *Young Tableaux*-nya secara lengkap:
+
+- **1 Qutrit ($\mathbf{3}$):** Satu kotak tunggal dengan $(p, q) = (1, 0)$ dan $d = 3$. Tiga pengisian sahnya adalah `[0]`, `[1]`, dan `[2]`, yang tepat berkorespondensi dengan tiga titik $|0\rangle, |1\rangle, |2\rangle$ pada diagram 1 qutrit di @fig-1-2-qutrit. Aksi $T_-$ mengganti angka `0` menjadi `1`, $U_-$ mengganti `1` menjadi `2`, dan $V_-$ mengganti `0` menjadi `2`.
+- **2 Qutrit Simetris ($\mathbf{6}$):** Kotak ke-2 ditempelkan di kanan kotak ke-1 membentuk satu baris 2 kotak ($(p,q)=(2,0), d=6$). Karena dalam satu baris berlaku $a \le b$, ada tepat **6** pasangan yang sah: `00, 01, 02, 11, 12, 22`. Keenam pengisian ini tepat merupakan keenam titik pada segitiga $\mathbf{6}$ di @fig-1-2-qutrit, dengan puncak (HWS) `[0|0]` $= |00\rangle$.
+- **2 Qutrit Antisimetris ($\mathbf{\bar{3}}$):** Kotak ke-2 ditempelkan di bawah kotak ke-1 membentuk satu kolom 2 kotak ($(p,q)=(0,1), d=3$). Karena dalam satu kolom berlaku $a < b$, hanya ada **3** pasangan yang sah: `0/1`, `0/2`, dan `1/2`. Ketiganya tepat merupakan ketiga titik pada segitiga terbalik $\mathbf{\bar{3}}$ di @fig-1-2-qutrit, dengan HWS `[0/1]` $= \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$.
+
+::: {#fig-yt-1-2-qutrit}
+::: {.figure-container}
+![](../assets/figures/fig_lie_9){fig-align="center"}
+:::
+
+Padanan *Young Tableaux* untuk 1 Qutrit ($\mathbf{3}$) dan 2 Qutrit ($\mathbf{6} \oplus \mathbf{\bar{3}}$) yang berkorespondensi langsung dengan titik-titik pada @fig-1-2-qutrit.
+:::
+
+### Hubungan dengan Diagram 3.2: 3 Qutrit ($\mathbf{10} \oplus \mathbf{8}_S \oplus \mathbf{8}_A \oplus \mathbf{1}$)
+
+Dengan menempelkan kotak ke-3 ke hasil 2 qutrit ($\mathbf{6}$ dan $\mathbf{\bar{3}}$), kita memperoleh seluruh struktur pada @fig-decuplet dan @fig-octets (Sub-bagian 3.2), seperti ditunjukkan pada @fig-yt-3-qutrit:
+
+1. **Decuplet ($\mathbf{10}$) dari $\mathbf{6} \otimes \mathbf{3}$:** Kotak `3` ditempelkan di kanan baris pertama menghasilkan 3 kotak mendatar ($(p,q)=(3,0), d=10$). Terdapat 10 pengisian $a \le b \le c$ dari `{0, 1, 2}`, dimulai dari HWS `[0|0|0]` $= |000\rangle$ di pojok kiri atas @fig-decuplet hingga `[2|2|2]` $= |222\rangle$.
+2. **Dua Octet ($\mathbf{8}_S$ dan $\mathbf{8}_A$):** Keduanya memiliki bentuk *hook* $(2, 1)$ dengan $1$ kolom setinggi 1 dan $1$ kolom setinggi 2, sehingga sama-sama berlabel $(p,q)=(1,1)$ dan berdimensi $d=8$:
+   - **$\mathbf{8}_S$** berasal dari $\mathbf{6} \otimes \mathbf{3}$ (kotak `3` ditaruh di baris ke-2 di bawah `1`), sehingga qutrit `1` dan `2` berada pada baris yang sama (simetris terhadap $1 \leftrightarrow 2$).
+   - **$\mathbf{8}_A$** berasal dari $\mathbf{\bar{3}} \otimes \mathbf{3}$ (kotak `3` ditaruh di baris ke-1 di kanan `1`), sehingga qutrit `1` dan `2` berada pada kolom yang sama (antisimetris terhadap $1 \leftrightarrow 2$).
+   - **Mengapa pusat heksagon @fig-octets berdegenerasi 2 dimensi?** Di pusat heksagon, masing-masing state berisi tepat satu angka `0`, satu angka `1`, dan satu angka `2`. Pada bentuk *hook* $(2,1)$, syarat baris ($a \le b$) dan kolom ($a < c$) menghasilkan tepat **dua** *Semistandard Young Tableaux* yang sah: `[0|1 / 2]` dan `[0|2 / 1]`. Itulah sebabnya titik pusat heksagon pada @fig-octets selalu terdiri dari 2 keadaan independen!
+3. **Singlet ($\mathbf{1}$) dari $\mathbf{\bar{3}} \otimes \mathbf{3}$:** Kotak `3` ditaruh di bawah `2` menghasilkan 1 kolom penuh setinggi 3 kotak ($(p,q)=(0,0), d=1$). Hanya ada satu isian yang naik tegas (`0/1/2`), yakni keadaan antisimetris penuh $\frac{1}{\sqrt{6}}\sum \epsilon_{ijk}|ijk\rangle$.
+
+::: {#fig-yt-3-qutrit}
+::: {.figure-container}
+![](../assets/figures/fig_lie_10){fig-align="center"}
+:::
+
+Dekomposisi *Young Tableaux* 3 Qutrit ($\mathbf{10} \oplus \mathbf{8}_S \oplus \mathbf{8}_A \oplus \mathbf{1}$) yang menjelaskan asal-usul $\mathbf{8}_S$ vs $\mathbf{8}_A$ dan degenerasi 2D di pusat heksagon @fig-octets.
+:::
+
+Untuk melihat hubungan langsung antara *Young Tableaux* dan diagram heksagon pada @fig-octets, @fig-yt-octet-hex memetakan ke-8 *Semistandard Young Tableaux* bentuk *hook* $(2, 1)$ tepat ke setiap simpul heksagon beserta aksi operator tangga $T_-, U_-, V_-$ dan ekspresi vektor keadaan $\mathbf{8}_A$ maupun $\mathbf{8}_S$-nya.
+
+::: {#fig-yt-octet-hex}
+::: {.figure-container}
+![](../assets/figures/fig_lie_13){fig-align="center"}
+:::
+
+Pemetaan ekuivalen antara 8 *Young Tableaux* dan diagram heksagon Octet ($\mathbf{8}_A$ dan $\mathbf{8}_S$) pada @fig-octets, termasuk dua keadaan bebas linier (kotak kuning) di pusat heksagon.
+:::
+
+### 4 Qutrit dan Seterusnya ($N$ Qutrit)
+
+Untuk $4, 5,$ hingga $N$ qutrit, prosesnya tetap sama: tambahkan kotak ke-$N$ di ujung kanan baris mana pun selama panjang baris tetap menurun ($\lambda_1 \ge \lambda_2 \ge \lambda_3$) dan tinggi kolom $\le 3$. Sebagai contoh, pada **4 Qutrit** ($\mathbf{3}^{\otimes 4}$, total dimensi $3^4 = 81$), kita memperoleh empat jenis diagram (@fig-yt-4-qutrit):
+
+- $\lambda = (4, 0, 0) \to (p, q) = (4, 0)$, $d = 15$ ($\mathbf{15}'$, muncul $1\times$),
+- $\lambda = (3, 1, 0) \to (p, q) = (2, 1)$, $d = 15$ ($\mathbf{15}$, muncul $3\times$),
+- $\lambda = (2, 2, 0) \to (p, q) = (0, 2)$, $d = 6$ ($\mathbf{\bar{6}}$, muncul $2\times$),
+- $\lambda = (2, 1, 1) \to (p, q) = (1, 0)$, $d = 3$ ($\mathbf{3}$, muncul $3\times$ — kolom pertama yang berisi 3 kotak dicoret sehingga ekivalen dengan 1 kotak tunggal).
+
+Total dimensinya tepat $1(15) + 3(15) + 2(6) + 3(3) = 81 = 3^4$.
+
+::: {#fig-yt-4-qutrit}
+::: {.figure-container}
+![](../assets/figures/fig_lie_11){fig-align="center"}
+:::
+
+Empat jenis *Young Diagram* untuk 4 Qutrit ($\mathbf{3}^{\otimes 4}$) beserta aturan pencoretan kolom 3-kotak pada $\lambda = (2,1,1)$.
+:::
+
+---
+
+## Perluasan ke Sistem $\mathrm{SU}(4)$: Ququart ($|0\rangle, |1\rangle, |2\rangle, |3\rangle$) untuk 1 hingga 3 Partikel
+
+Berbeda dengan 1 qutrit yang hanya memiliki 3 keadaan dasar di $\mathrm{SU}(3)$, sistem fundamental $\mathrm{SU}(4)$ (**ququart**) memiliki **4 keadaan dasar**:
+
+$$
+\{|0\rangle,\; |1\rangle,\; |2\rangle,\; |3\rangle\},
+$$
+
+atau dalam notasi ket $|0\rangle$ hingga $|3\rangle$. Di sini terdapat **3 operator tangga tetangga** (*simple roots*):
+- $T_-$ menurunkan $|0\rangle \to |1\rangle$ (terkait label $p$),
+- $U_-$ menurunkan $|1\rangle \to |2\rangle$ (terkait label $q$),
+- $W_-$ menurunkan $|2\rangle \to |3\rangle$ (terkait label $r$).
+
+### Aturan *Young Tableaux* $\mathrm{SU}(4)$ dan Label $(p, q, r)$
+
+Karena ada 4 keadaan dasar ($|0\rangle, |1\rangle, |2\rangle, |3\rangle$), tinggi kolom maksimal pada *Young Diagram* $\mathrm{SU}(4)$ meningkat menjadi **4 kotak** (bukan 3). Jika panjang barisnya $(\lambda_1, \lambda_2, \lambda_3, \lambda_4)$, maka:
+
+- **$p = \lambda_1 - \lambda_2$** (jumlah kolom setinggi **1 kotak**),
+- **$q = \lambda_2 - \lambda_3$** (jumlah kolom setinggi **2 kotak**),
+- **$r = \lambda_3 - \lambda_4$** (jumlah kolom setinggi **3 kotak**),
+- **Kolom setinggi 4 kotak** ($\lambda_4$) adalah **Singlet ($\mathbf{1}$)** di $\mathrm{SU}(4)$ dan boleh dicoret.
+
+::: {.takeaway-box}
+**Rumus Dimensi Weyl $\mathrm{SU}(4)$:** Untuk setiap *irrep* berlabel $(p, q, r)$, dimensinya adalah
+$$d(p, q, r) = \frac{1}{12}(p+1)(q+1)(r+1)(p+q+2)(q+r+2)(p+q+r+3).$$
+:::
+
+### Dekomposisi 1, 2, dan 3 Partikel pada $\mathrm{SU}(4)$
+
+Dengan alur perkalian kotak ($\square \otimes \square$) yang sama persis seperti pada $\mathrm{SU}(3)$, kita membangun *irrep* $\mathrm{SU}(4)$ secara bertahap dari 1, 2, hingga 3 partikel (@tbl-su4-irrep):
+
+1. **1 Partikel ($\mathbf{4}$):** Satu kotak tunggal dengan $(p,q,r)=(1,0,0)$ dan $d=4$. Keempat pengisian sahnya adalah `[0]`, `[1]`, `[2]`, dan `[3]` yang berkorespondensi dengan $|0\rangle, |1\rangle, |2\rangle, |3\rangle$.
+2. **2 Partikel ($\mathbf{4} \otimes \mathbf{4} = \mathbf{10} \oplus \mathbf{6}$):** Menempelkan kotak ke-2 ke kanan atau ke bawah menghasilkan (@fig-yt-su4-1-2):
+   - **Cabang A — Simetris ($\mathbf{10}$):** 2 kotak mendatar dengan $(p,q,r)=(2,0,0)$ dan $d=10$. Aturan baris $a \le b$ dari $\{0,1,2,3\}$ menghasilkan tepat $\frac{4 \times 5}{2} = 10$ keadaan simetris, dimulai dari HWS `[0|0]` $= |00\rangle$.
+   - **Cabang B — Antisimetris ($\mathbf{6}$):** 2 kotak vertikal dengan $(p,q,r)=(0,1,0)$ dan $d=6$. Aturan kolom $a < b$ dari $\{0,1,2,3\}$ menghasilkan tepat $\binom{4}{2} = 6$ keadaan antisimetris, dimulai dari HWS `[0/1]` $= \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$.
+
+::: {#fig-yt-su4-1-2}
+::: {.figure-container}
+![](../assets/figures/fig_lie_12){fig-align="center"}
+:::
+
+*Young Tableaux* sistem $\mathrm{SU}(4)$ untuk 1 partikel ($\mathbf{4}$) dan dekomposisi 2 partikel ($\mathbf{4} \otimes \mathbf{4} = \mathbf{10} \oplus \mathbf{6}$) lengkap dengan seluruh pengisian SSYT dan vektor ket-nya.
+:::
+
+3. **3 Partikel ($\mathbf{4} \otimes \mathbf{4} \otimes \mathbf{4} = \mathbf{20}_S \oplus \mathbf{20}_M^{(S)} \oplus \mathbf{20}_M^{(A)} \oplus \mathbf{\bar{4}}$):** Menempelkan kotak ke-3 ke hasil 2 partikel ($\mathbf{10}$ dan $\mathbf{6}$) menghasilkan pohon percabangan pada @fig-yt-su4-3:
+   - **Simetris penuh ($\mathbf{20}_S$) dari $\mathbf{10} \otimes \mathbf{4}$:** 3 kotak mendatar, $(p,q,r)=(3,0,0)$, $d=20$ (semua 20 kombinasi $a \le b \le c$ dari $\{0,1,2,3\}$).
+   - **Dua campuran ($\mathbf{20}_M^{(S)}$ dari $\mathbf{10} \otimes \mathbf{4}$ dan $\mathbf{20}_M^{(A)}$ dari $\mathbf{6} \otimes \mathbf{4}$):** Bentuk *hook* $(2,1)$ dengan $(p,q,r)=(1,1,0)$, masing-masing berdimensi $d=20$ (terdiri atas 12 keadaan dengan 2 angka sama dan 8 keadaan berpasangan dari 4 tripel angka berbeda).
+   - **Antisimetris penuh ($\mathbf{\bar{4}}$) dari $\mathbf{6} \otimes \mathbf{4}$:** 1 kolom berisi 3 kotak dengan $(p,q,r)=(0,0,1)$ dan $d=4$. Berbeda dengan $\mathrm{SU}(3)$ di mana kolom 3-kotak sudah menjadi Singlet ($\mathbf{1}$), di $\mathrm{SU}(4)$ terdapat $\binom{4}{3}=4$ cara mengisi $a < b < c$ dari $\{0,1,2,3\}$ (`0/1/2`, `0/1/3`, `0/2/3`, `1/2/3`), sehingga kolom 3-kotak bernilai $\mathbf{\bar{4}}$. Baru pada 4 partikel, kolom berisi **4 kotak penuh** (`0/1/2/3`) menjadi Singlet ($\mathbf{1}$). Total dimensinya tepat $20 + 20 + 20 + 4 = 64 = 4^3$.
+
+::: {#fig-yt-su4-3}
+::: {.figure-container}
+![](../assets/figures/fig_lie_14){fig-align="center"}
+:::
+
+Pohon percabangan dan pengisian *Young Tableaux* 3 partikel pada $\mathrm{SU}(4)$ ($\mathbf{4}^{\otimes 3} = \mathbf{20}_S \oplus \mathbf{20}_M^{(S)} \oplus \mathbf{20}_M^{(A)} \oplus \mathbf{\bar{4}}$).
+:::
+
+| Sistem | *Young Diagram* $(\lambda_1, \lambda_2, \lambda_3)$ | HWS ($|\psi_{\mathrm{hw}}\rangle$) | $(p, q, r)$ | Dimensi ($d$) |
+|:---|:---|:---|:---:|:---:|
+| 1 Partikel | $(1, 0, 0)$ — 1 kotak | $|0\rangle$ | $(1, 0, 0)$ | $\mathbf{4}$ ($4$) |
+| 2 Partikel | $(2, 0, 0)$ — 2 mendatar (simetris) | $|00\rangle$ | $(2, 0, 0)$ | $\mathbf{10}$ ($10$) |
+| 2 Partikel | $(1, 1, 0)$ — 2 vertikal (antisimetris) | $\frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$ | $(0, 1, 0)$ | $\mathbf{6}$ ($6$) |
+| 3 Partikel | $(3, 0, 0)$ — 3 mendatar (simetris penuh) | $|000\rangle$ | $(3, 0, 0)$ | $\mathbf{20}_S$ ($20$) |
+| 3 Partikel | $(2, 1, 0)$ — *hook* ($2\times$: $S$ dan $A$) | $\frac{1}{\sqrt{6}}(2|001\rangle - |010\rangle - |100\rangle)$, $\frac{1}{\sqrt{2}}(|010\rangle - |100\rangle)$ | $(1, 1, 0)$ | $\mathbf{20}_M$ ($20$, masing-masing) |
+| 3 Partikel | $(1, 1, 1)$ — 3 vertikal (antisimetris penuh) | $\frac{1}{\sqrt{6}}\sum \epsilon_{ijk}|ijk\rangle$ ($i,j,k\in\{0,1,2\}$) | $(0, 0, 1)$ | $\mathbf{\bar{4}}$ ($4$) |
+
+: Daftar *irrep* $\mathrm{SU}(4)$ untuk sistem 1, 2, dan 3 partikel (ququart). {#tbl-su4-irrep}

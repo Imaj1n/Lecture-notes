@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="630" viewBox="0 0 880 630">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+  <style>
+    .h1 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h2 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .h2-blue { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+    .h2-green { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #15803d; }
+    .h2-red { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .h2-purple { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #7e22ce; }
+    .lbl { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    .sm { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+    .xs { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 9.5px; fill: #334155; }
+    .btxt { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .box-blue { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 1.5; }
+    .box-amber { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+    .box-green { fill: #dcfce7; stroke: #15803d; stroke-width: 1.5; }
+    .box-red { fill: #fee2e2; stroke: #b91c1c; stroke-width: 1.5; }
+    .box-purple { fill: #f3e8ff; stroke: #7e22ce; stroke-width: 1.5; }
+    .box-gray { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4 2; }
+    .box-white { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .box-gold { fill: #fde047; stroke: #b45309; stroke-width: 1.6; }
+    .pnl { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .pnl-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+    .pnl-red { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+    .pnl-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+    .pnl-gold { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.8; }
+    .pnl-purple { fill: #faf5ff; stroke: #d8b4fe; stroke-width: 1.3; }
+    .arr-b { stroke: #1d4ed8; stroke-width: 1.7; fill: none; marker-end: url(#ab); }
+    .arr-g { stroke: #15803d; stroke-width: 1.7; fill: none; marker-end: url(#ag); }
+    .arr-r { stroke: #b91c1c; stroke-width: 1.7; fill: none; marker-end: url(#ar); }
+    .line-t { stroke: #2563eb; stroke-width: 2.0; fill: none; marker-end: url(#ab); }
+    .line-u { stroke: #b91c1c; stroke-width: 2.0; fill: none; }
+    .line-v { stroke: #15803d; stroke-width: 2.0; fill: none; }
+    .dash { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  </style>
+  <defs>
+    <marker id="ab" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#1d4ed8" />
+    </marker>
+    <marker id="ag" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#15803d" />
+    </marker>
+    <marker id="ar" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+<text x="440" y="26" text-anchor="middle" class="h1">Dekomposisi 3 Partikel SU(4): 4 ⊗ 4 ⊗ 4 = 20_S ⊕ 20_M(S) ⊕ 20_M(A) ⊕ 4̄ (64 Keadaan)</text>
+<rect x="15" y="42" width="850" height="175" rx="8" class="pnl"/>
+<text x="440" y="62" text-anchor="middle" class="h2">Langkah 1: Menempelkan Kotak Partikel ke-3 (4) ke Hasil 2 Partikel (10 ⊕ 6)</text>
+<rect x="35" y="102" width="24" height="24" class="box-green"/>
+<text x="47.0" y="114.0" dy="0.35em" class="btxt">1</text>
+<rect x="59" y="102" width="24" height="24" class="box-green"/>
+<text x="71.0" y="114.0" dy="0.35em" class="btxt">2</text>
+<text x="95" y="118" class="h2">⊗</text>
+<rect x="115" y="102" width="24" height="24" class="box-amber"/>
+<text x="127.0" y="114.0" dy="0.35em" class="btxt">3</text>
+<text x="35" y="144" class="xs">Simetris 2 Partikel (10)</text>
+<path d="M 150 110 L 215 88" class="arr-b"/>
+<path d="M 150 120 L 215 152" class="arr-g"/>
+<rect x="225" y="72" width="22" height="22" class="box-blue"/>
+<text x="236.0" y="83.0" dy="0.35em" class="btxt">1</text>
+<rect x="247" y="72" width="22" height="22" class="box-blue"/>
+<text x="258.0" y="83.0" dy="0.35em" class="btxt">2</text>
+<rect x="269" y="72" width="22" height="22" class="box-amber"/>
+<text x="280.0" y="83.0" dy="0.35em" class="btxt">3</text>
+<text x="298" y="87" class="sm">→ 20_S : (3,0,0), d = 20</text>
+<rect x="225" y="132" width="22" height="22" class="box-green"/>
+<text x="236.0" y="143.0" dy="0.35em" class="btxt">1</text>
+<rect x="247" y="132" width="22" height="22" class="box-green"/>
+<text x="258.0" y="143.0" dy="0.35em" class="btxt">2</text>
+<rect x="225" y="154" width="22" height="22" class="box-amber"/>
+<text x="236.0" y="165.0" dy="0.35em" class="btxt">3</text>
+<text x="278" y="158" class="sm">→ 20_M(S) : (1,1,0), d = 20</text>
+<line x1="470" y1="74" x2="470" y2="205" class="dash"/>
+<rect x="495" y="92" width="24" height="24" class="box-red"/>
+<text x="507.0" y="104.0" dy="0.35em" class="btxt">1</text>
+<rect x="495" y="116" width="24" height="24" class="box-red"/>
+<text x="507.0" y="128.0" dy="0.35em" class="btxt">2</text>
+<text x="530" y="120" class="h2">⊗</text>
+<rect x="550" y="104" width="24" height="24" class="box-amber"/>
+<text x="562.0" y="116.0" dy="0.35em" class="btxt">3</text>
+<text x="485" y="158" class="xs">Antisimetris 2 Partikel (6)</text>
+<path d="M 585 110 L 640 88" class="arr-g"/>
+<path d="M 585 120 L 640 156" class="arr-r"/>
+<rect x="650" y="72" width="22" height="22" class="box-green"/>
+<text x="661.0" y="83.0" dy="0.35em" class="btxt">1</text>
+<rect x="672" y="72" width="22" height="22" class="box-amber"/>
+<text x="683.0" y="83.0" dy="0.35em" class="btxt">3</text>
+<rect x="650" y="94" width="22" height="22" class="box-green"/>
+<text x="661.0" y="105.0" dy="0.35em" class="btxt">2</text>
+<text x="702" y="96" class="sm">→ 20_M(A) : (1,1,0), d = 20</text>
+<rect x="650" y="134" width="22" height="22" class="box-red"/>
+<text x="661.0" y="145.0" dy="0.35em" class="btxt">1</text>
+<rect x="650" y="156" width="22" height="22" class="box-red"/>
+<text x="661.0" y="167.0" dy="0.35em" class="btxt">2</text>
+<rect x="650" y="178" width="22" height="22" class="box-amber"/>
+<text x="661.0" y="189.0" dy="0.35em" class="btxt">3</text>
+<text x="682" y="170" class="sm">→ 4̄ : (0,0,1), d = 4</text>
+<rect x="15" y="232" width="420" height="175" rx="8" class="pnl-blue"/>
+<text x="225" y="254" text-anchor="middle" class="h2-blue">1. Simetris Penuh 20_S (p=3, q=0, r=0, d=20)</text>
+<text x="225" y="271" text-anchor="middle" class="xs">20 isian tak-menurun a ≤ b ≤ c dari {0, 1, 2, 3}:</text>
+<rect x="28" y="284" width="19" height="19" class="box-blue"/>
+<text x="37.5" y="293.5" dy="0.35em" class="btxt">0</text>
+<rect x="47" y="284" width="19" height="19" class="box-blue"/>
+<text x="56.5" y="293.5" dy="0.35em" class="btxt">0</text>
+<rect x="66" y="284" width="19" height="19" class="box-blue"/>
+<text x="75.5" y="293.5" dy="0.35em" class="btxt">0</text>
+<text x="90" y="297" class="xs">= |000⟩ (HWS)</text>
+<rect x="234" y="284" width="19" height="19" class="box-blue"/>
+<text x="243.5" y="293.5" dy="0.35em" class="btxt">0</text>
+<rect x="253" y="284" width="19" height="19" class="box-blue"/>
+<text x="262.5" y="293.5" dy="0.35em" class="btxt">0</text>
+<rect x="272" y="284" width="19" height="19" class="box-blue"/>
+<text x="281.5" y="293.5" dy="0.35em" class="btxt">1</text>
+<text x="296" y="297" class="xs">= 1/√3(|001⟩+perm)</text>
+<rect x="28" y="322" width="19" height="19" class="box-blue"/>
+<text x="37.5" y="331.5" dy="0.35em" class="btxt">0</text>
+<rect x="47" y="322" width="19" height="19" class="box-blue"/>
+<text x="56.5" y="331.5" dy="0.35em" class="btxt">1</text>
+<rect x="66" y="322" width="19" height="19" class="box-blue"/>
+<text x="75.5" y="331.5" dy="0.35em" class="btxt">2</text>
+<text x="90" y="335" class="xs">= 1/√6(|012⟩+perm)</text>
+<rect x="234" y="322" width="19" height="19" class="box-blue"/>
+<text x="243.5" y="331.5" dy="0.35em" class="btxt">0</text>
+<rect x="253" y="322" width="19" height="19" class="box-blue"/>
+<text x="262.5" y="331.5" dy="0.35em" class="btxt">1</text>
+<rect x="272" y="322" width="19" height="19" class="box-blue"/>
+<text x="281.5" y="331.5" dy="0.35em" class="btxt">3</text>
+<text x="296" y="335" class="xs">= 1/√6(|013⟩+perm)</text>
+<rect x="28" y="360" width="19" height="19" class="box-blue"/>
+<text x="37.5" y="369.5" dy="0.35em" class="btxt">1</text>
+<rect x="47" y="360" width="19" height="19" class="box-blue"/>
+<text x="56.5" y="369.5" dy="0.35em" class="btxt">2</text>
+<rect x="66" y="360" width="19" height="19" class="box-blue"/>
+<text x="75.5" y="369.5" dy="0.35em" class="btxt">3</text>
+<text x="90" y="373" class="xs">= 1/√6(|123⟩+perm)</text>
+<rect x="234" y="360" width="19" height="19" class="box-blue"/>
+<text x="243.5" y="369.5" dy="0.35em" class="btxt">3</text>
+<rect x="253" y="360" width="19" height="19" class="box-blue"/>
+<text x="262.5" y="369.5" dy="0.35em" class="btxt">3</text>
+<rect x="272" y="360" width="19" height="19" class="box-blue"/>
+<text x="281.5" y="369.5" dy="0.35em" class="btxt">3</text>
+<text x="296" y="373" class="xs">= |333⟩ (terendah)</text>
+<rect x="15" y="420" width="420" height="196" rx="8" class="pnl-red"/>
+<text x="225" y="440" text-anchor="middle" class="h2-purple">3. Antisimetris Penuh 4̄ (p=0, q=0, r=1, d=4)</text>
+<text x="225" y="456" text-anchor="middle" class="xs">Berbeda dg SU(3), di SU(4) kolom 3-kotak punya 4 isian a &lt; b &lt; c (bukan singlet!):</text>
+<rect x="30" y="468" width="18" height="18" class="box-purple"/>
+<text x="39.0" y="477.0" dy="0.35em" class="btxt">0</text>
+<rect x="30" y="486" width="18" height="18" class="box-purple"/>
+<text x="39.0" y="495.0" dy="0.35em" class="btxt">1</text>
+<rect x="30" y="504" width="18" height="18" class="box-purple"/>
+<text x="39.0" y="513.0" dy="0.35em" class="btxt">2</text>
+<text x="54" y="498" class="xs">= 1/√6 ∑ ε_{ijk} |ijk⟩  ({0,1,2})</text>
+<rect x="235" y="468" width="18" height="18" class="box-purple"/>
+<text x="244.0" y="477.0" dy="0.35em" class="btxt">0</text>
+<rect x="235" y="486" width="18" height="18" class="box-purple"/>
+<text x="244.0" y="495.0" dy="0.35em" class="btxt">1</text>
+<rect x="235" y="504" width="18" height="18" class="box-purple"/>
+<text x="244.0" y="513.0" dy="0.35em" class="btxt">3</text>
+<text x="259" y="498" class="xs">= 1/√6 ∑ ε_{ijk} |ijk⟩  ({0,1,3})</text>
+<rect x="30" y="536" width="18" height="18" class="box-purple"/>
+<text x="39.0" y="545.0" dy="0.35em" class="btxt">0</text>
+<rect x="30" y="554" width="18" height="18" class="box-purple"/>
+<text x="39.0" y="563.0" dy="0.35em" class="btxt">2</text>
+<rect x="30" y="572" width="18" height="18" class="box-purple"/>
+<text x="39.0" y="581.0" dy="0.35em" class="btxt">3</text>
+<text x="54" y="566" class="xs">= 1/√6 ∑ ε_{ijk} |ijk⟩  ({0,2,3})</text>
+<rect x="235" y="536" width="18" height="18" class="box-purple"/>
+<text x="244.0" y="545.0" dy="0.35em" class="btxt">1</text>
+<rect x="235" y="554" width="18" height="18" class="box-purple"/>
+<text x="244.0" y="563.0" dy="0.35em" class="btxt">2</text>
+<rect x="235" y="572" width="18" height="18" class="box-purple"/>
+<text x="244.0" y="581.0" dy="0.35em" class="btxt">3</text>
+<text x="259" y="566" class="xs">= 1/√6 ∑ ε_{ijk} |ijk⟩  ({1,2,3})</text>
+<rect x="450" y="232" width="415" height="384" rx="8" class="pnl-green"/>
+<text x="657" y="254" text-anchor="middle" class="h2-green">2. Dua Campuran 20_M(S) &amp; 20_M(A) (1,1,0; d=20)</text>
+<text x="657" y="272" text-anchor="middle" class="xs">20 isian L-shape (a ≤ b ke kanan, a &lt; c ke bawah) dari {0, 1, 2, 3}:</text>
+<text x="468" y="294" class="xs" style="font-weight:700;">• 12 keadaan dg 2 angka sama (contoh):</text>
+<rect x="470" y="304" width="20" height="20" class="box-green"/>
+<text x="480.0" y="314.0" dy="0.35em" class="btxt">0</text>
+<rect x="490" y="304" width="20" height="20" class="box-green"/>
+<text x="500.0" y="314.0" dy="0.35em" class="btxt">0</text>
+<rect x="470" y="324" width="20" height="20" class="box-green"/>
+<text x="480.0" y="334.0" dy="0.35em" class="btxt">1</text>
+<text x="515" y="326" class="xs">HWS</text>
+<rect x="560" y="304" width="20" height="20" class="box-green"/>
+<text x="570.0" y="314.0" dy="0.35em" class="btxt">0</text>
+<rect x="580" y="304" width="20" height="20" class="box-green"/>
+<text x="590.0" y="314.0" dy="0.35em" class="btxt">0</text>
+<rect x="560" y="324" width="20" height="20" class="box-green"/>
+<text x="570.0" y="334.0" dy="0.35em" class="btxt">2</text>
+<rect x="612" y="304" width="20" height="20" class="box-green"/>
+<text x="622.0" y="314.0" dy="0.35em" class="btxt">0</text>
+<rect x="632" y="304" width="20" height="20" class="box-green"/>
+<text x="642.0" y="314.0" dy="0.35em" class="btxt">0</text>
+<rect x="612" y="324" width="20" height="20" class="box-green"/>
+<text x="622.0" y="334.0" dy="0.35em" class="btxt">3</text>
+<rect x="664" y="304" width="20" height="20" class="box-green"/>
+<text x="674.0" y="314.0" dy="0.35em" class="btxt">0</text>
+<rect x="684" y="304" width="20" height="20" class="box-green"/>
+<text x="694.0" y="314.0" dy="0.35em" class="btxt">1</text>
+<rect x="664" y="324" width="20" height="20" class="box-green"/>
+<text x="674.0" y="334.0" dy="0.35em" class="btxt">1</text>
+<rect x="716" y="304" width="20" height="20" class="box-green"/>
+<text x="726.0" y="314.0" dy="0.35em" class="btxt">1</text>
+<rect x="736" y="304" width="20" height="20" class="box-green"/>
+<text x="746.0" y="314.0" dy="0.35em" class="btxt">1</text>
+<rect x="716" y="324" width="20" height="20" class="box-green"/>
+<text x="726.0" y="334.0" dy="0.35em" class="btxt">2</text>
+<rect x="768" y="304" width="20" height="20" class="box-green"/>
+<text x="778.0" y="314.0" dy="0.35em" class="btxt">2</text>
+<rect x="788" y="304" width="20" height="20" class="box-green"/>
+<text x="798.0" y="314.0" dy="0.35em" class="btxt">3</text>
+<rect x="768" y="324" width="20" height="20" class="box-green"/>
+<text x="778.0" y="334.0" dy="0.35em" class="btxt">3</text>
+<text x="818" y="326" class="xs">…</text>
+<text x="468" y="370" class="xs" style="font-weight:700;">• 8 keadaan berpasangan (4 tripel angka berbeda, tiap tripel 2 tableaux):</text>
+<rect x="470" y="384" width="19" height="19" class="box-gold"/>
+<text x="479.5" y="393.5" dy="0.35em" class="btxt">0</text>
+<rect x="489" y="384" width="19" height="19" class="box-gold"/>
+<text x="498.5" y="393.5" dy="0.35em" class="btxt">1</text>
+<rect x="470" y="403" width="19" height="19" class="box-gold"/>
+<text x="479.5" y="412.5" dy="0.35em" class="btxt">2</text>
+<rect x="516" y="384" width="19" height="19" class="box-gold"/>
+<text x="525.5" y="393.5" dy="0.35em" class="btxt">0</text>
+<rect x="535" y="384" width="19" height="19" class="box-gold"/>
+<text x="544.5" y="393.5" dy="0.35em" class="btxt">2</text>
+<rect x="516" y="403" width="19" height="19" class="box-gold"/>
+<text x="525.5" y="412.5" dy="0.35em" class="btxt">1</text>
+<text x="560" y="406" class="xs">{0,1,2}</text>
+<rect x="665" y="384" width="19" height="19" class="box-gold"/>
+<text x="674.5" y="393.5" dy="0.35em" class="btxt">0</text>
+<rect x="684" y="384" width="19" height="19" class="box-gold"/>
+<text x="693.5" y="393.5" dy="0.35em" class="btxt">1</text>
+<rect x="665" y="403" width="19" height="19" class="box-gold"/>
+<text x="674.5" y="412.5" dy="0.35em" class="btxt">3</text>
+<rect x="711" y="384" width="19" height="19" class="box-gold"/>
+<text x="720.5" y="393.5" dy="0.35em" class="btxt">0</text>
+<rect x="730" y="384" width="19" height="19" class="box-gold"/>
+<text x="739.5" y="393.5" dy="0.35em" class="btxt">3</text>
+<rect x="711" y="403" width="19" height="19" class="box-gold"/>
+<text x="720.5" y="412.5" dy="0.35em" class="btxt">1</text>
+<text x="755" y="406" class="xs">{0,1,3}</text>
+<rect x="470" y="442" width="19" height="19" class="box-gold"/>
+<text x="479.5" y="451.5" dy="0.35em" class="btxt">0</text>
+<rect x="489" y="442" width="19" height="19" class="box-gold"/>
+<text x="498.5" y="451.5" dy="0.35em" class="btxt">2</text>
+<rect x="470" y="461" width="19" height="19" class="box-gold"/>
+<text x="479.5" y="470.5" dy="0.35em" class="btxt">3</text>
+<rect x="516" y="442" width="19" height="19" class="box-gold"/>
+<text x="525.5" y="451.5" dy="0.35em" class="btxt">0</text>
+<rect x="535" y="442" width="19" height="19" class="box-gold"/>
+<text x="544.5" y="451.5" dy="0.35em" class="btxt">3</text>
+<rect x="516" y="461" width="19" height="19" class="box-gold"/>
+<text x="525.5" y="470.5" dy="0.35em" class="btxt">2</text>
+<text x="560" y="464" class="xs">{0,2,3}</text>
+<rect x="665" y="442" width="19" height="19" class="box-gold"/>
+<text x="674.5" y="451.5" dy="0.35em" class="btxt">1</text>
+<rect x="684" y="442" width="19" height="19" class="box-gold"/>
+<text x="693.5" y="451.5" dy="0.35em" class="btxt">2</text>
+<rect x="665" y="461" width="19" height="19" class="box-gold"/>
+<text x="674.5" y="470.5" dy="0.35em" class="btxt">3</text>
+<rect x="711" y="442" width="19" height="19" class="box-gold"/>
+<text x="720.5" y="451.5" dy="0.35em" class="btxt">1</text>
+<rect x="730" y="442" width="19" height="19" class="box-gold"/>
+<text x="739.5" y="451.5" dy="0.35em" class="btxt">3</text>
+<rect x="711" y="461" width="19" height="19" class="box-gold"/>
+<text x="720.5" y="470.5" dy="0.35em" class="btxt">2</text>
+<text x="755" y="464" class="xs">{1,2,3}</text>
+<rect x="468" y="512" width="380" height="88" rx="6" class="pnl"/>
+<text x="480" y="532" class="xs">• 20_M(S) (dari 10 ⊗ 4): Simetris tukar 1↔2, HWS = 1/√6(2|001⟩−|010⟩−|100⟩)</text>
+<text x="480" y="550" class="xs">• 20_M(A) (dari 6 ⊗ 4): Antisimetris tukar 1↔2, HWS = 1/√2(|010⟩−|100⟩)</text>
+<text x="480" y="568" class="xs">• Total 3 Partikel SU(4): 20 + 20 + 20 + 4 = 64 = 4³</text>
+<text x="480" y="586" class="xs">• Singlet (1) baru muncul pada 4 Partikel (kolom isi 4 kotak: 0/1/2/3)</text>
+</svg>

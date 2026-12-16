@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="530" viewBox="0 0 880 530">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+  <style>
+    .h1 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h2 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .h2-blue { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+    .h2-green { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #15803d; }
+    .h2-red { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .h2-purple { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #7e22ce; }
+    .lbl { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    .sm { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+    .xs { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 9.5px; fill: #334155; }
+    .btxt { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .box-blue { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 1.5; }
+    .box-amber { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+    .box-green { fill: #dcfce7; stroke: #15803d; stroke-width: 1.5; }
+    .box-red { fill: #fee2e2; stroke: #b91c1c; stroke-width: 1.5; }
+    .box-purple { fill: #f3e8ff; stroke: #7e22ce; stroke-width: 1.5; }
+    .box-gray { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4 2; }
+    .box-white { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .box-gold { fill: #fde047; stroke: #b45309; stroke-width: 1.6; }
+    .pnl { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .pnl-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+    .pnl-red { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+    .pnl-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+    .pnl-gold { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.8; }
+    .pnl-purple { fill: #faf5ff; stroke: #d8b4fe; stroke-width: 1.3; }
+    .arr-b { stroke: #1d4ed8; stroke-width: 1.7; fill: none; marker-end: url(#ab); }
+    .arr-g { stroke: #15803d; stroke-width: 1.7; fill: none; marker-end: url(#ag); }
+    .arr-r { stroke: #b91c1c; stroke-width: 1.7; fill: none; marker-end: url(#ar); }
+    .line-t { stroke: #2563eb; stroke-width: 2.0; fill: none; marker-end: url(#ab); }
+    .line-u { stroke: #b91c1c; stroke-width: 2.0; fill: none; }
+    .line-v { stroke: #15803d; stroke-width: 2.0; fill: none; }
+    .dash { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  </style>
+  <defs>
+    <marker id="ab" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#1d4ed8" />
+    </marker>
+    <marker id="ag" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#15803d" />
+    </marker>
+    <marker id="ar" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+<text x="440" y="26" text-anchor="middle" class="h1">Pemetaan Ekuivalen: 8 Young Tableaux ⇔ Heksagon Octet (8_A dan 8_S)</text>
+<rect x="170" y="38" width="540" height="24" rx="4" class="pnl"/>
+<text x="440" y="54" text-anchor="middle" class="xs">Penomoran partikel: 8_A ⇔ kolom (1, 2) antisimetris | 8_S ⇔ baris (1, 2) simetris</text>
+<line x1="378" y1="120" x2="495" y2="120" class="line-t"/>
+<text x="436" y="112" text-anchor="middle" class="xs" style="fill:#2563eb;font-weight:700;">T₋</text>
+<line x1="378" y1="390" x2="495" y2="390" class="line-t"/>
+<text x="436" y="382" text-anchor="middle" class="xs" style="fill:#2563eb;font-weight:700;">T₋</text>
+<line x1="330" y1="150" x2="280" y2="225" class="line-u"/>
+<text x="290" y="185" class="xs" style="fill:#b91c1c;font-weight:700;">U₋</text>
+<line x1="360" y1="150" x2="415" y2="225" class="line-v"/>
+<text x="396" y="185" class="xs" style="fill:#15803d;font-weight:700;">V₋</text>
+<line x1="518" y1="150" x2="465" y2="225" class="line-u"/>
+<text x="474" y="185" class="xs" style="fill:#b91c1c;font-weight:700;">U₋</text>
+<line x1="550" y1="150" x2="600" y2="225" class="line-v"/>
+<text x="586" y="185" class="xs" style="fill:#15803d;font-weight:700;">V₋</text>
+<line x1="280" y1="285" x2="330" y2="360" class="line-v"/>
+<text x="290" y="330" class="xs" style="fill:#15803d;font-weight:700;">V₋</text>
+<line x1="415" y1="285" x2="360" y2="360" class="line-u"/>
+<text x="396" y="330" class="xs" style="fill:#b91c1c;font-weight:700;">U₋</text>
+<line x1="465" y1="285" x2="518" y2="360" class="line-v"/>
+<text x="474" y="330" class="xs" style="fill:#15803d;font-weight:700;">V₋</text>
+<line x1="600" y1="285" x2="550" y2="360" class="line-u"/>
+<text x="586" y="330" class="xs" style="fill:#b91c1c;font-weight:700;">U₋</text>
+<rect x="315" y="90" width="60" height="60" rx="6" class="pnl"/>
+<rect x="327" y="102" width="18" height="18" class="box-blue"/>
+<text x="336.0" y="111.0" dy="0.35em" class="btxt">0</text>
+<rect x="345" y="102" width="18" height="18" class="box-blue"/>
+<text x="354.0" y="111.0" dy="0.35em" class="btxt">0</text>
+<rect x="327" y="120" width="18" height="18" class="box-blue"/>
+<text x="336.0" y="129.0" dy="0.35em" class="btxt">1</text>
+<rect x="505" y="90" width="60" height="60" rx="6" class="pnl"/>
+<rect x="517" y="102" width="18" height="18" class="box-blue"/>
+<text x="526.0" y="111.0" dy="0.35em" class="btxt">0</text>
+<rect x="535" y="102" width="18" height="18" class="box-blue"/>
+<text x="544.0" y="111.0" dy="0.35em" class="btxt">1</text>
+<rect x="517" y="120" width="18" height="18" class="box-blue"/>
+<text x="526.0" y="129.0" dy="0.35em" class="btxt">1</text>
+<rect x="240" y="225" width="60" height="60" rx="6" class="pnl"/>
+<rect x="252" y="237" width="18" height="18" class="box-blue"/>
+<text x="261.0" y="246.0" dy="0.35em" class="btxt">0</text>
+<rect x="270" y="237" width="18" height="18" class="box-blue"/>
+<text x="279.0" y="246.0" dy="0.35em" class="btxt">0</text>
+<rect x="252" y="255" width="18" height="18" class="box-blue"/>
+<text x="261.0" y="264.0" dy="0.35em" class="btxt">2</text>
+<rect x="580" y="225" width="60" height="60" rx="6" class="pnl"/>
+<rect x="592" y="237" width="18" height="18" class="box-blue"/>
+<text x="601.0" y="246.0" dy="0.35em" class="btxt">1</text>
+<rect x="610" y="237" width="18" height="18" class="box-blue"/>
+<text x="619.0" y="246.0" dy="0.35em" class="btxt">1</text>
+<rect x="592" y="255" width="18" height="18" class="box-blue"/>
+<text x="601.0" y="264.0" dy="0.35em" class="btxt">2</text>
+<rect x="315" y="360" width="60" height="60" rx="6" class="pnl"/>
+<rect x="327" y="372" width="18" height="18" class="box-blue"/>
+<text x="336.0" y="381.0" dy="0.35em" class="btxt">0</text>
+<rect x="345" y="372" width="18" height="18" class="box-blue"/>
+<text x="354.0" y="381.0" dy="0.35em" class="btxt">2</text>
+<rect x="327" y="390" width="18" height="18" class="box-blue"/>
+<text x="336.0" y="399.0" dy="0.35em" class="btxt">2</text>
+<rect x="505" y="360" width="60" height="60" rx="6" class="pnl"/>
+<rect x="517" y="372" width="18" height="18" class="box-blue"/>
+<text x="526.0" y="381.0" dy="0.35em" class="btxt">1</text>
+<rect x="535" y="372" width="18" height="18" class="box-blue"/>
+<text x="544.0" y="381.0" dy="0.35em" class="btxt">2</text>
+<rect x="517" y="390" width="18" height="18" class="box-blue"/>
+<text x="526.0" y="399.0" dy="0.35em" class="btxt">2</text>
+<rect x="365" y="220" width="150" height="70" rx="8" class="pnl-gold"/>
+<rect x="382" y="234" width="20" height="20" class="box-gold"/>
+<text x="392.0" y="244.0" dy="0.35em" class="btxt">0</text>
+<rect x="402" y="234" width="20" height="20" class="box-gold"/>
+<text x="412.0" y="244.0" dy="0.35em" class="btxt">1</text>
+<rect x="382" y="254" width="20" height="20" class="box-gold"/>
+<text x="392.0" y="264.0" dy="0.35em" class="btxt">2</text>
+<rect x="456" y="234" width="20" height="20" class="box-gold"/>
+<text x="466.0" y="244.0" dy="0.35em" class="btxt">0</text>
+<rect x="476" y="234" width="20" height="20" class="box-gold"/>
+<text x="486.0" y="244.0" dy="0.35em" class="btxt">2</text>
+<rect x="456" y="254" width="20" height="20" class="box-gold"/>
+<text x="466.0" y="264.0" dy="0.35em" class="btxt">1</text>
+<line x1="250" y1="114" x2="315" y2="114" class="dash"/>
+<rect x="15" y="86" width="235" height="56" rx="5" class="pnl"/>
+<text x="23" y="108" class="xs">8_A: 1/√2(|010⟩ − |100⟩)</text>
+<text x="23" y="128" class="xs">8_S: 1/√6(2|001⟩ − |010⟩ − |100⟩)</text>
+<line x1="630" y1="114" x2="565" y2="114" class="dash"/>
+<rect x="630" y="86" width="235" height="56" rx="5" class="pnl"/>
+<text x="638" y="108" class="xs">8_A: 1/√2(|011⟩ − |101⟩)</text>
+<text x="638" y="128" class="xs">8_S: 1/√6(|011⟩ + |101⟩ − 2|110⟩)</text>
+<line x1="210" y1="254" x2="240" y2="254" class="dash"/>
+<rect x="15" y="226" width="195" height="56" rx="5" class="pnl"/>
+<text x="23" y="248" class="xs">8_A: 1/√2(|020⟩ − |200⟩)</text>
+<text x="23" y="268" class="xs">8_S: 1/√6(2|002⟩ − |020⟩ − |200⟩)</text>
+<line x1="670" y1="254" x2="640" y2="254" class="dash"/>
+<rect x="670" y="226" width="195" height="56" rx="5" class="pnl"/>
+<text x="678" y="248" class="xs">8_A: 1/√2(|121⟩ − |211⟩)</text>
+<text x="678" y="268" class="xs">8_S: 1/√6(|121⟩ + |211⟩ − 2|112⟩)</text>
+<line x1="250" y1="390" x2="315" y2="390" class="dash"/>
+<rect x="15" y="362" width="235" height="56" rx="5" class="pnl"/>
+<text x="23" y="384" class="xs">8_A: 1/√2(|022⟩ − |202⟩)</text>
+<text x="23" y="404" class="xs">8_S: 1/√6(|022⟩ + |202⟩ − 2|220⟩)</text>
+<line x1="630" y1="390" x2="565" y2="390" class="dash"/>
+<rect x="630" y="362" width="235" height="56" rx="5" class="pnl"/>
+<text x="638" y="384" class="xs">8_A: 1/√2(|122⟩ − |212⟩)</text>
+<text x="638" y="404" class="xs">8_S: 1/√6(|122⟩ + |212⟩ − 2|221⟩)</text>
+<line x1="440" y1="290" x2="440" y2="445" class="dash"/>
+<rect x="115" y="445" width="650" height="72" rx="6" class="pnl-gold"/>
+<text x="440" y="463" text-anchor="middle" class="h2">Node Tengah (2 Tableaux = 2 Keadaan Bebas Linier di Pusat Heksagon):</text>
+<text x="130" y="483" class="xs">• [0, 1 / 2] ⇒ 8_A: 1/2(|012⟩−|102⟩+|021⟩−|201⟩)   |   8_S: 1/√12(2|012⟩+2|102⟩−|021⟩−|201⟩−|120⟩−|210⟩)</text>
+<text x="130" y="502" class="xs">• [0, 2 / 1] ⇒ 8_A: 1/√12(2|120⟩−2|210⟩−|012⟩+|102⟩+|021⟩−|201⟩)   |   8_S: 1/2(|021⟩+|201⟩−|120⟩−|210⟩)</text>
+</svg>

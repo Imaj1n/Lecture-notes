@@ -5,6 +5,7 @@ project:
     - index.qmd
     - 01-aljabar-lie/materi/01-root-weight-su3.qmd
     - 01-aljabar-lie/materi/02-root-weight-su2-su4.qmd
+    - 01-aljabar-lie/materi/03-aljabar-sederhana-irrep-qutrit.qmd
     - 02-eldin/materi/01-pembahasan-kovarian.qmd
     - 02-eldin/materi/02-generator-spinor-dirac.md
     - 02-eldin/materi/03-lorentz-group.md
@@ -46,8 +47,10 @@ website:
         contents:
           - section: "Materi"
             contents:
-              - text: "Root, Weight, Cartan & Irrep SU(2)–SU(4)"
+              - text: "Root, Weight, Cartan & Dynkin SU(2)–SU(4)"
                 href: 01-aljabar-lie/materi/02-root-weight-su2-su4.qmd
+              - text: "Aljabar Sederhana, Irrep Qutrit & Young Tableaux"
+                href: 01-aljabar-lie/materi/03-aljabar-sederhana-irrep-qutrit.qmd
               - text: "Root and Weight dalam SU(3)"
                 href: 01-aljabar-lie/materi/01-root-weight-su3.qmd
       - section: "2. Elektrodinamika (Eldin)"

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="270" viewBox="0 0 880 270">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+  <style>
+    .h1 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h2 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .h2-blue { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+    .h2-green { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #15803d; }
+    .h2-red { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .h2-purple { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #7e22ce; }
+    .lbl { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    .sm { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+    .xs { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 9.5px; fill: #334155; }
+    .btxt { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .box-blue { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 1.5; }
+    .box-amber { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+    .box-green { fill: #dcfce7; stroke: #15803d; stroke-width: 1.5; }
+    .box-red { fill: #fee2e2; stroke: #b91c1c; stroke-width: 1.5; }
+    .box-purple { fill: #f3e8ff; stroke: #7e22ce; stroke-width: 1.5; }
+    .box-gray { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4 2; }
+    .box-white { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .box-gold { fill: #fde047; stroke: #b45309; stroke-width: 1.6; }
+    .pnl { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .pnl-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+    .pnl-red { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+    .pnl-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+    .pnl-gold { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.8; }
+    .pnl-purple { fill: #faf5ff; stroke: #d8b4fe; stroke-width: 1.3; }
+    .arr-b { stroke: #1d4ed8; stroke-width: 1.7; fill: none; marker-end: url(#ab); }
+    .arr-g { stroke: #15803d; stroke-width: 1.7; fill: none; marker-end: url(#ag); }
+    .arr-r { stroke: #b91c1c; stroke-width: 1.7; fill: none; marker-end: url(#ar); }
+    .line-t { stroke: #2563eb; stroke-width: 2.0; fill: none; marker-end: url(#ab); }
+    .line-u { stroke: #b91c1c; stroke-width: 2.0; fill: none; }
+    .line-v { stroke: #15803d; stroke-width: 2.0; fill: none; }
+    .dash { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  </style>
+  <defs>
+    <marker id="ab" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#1d4ed8" />
+    </marker>
+    <marker id="ag" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#15803d" />
+    </marker>
+    <marker id="ar" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+<rect x="10" y="10" width="860" height="250" rx="8" class="pnl"/>
+<text x="440" y="36" text-anchor="middle" class="h1">4 Qutrit di SU(3): 3⊗4 = 15′ ⊕ 3(15) ⊕ 2(6̄) ⊕ 3(3)  (Total Dimensi = 81 = 3⁴)</text>
+<rect x="35" y="68" width="24" height="24" class="box-blue"/>
+<rect x="59" y="68" width="24" height="24" class="box-blue"/>
+<rect x="83" y="68" width="24" height="24" class="box-blue"/>
+<rect x="107" y="68" width="24" height="24" class="box-blue"/>
+<text x="35" y="118" class="h2-blue">λ = (4, 0, 0) → 15′</text>
+<text x="35" y="136" class="sm">(p, q) = (4, 0), d = 15</text>
+<text x="35" y="154" class="xs">Multiplisitas: 1 (simetris penuh)</text>
+<rect x="240" y="68" width="24" height="24" class="box-green"/>
+<rect x="264" y="68" width="24" height="24" class="box-green"/>
+<rect x="288" y="68" width="24" height="24" class="box-green"/>
+<rect x="240" y="92" width="24" height="24" class="box-green"/>
+<text x="240" y="140" class="h2-green">λ = (3, 1, 0) → 15</text>
+<text x="240" y="158" class="sm">(p, q) = (2, 1), d = 15</text>
+<text x="240" y="176" class="xs">Multiplisitas: 3</text>
+<rect x="435" y="68" width="24" height="24" class="box-red"/>
+<rect x="459" y="68" width="24" height="24" class="box-red"/>
+<rect x="435" y="92" width="24" height="24" class="box-red"/>
+<rect x="459" y="92" width="24" height="24" class="box-red"/>
+<text x="435" y="140" class="h2-red">λ = (2, 2, 0) → 6̄</text>
+<text x="435" y="158" class="sm">(p, q) = (0, 2), d = 6</text>
+<text x="435" y="176" class="xs">Multiplisitas: 2</text>
+<rect x="615" y="68" width="24" height="24" class="box-gray"/>
+<text x="627.0" y="80.0" dy="0.35em" class="btxt">×</text>
+<rect x="615" y="92" width="24" height="24" class="box-gray"/>
+<text x="627.0" y="104.0" dy="0.35em" class="btxt">×</text>
+<rect x="615" y="116" width="24" height="24" class="box-gray"/>
+<text x="627.0" y="128.0" dy="0.35em" class="btxt">×</text>
+<rect x="639" y="68" width="24" height="24" class="box-blue"/>
+<text x="676" y="102" class="h2">≡</text>
+<rect x="700" y="86" width="24" height="24" class="box-blue"/>
+<text x="615" y="164" class="h2-blue">λ = (2, 1, 1) → 3</text>
+<text x="615" y="182" class="sm">(p, q) = (1, 0), d = 3</text>
+<text x="615" y="200" class="xs">Multiplisitas: 3 (kolom 3 dicoret)</text>
+<text x="440" y="238" text-anchor="middle" class="sm">Aturan umum N Qutrit: tempelkan kotak ke-N di kanan atau bawah (tinggi kolom ≤ 3), lalu coret semua kolom 3-kotak.</text>
+</svg>

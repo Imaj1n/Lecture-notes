@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="630" viewBox="0 0 880 630">
+<rect width="100%" height="100%" fill="#ffffff"/>
+
+  <style>
+    .h1 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h2 { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .h2-blue { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+    .h2-green { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #15803d; }
+    .h2-red { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .h2-purple { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #7e22ce; }
+    .lbl { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    .sm { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 10.5px; fill: #475569; }
+    .xs { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 9.5px; fill: #334155; }
+    .btxt { font-family: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .box-blue { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 1.5; }
+    .box-amber { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+    .box-green { fill: #dcfce7; stroke: #15803d; stroke-width: 1.5; }
+    .box-red { fill: #fee2e2; stroke: #b91c1c; stroke-width: 1.5; }
+    .box-purple { fill: #f3e8ff; stroke: #7e22ce; stroke-width: 1.5; }
+    .box-gray { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4 2; }
+    .box-white { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+    .box-gold { fill: #fde047; stroke: #b45309; stroke-width: 1.6; }
+    .pnl { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; }
+    .pnl-green { fill: #f0fdf4; stroke: #86efac; stroke-width: 1.3; }
+    .pnl-red { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.3; }
+    .pnl-blue { fill: #eff6ff; stroke: #93c5fd; stroke-width: 1.3; }
+    .pnl-gold { fill: #fef9c3; stroke: #ca8a04; stroke-width: 1.8; }
+    .pnl-purple { fill: #faf5ff; stroke: #d8b4fe; stroke-width: 1.3; }
+    .arr-b { stroke: #1d4ed8; stroke-width: 1.7; fill: none; marker-end: url(#ab); }
+    .arr-g { stroke: #15803d; stroke-width: 1.7; fill: none; marker-end: url(#ag); }
+    .arr-r { stroke: #b91c1c; stroke-width: 1.7; fill: none; marker-end: url(#ar); }
+    .line-t { stroke: #2563eb; stroke-width: 2.0; fill: none; marker-end: url(#ab); }
+    .line-u { stroke: #b91c1c; stroke-width: 2.0; fill: none; }
+    .line-v { stroke: #15803d; stroke-width: 2.0; fill: none; }
+    .dash { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  </style>
+  <defs>
+    <marker id="ab" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#1d4ed8" />
+    </marker>
+    <marker id="ag" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#15803d" />
+    </marker>
+    <marker id="ar" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+      <polygon points="0 0, 7 2.5, 0 5" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+<text x="440" y="26" text-anchor="middle" class="h1">Dekomposisi 3 Qutrit: 3 ⊗ 3 ⊗ 3 = 10 ⊕ 8_S ⊕ 8_A ⊕ 1 (27 Keadaan)</text>
+<rect x="15" y="42" width="850" height="175" rx="8" class="pnl"/>
+<text x="440" y="62" text-anchor="middle" class="h2">Langkah 1: Menempelkan Kotak Qutrit ke-3 (3) ke Hasil 2 Qutrit (6 ⊕ 3̄)</text>
+<rect x="40" y="102" width="24" height="24" class="box-green"/>
+<text x="52.0" y="114.0" dy="0.35em" class="btxt">1</text>
+<rect x="64" y="102" width="24" height="24" class="box-green"/>
+<text x="76.0" y="114.0" dy="0.35em" class="btxt">2</text>
+<text x="100" y="118" class="h2">⊗</text>
+<rect x="120" y="102" width="24" height="24" class="box-amber"/>
+<text x="132.0" y="114.0" dy="0.35em" class="btxt">3</text>
+<text x="40" y="144" class="xs">Simetris 2 Qutrit (6)</text>
+<path d="M 155 110 L 225 88" class="arr-b"/>
+<path d="M 155 120 L 225 152" class="arr-g"/>
+<rect x="235" y="72" width="22" height="22" class="box-blue"/>
+<text x="246.0" y="83.0" dy="0.35em" class="btxt">1</text>
+<rect x="257" y="72" width="22" height="22" class="box-blue"/>
+<text x="268.0" y="83.0" dy="0.35em" class="btxt">2</text>
+<rect x="279" y="72" width="22" height="22" class="box-amber"/>
+<text x="290.0" y="83.0" dy="0.35em" class="btxt">3</text>
+<text x="310" y="87" class="sm">→ Decuplet 10 (p=3, q=0, d=10)</text>
+<rect x="235" y="132" width="22" height="22" class="box-green"/>
+<text x="246.0" y="143.0" dy="0.35em" class="btxt">1</text>
+<rect x="257" y="132" width="22" height="22" class="box-green"/>
+<text x="268.0" y="143.0" dy="0.35em" class="btxt">2</text>
+<rect x="235" y="154" width="22" height="22" class="box-amber"/>
+<text x="246.0" y="165.0" dy="0.35em" class="btxt">3</text>
+<text x="290" y="158" class="sm">→ Octet 8_S (p=1, q=1, d=8)</text>
+<line x1="475" y1="74" x2="475" y2="205" class="dash"/>
+<rect x="500" y="92" width="24" height="24" class="box-red"/>
+<text x="512.0" y="104.0" dy="0.35em" class="btxt">1</text>
+<rect x="500" y="116" width="24" height="24" class="box-red"/>
+<text x="512.0" y="128.0" dy="0.35em" class="btxt">2</text>
+<text x="536" y="120" class="h2">⊗</text>
+<rect x="555" y="104" width="24" height="24" class="box-amber"/>
+<text x="567.0" y="116.0" dy="0.35em" class="btxt">3</text>
+<text x="492" y="158" class="xs">Antisimetris 2 Qutrit (3̄)</text>
+<path d="M 590 110 L 650 88" class="arr-g"/>
+<path d="M 590 120 L 650 156" class="arr-r"/>
+<rect x="660" y="72" width="22" height="22" class="box-green"/>
+<text x="671.0" y="83.0" dy="0.35em" class="btxt">1</text>
+<rect x="682" y="72" width="22" height="22" class="box-amber"/>
+<text x="693.0" y="83.0" dy="0.35em" class="btxt">3</text>
+<rect x="660" y="94" width="22" height="22" class="box-green"/>
+<text x="671.0" y="105.0" dy="0.35em" class="btxt">2</text>
+<text x="712" y="96" class="sm">→ Octet 8_A (1,1, d=8)</text>
+<rect x="660" y="134" width="22" height="22" class="box-red"/>
+<text x="671.0" y="145.0" dy="0.35em" class="btxt">1</text>
+<rect x="660" y="156" width="22" height="22" class="box-red"/>
+<text x="671.0" y="167.0" dy="0.35em" class="btxt">2</text>
+<rect x="660" y="178" width="22" height="22" class="box-amber"/>
+<text x="671.0" y="189.0" dy="0.35em" class="btxt">3</text>
+<text x="692" y="170" class="sm">→ Singlet 1 (0,0, d=1)</text>
+<rect x="15" y="232" width="420" height="275" rx="8" class="pnl-blue"/>
+<text x="225" y="254" text-anchor="middle" class="h2-blue">1. Decuplet 10 (p=3, q=0, d=10) — Simetris Penuh (a ≤ b ≤ c)</text>
+<rect x="28" y="270" width="20" height="20" class="box-blue"/>
+<text x="38.0" y="280.0" dy="0.35em" class="btxt">0</text>
+<rect x="48" y="270" width="20" height="20" class="box-blue"/>
+<text x="58.0" y="280.0" dy="0.35em" class="btxt">0</text>
+<rect x="68" y="270" width="20" height="20" class="box-blue"/>
+<text x="78.0" y="280.0" dy="0.35em" class="btxt">0</text>
+<text x="94" y="284" class="xs">= |000⟩</text>
+<rect x="233" y="270" width="20" height="20" class="box-blue"/>
+<text x="243.0" y="280.0" dy="0.35em" class="btxt">0</text>
+<rect x="253" y="270" width="20" height="20" class="box-blue"/>
+<text x="263.0" y="280.0" dy="0.35em" class="btxt">0</text>
+<rect x="273" y="270" width="20" height="20" class="box-blue"/>
+<text x="283.0" y="280.0" dy="0.35em" class="btxt">1</text>
+<text x="299" y="284" class="xs">= 1/√3(|001⟩ + perm)</text>
+<rect x="28" y="314" width="20" height="20" class="box-blue"/>
+<text x="38.0" y="324.0" dy="0.35em" class="btxt">0</text>
+<rect x="48" y="314" width="20" height="20" class="box-blue"/>
+<text x="58.0" y="324.0" dy="0.35em" class="btxt">1</text>
+<rect x="68" y="314" width="20" height="20" class="box-blue"/>
+<text x="78.0" y="324.0" dy="0.35em" class="btxt">1</text>
+<text x="94" y="328" class="xs">= 1/√3(|011⟩ + perm)</text>
+<rect x="233" y="314" width="20" height="20" class="box-blue"/>
+<text x="243.0" y="324.0" dy="0.35em" class="btxt">1</text>
+<rect x="253" y="314" width="20" height="20" class="box-blue"/>
+<text x="263.0" y="324.0" dy="0.35em" class="btxt">1</text>
+<rect x="273" y="314" width="20" height="20" class="box-blue"/>
+<text x="283.0" y="324.0" dy="0.35em" class="btxt">1</text>
+<text x="299" y="328" class="xs">= |111⟩</text>
+<rect x="28" y="358" width="20" height="20" class="box-blue"/>
+<text x="38.0" y="368.0" dy="0.35em" class="btxt">0</text>
+<rect x="48" y="358" width="20" height="20" class="box-blue"/>
+<text x="58.0" y="368.0" dy="0.35em" class="btxt">0</text>
+<rect x="68" y="358" width="20" height="20" class="box-blue"/>
+<text x="78.0" y="368.0" dy="0.35em" class="btxt">2</text>
+<text x="94" y="372" class="xs">= 1/√3(|002⟩ + perm)</text>
+<rect x="233" y="358" width="20" height="20" class="box-blue"/>
+<text x="243.0" y="368.0" dy="0.35em" class="btxt">0</text>
+<rect x="253" y="358" width="20" height="20" class="box-blue"/>
+<text x="263.0" y="368.0" dy="0.35em" class="btxt">1</text>
+<rect x="273" y="358" width="20" height="20" class="box-blue"/>
+<text x="283.0" y="368.0" dy="0.35em" class="btxt">2</text>
+<text x="299" y="372" class="xs">= 1/√6(|012⟩ + perm)</text>
+<rect x="28" y="402" width="20" height="20" class="box-blue"/>
+<text x="38.0" y="412.0" dy="0.35em" class="btxt">1</text>
+<rect x="48" y="402" width="20" height="20" class="box-blue"/>
+<text x="58.0" y="412.0" dy="0.35em" class="btxt">1</text>
+<rect x="68" y="402" width="20" height="20" class="box-blue"/>
+<text x="78.0" y="412.0" dy="0.35em" class="btxt">2</text>
+<text x="94" y="416" class="xs">= 1/√3(|112⟩ + perm)</text>
+<rect x="233" y="402" width="20" height="20" class="box-blue"/>
+<text x="243.0" y="412.0" dy="0.35em" class="btxt">0</text>
+<rect x="253" y="402" width="20" height="20" class="box-blue"/>
+<text x="263.0" y="412.0" dy="0.35em" class="btxt">2</text>
+<rect x="273" y="402" width="20" height="20" class="box-blue"/>
+<text x="283.0" y="412.0" dy="0.35em" class="btxt">2</text>
+<text x="299" y="416" class="xs">= 1/√3(|022⟩ + perm)</text>
+<rect x="28" y="446" width="20" height="20" class="box-blue"/>
+<text x="38.0" y="456.0" dy="0.35em" class="btxt">1</text>
+<rect x="48" y="446" width="20" height="20" class="box-blue"/>
+<text x="58.0" y="456.0" dy="0.35em" class="btxt">2</text>
+<rect x="68" y="446" width="20" height="20" class="box-blue"/>
+<text x="78.0" y="456.0" dy="0.35em" class="btxt">2</text>
+<text x="94" y="460" class="xs">= 1/√3(|122⟩ + perm)</text>
+<rect x="233" y="446" width="20" height="20" class="box-blue"/>
+<text x="243.0" y="456.0" dy="0.35em" class="btxt">2</text>
+<rect x="253" y="446" width="20" height="20" class="box-blue"/>
+<text x="263.0" y="456.0" dy="0.35em" class="btxt">2</text>
+<rect x="273" y="446" width="20" height="20" class="box-blue"/>
+<text x="283.0" y="456.0" dy="0.35em" class="btxt">2</text>
+<text x="299" y="460" class="xs">= |222⟩</text>
+<rect x="15" y="520" width="420" height="96" rx="8" class="pnl-red"/>
+<text x="225" y="540" text-anchor="middle" class="h2-red">3. Singlet 1 (p=0, q=0, d=1) — Antisimetris Penuh (a &lt; b &lt; c)</text>
+<rect x="42" y="548" width="19" height="19" class="box-red"/>
+<text x="51.5" y="557.5" dy="0.35em" class="btxt">0</text>
+<rect x="42" y="567" width="19" height="19" class="box-red"/>
+<text x="51.5" y="576.5" dy="0.35em" class="btxt">1</text>
+<rect x="42" y="586" width="19" height="19" class="box-red"/>
+<text x="51.5" y="595.5" dy="0.35em" class="btxt">2</text>
+<text x="72" y="580" class="sm">= 1/√6 (|012⟩ − |021⟩ + |120⟩ − |102⟩ + |201⟩ − |210⟩)</text>
+<rect x="450" y="232" width="415" height="384" rx="8" class="pnl-green"/>
+<text x="657" y="254" text-anchor="middle" class="h2-green">2. Dua Octet 8_S &amp; 8_A (p=1, q=1, d=8 masing-masing)</text>
+<text x="657" y="272" text-anchor="middle" class="xs">8 pengisian L-shape (a ≤ b ke kanan, a &lt; c ke bawah):</text>
+<rect x="475" y="288" width="21" height="21" class="box-green"/>
+<text x="485.5" y="298.5" dy="0.35em" class="btxt">0</text>
+<rect x="496" y="288" width="21" height="21" class="box-green"/>
+<text x="506.5" y="298.5" dy="0.35em" class="btxt">0</text>
+<rect x="475" y="309" width="21" height="21" class="box-green"/>
+<text x="485.5" y="319.5" dy="0.35em" class="btxt">1</text>
+<text x="525" y="312" class="xs">Puncak (HWS)</text>
+<rect x="670" y="288" width="21" height="21" class="box-green"/>
+<text x="680.5" y="298.5" dy="0.35em" class="btxt">0</text>
+<rect x="691" y="288" width="21" height="21" class="box-green"/>
+<text x="701.5" y="298.5" dy="0.35em" class="btxt">1</text>
+<rect x="670" y="309" width="21" height="21" class="box-green"/>
+<text x="680.5" y="319.5" dy="0.35em" class="btxt">1</text>
+<text x="720" y="312" class="xs">Kanan-atas</text>
+<rect x="475" y="346" width="21" height="21" class="box-green"/>
+<text x="485.5" y="356.5" dy="0.35em" class="btxt">0</text>
+<rect x="496" y="346" width="21" height="21" class="box-green"/>
+<text x="506.5" y="356.5" dy="0.35em" class="btxt">0</text>
+<rect x="475" y="367" width="21" height="21" class="box-green"/>
+<text x="485.5" y="377.5" dy="0.35em" class="btxt">2</text>
+<text x="525" y="370" class="xs">Kiri-tengah</text>
+<rect x="670" y="346" width="21" height="21" class="box-green"/>
+<text x="680.5" y="356.5" dy="0.35em" class="btxt">1</text>
+<rect x="691" y="346" width="21" height="21" class="box-green"/>
+<text x="701.5" y="356.5" dy="0.35em" class="btxt">1</text>
+<rect x="670" y="367" width="21" height="21" class="box-green"/>
+<text x="680.5" y="377.5" dy="0.35em" class="btxt">2</text>
+<text x="720" y="370" class="xs">Kanan-tengah</text>
+<rect x="475" y="404" width="21" height="21" class="box-green"/>
+<text x="485.5" y="414.5" dy="0.35em" class="btxt">0</text>
+<rect x="496" y="404" width="21" height="21" class="box-green"/>
+<text x="506.5" y="414.5" dy="0.35em" class="btxt">2</text>
+<rect x="475" y="425" width="21" height="21" class="box-green"/>
+<text x="485.5" y="435.5" dy="0.35em" class="btxt">2</text>
+<text x="525" y="428" class="xs">Kiri-bawah</text>
+<rect x="670" y="404" width="21" height="21" class="box-green"/>
+<text x="680.5" y="414.5" dy="0.35em" class="btxt">1</text>
+<rect x="691" y="404" width="21" height="21" class="box-green"/>
+<text x="701.5" y="414.5" dy="0.35em" class="btxt">2</text>
+<rect x="670" y="425" width="21" height="21" class="box-green"/>
+<text x="680.5" y="435.5" dy="0.35em" class="btxt">2</text>
+<text x="720" y="428" class="xs">Kanan-bawah</text>
+<rect x="475" y="462" width="21" height="21" class="box-gold"/>
+<text x="485.5" y="472.5" dy="0.35em" class="btxt">0</text>
+<rect x="496" y="462" width="21" height="21" class="box-gold"/>
+<text x="506.5" y="472.5" dy="0.35em" class="btxt">1</text>
+<rect x="475" y="483" width="21" height="21" class="box-gold"/>
+<text x="485.5" y="493.5" dy="0.35em" class="btxt">2</text>
+<text x="525" y="486" class="xs">Node Tengah 1</text>
+<rect x="670" y="462" width="21" height="21" class="box-gold"/>
+<text x="680.5" y="472.5" dy="0.35em" class="btxt">0</text>
+<rect x="691" y="462" width="21" height="21" class="box-gold"/>
+<text x="701.5" y="472.5" dy="0.35em" class="btxt">2</text>
+<rect x="670" y="483" width="21" height="21" class="box-gold"/>
+<text x="680.5" y="493.5" dy="0.35em" class="btxt">1</text>
+<text x="720" y="486" class="xs">Node Tengah 2</text>
+<rect x="468" y="528" width="380" height="72" rx="6" class="pnl"/>
+<text x="480" y="548" class="xs">• 8_S (dari 6 ⊗ 3): Simetris tukar 1↔2, HWS = 1/√6(2|001⟩−|010⟩−|100⟩)</text>
+<text x="480" y="566" class="xs">• 8_A (dari 3̄ ⊗ 3): Antisimetris tukar 1↔2, HWS = 1/√2(|010⟩−|100⟩)</text>
+<text x="480" y="584" class="xs">• 2 kotak kuning = 2 keadaan bebas linier di pusat heksagon (lihat Fig. 3.3)</text>
+</svg>
